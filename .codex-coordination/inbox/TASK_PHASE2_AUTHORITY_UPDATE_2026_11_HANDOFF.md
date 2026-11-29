@@ -1,11 +1,11 @@
-# TASK_PHASE2_AUTHORITY_UPDATE_2026_11_HANDOFF（法规更新核查结果与修订交接，待确认）
+# TASK_PHASE2_AUTHORITY_UPDATE_2026_11_HANDOFF（法规更新核查结果与修订交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `PHASE_2_ROADMAP.md`"后续维护入口"中的法律法规更新（每月或重大修法时）；所有者 2026-11-29 选定"法规更新核查" |
 | 起草 | Claude（记录人），2026-11-29 |
 | 范围 | `litigation-legal/references/china-litigation-core-rules.md`；`evidence-preservation`、`legal-hold` 两个技能中的仲裁保全写法；`test-cases-cn.md`；C03 通用依据目录（`docs/phase2/route-b/TASK_PHASE2_ROUTE_B_C03_ENFORCEMENT_MODULE_LESSONS_AND_AUTHORITY_CATALOG.md`） |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-11-29）。** 所有者确认核查结果，授权按第三节（AU1–AU6）实施并复验。PR #197 经 Codex 评审（第 1、2 轮各 P1 一项，均为交接范围内部不一致，已修正；第 3 轮无发现） |
 
 ## 一、核查方法
 
