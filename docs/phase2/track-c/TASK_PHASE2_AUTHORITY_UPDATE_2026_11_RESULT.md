@@ -33,9 +33,9 @@
 | `litigation-legal/references/test-cases-cn.md` | `4B74136DE11E13BC952275792174EDC0C3E316A4FA6129215501E854E03514E7` |
 | `litigation-legal/skills/evidence-preservation/SKILL.md` | `89DF3D915A8D708855AA6C2E5C5592BD7A3CE8592F8FEB6241A23510FAD9ABBC` |
 | `litigation-legal/skills/legal-hold/SKILL.md` | `6C22BE387855C7A8C955657B81AE950F7F7E24983ACD5CACC330CFBE01CF81F2` |
-| C03 通用依据目录 | `6908881865FC9E7C80247D9ADDBD7E6C7EC0F6A1202B517CE8783E79C94D2495` |
+| C03 通用依据目录 | `90B24D0B85A17F750973819008FCEB8D9BE2269F7A871BDF06AEDE1C95FD4724` |
 
-**实施中的一处订正：** 目录新增表中，公司法（2023 修订）的来源起初标为"第 1 层"。按目录第二节的分级，中国政府网刊载新华社发布的法律全文属于"其他政府网站的转载"，已改为"第 3 层"。国令第784号刊载于国务院自身网站，仍为"第 1 层"。
+**实施中的一处订正：** 目录新增表中，公司法（2023 修订）的来源起初标为"第 1 层"。按目录第二节的分级，中国政府网刊载新华社发布的法律全文属于"其他政府网站的转载"，已改为"第 3 层"。国令第784号刊载于国务院自身网站，仍为"第 1 层"。另有两行规范名称触发隐私检查的案件事实用语提示，已按目录既有做法加注 `privacy-guard: allow`（规范名称、主题或说明，非案件事实）。
 
 **本地检查：** `check-plugin-references.py` 通过（OK plugins=12），`localization-regression.py` 通过。其余检查以 CI 为准。
 
