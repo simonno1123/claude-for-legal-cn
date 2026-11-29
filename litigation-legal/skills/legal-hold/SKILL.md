@@ -14,7 +14,7 @@ argument-hint: "[案件/事项] [--issue | --refresh | --release | --status]"
 - 本技能在中国法语境下等同“证据留存与保全管理”。
 - 不承诺美国 spoliation/legal hold 制度效果；不得引用 Zubulake、FRCP 37(e) 等美国法。
 - 目标是为中国诉讼/仲裁中的举证、证据保全、电子数据真实性和执行留痕建立内部记录。
-- 仲裁案件中的保全应向仲裁委员会提交申请，由仲裁委员会转交有管辖权的人民法院；不得默认直接向法院申请仲裁保全。
+- 仲裁中的保全应向仲裁机构提交申请，由仲裁机构提交有管辖权的人民法院，不得默认直接向法院申请；申请仲裁前情况紧急的仲裁前保全，可以直接向人民法院申请。两种路径分开写，依据见 `references/china-litigation-core-rules.md` 第 6 节。
 - 调用 `references/china-litigation-core-rules.md`。
 
 ## 适用场景
