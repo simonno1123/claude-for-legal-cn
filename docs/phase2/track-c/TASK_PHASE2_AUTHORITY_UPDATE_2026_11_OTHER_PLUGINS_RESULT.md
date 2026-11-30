@@ -4,7 +4,7 @@
 | --- | --- |
 | 依据 | `.codex-coordination/inbox/TASK_PHASE2_AUTHORITY_UPDATE_2026_11_OTHER_PLUGINS_HANDOFF.md`（已确认，PR #200） |
 | 起草 | Claude（记录人），2026-11-29 |
-| 状态 | 待所有者确认（含一处超出授权范围的改动，见 1.2） |
+| 状态 | **已确认（2026-11-29）。** 所有者确认合并，并接受 1.2 根目录源文件的同步改动。PR #201 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、实施
 
