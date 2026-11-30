@@ -1,11 +1,11 @@
-# TASK_PHASE2_AUTHORITY_UPDATE_2026_11_OTHER_PLUGINS_HANDOFF（其他插件法规更新核查结果与修订交接，待确认）
+# TASK_PHASE2_AUTHORITY_UPDATE_2026_11_OTHER_PLUGINS_HANDOFF（其他插件法规更新核查结果与修订交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | 所有者 2026-11-29 指示"把法规核查扩到其他插件"；接续 PR #197–#199 |
 | 起草 | Claude（记录人），2026-11-29 |
 | 范围 | `ip-legal`、`employment-legal`、`corporate-legal` 中引用条号或司法解释的位置 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-11-29）。** 所有者确认核查结果，授权按第三节（OP1–OP5）实施并复验。PR #200 经 Codex 评审（第 1 轮 P1 一项，验证条件内部冲突，已修正；第 2 轮无发现） |
 
 ## 一、核查方法
 
