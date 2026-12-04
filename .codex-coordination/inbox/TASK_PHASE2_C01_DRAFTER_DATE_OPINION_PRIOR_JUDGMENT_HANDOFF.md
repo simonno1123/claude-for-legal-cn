@@ -1,10 +1,10 @@
-# TASK_PHASE2_C01_DRAFTER_DATE_OPINION_PRIOR_JUDGMENT_HANDOFF（范围交接，待确认）
+# TASK_PHASE2_C01_DRAFTER_DATE_OPINION_PRIOR_JUDGMENT_HANDOFF（范围交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_C01_BRIEF_DRAFTER_REAL_TRIAL_FINDINGS.md`（已确认，PR #212）：N2、N4、N7 合并立项 |
 | 起草 | Claude（记录人），2026-12-04 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-04）。** 所有者确认，授权按第三节实施并复验。PR #213 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、问题
 
