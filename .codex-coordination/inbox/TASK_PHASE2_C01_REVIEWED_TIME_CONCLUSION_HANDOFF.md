@@ -1,10 +1,10 @@
-# TASK_PHASE2_C01_REVIEWED_TIME_CONCLUSION_HANDOFF（范围交接，待所有者确认）
+# TASK_PHASE2_C01_REVIEWED_TIME_CONCLUSION_HANDOFF（范围交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_C01_DRAFTER_NEW_RULES_REAL_TRIAL_FINDINGS.md`（已确认，PR #216）：M2 立项 |
 | 起草 | Claude（记录人），2026-12-04 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-04）。** 所有者确认，授权按第三节实施并复验。PR #217 经 Codex 评审（第 1 轮 1 项 P1 已修正，第 2 轮无发现） |
 
 ## 一、问题
 
