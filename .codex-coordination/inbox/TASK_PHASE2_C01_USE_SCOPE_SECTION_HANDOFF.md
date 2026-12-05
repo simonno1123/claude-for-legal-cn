@@ -1,10 +1,10 @@
-# TASK_PHASE2_C01_USE_SCOPE_SECTION_HANDOFF（范围交接，待所有者确认）
+# TASK_PHASE2_C01_USE_SCOPE_SECTION_HANDOFF（范围交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_C01_BATCH_CASE_REAL_TRIAL_FINDINGS.md`（已确认，PR #226）：Q5 立项，所有者答复"严格限于所写部分" |
 | 起草 | Claude（记录人），2026-12-05 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-05）。** 所有者确认，授权按第三节实施并复验。PR #227 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、问题
 
