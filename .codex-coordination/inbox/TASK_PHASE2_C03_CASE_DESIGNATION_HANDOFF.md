@@ -1,10 +1,10 @@
-# TASK_PHASE2_C03_CASE_DESIGNATION_HANDOFF（交接，待确认）
+# TASK_PHASE2_C03_CASE_DESIGNATION_HANDOFF（交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | 第三次真实试用问题清单 H3（`docs/phase2/track-c/TASK_PHASE2_C03_ENFORCEMENT_REVIEW_THIRD_REAL_TRIAL_FINDINGS.md`）；`PHASE_2_ROADMAP.md` 已知事项"同一文件夹含多个执行案号时，审查对象由运行者推断（已标律师复核），应先请律师指定"；所有者 2026-12-07 选定处理 |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认，授权按第三节实施并复验。PR #250 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、问题
 
