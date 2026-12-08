@@ -4,7 +4,7 @@
 | --- | --- |
 | 依据 | `.codex-coordination/inbox/TASK_PHASE2_IP_CORE_RULES_READ_HANDOFF.md`（已确认，PR #257） |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认本结果并同意合入改动。PR #258 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、结论
 
