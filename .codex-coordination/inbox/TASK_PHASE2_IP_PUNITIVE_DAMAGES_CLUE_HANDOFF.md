@@ -1,10 +1,10 @@
-# TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_HANDOFF（交接，待确认）
+# TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_HANDOFF（交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_AUTHORITY_UPDATE_2026_11_OTHER_PLUGINS_RESULT.md` 第 2.3 节观察 3；`PHASE_2_ROADMAP.md` 已知事项"`ip-legal`：知识产权惩罚性赔偿司法解释线索在核心规则中写在专利项下，适用范围更宽，位置待调整"；所有者 2026-12-07 选定处理 |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认，授权按第四节实施并复验。PR #253 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、问题
 
