@@ -1,11 +1,11 @@
-# TASK_PHASE2_IP_CORE_RULES_READ_HANDOFF（交接，待确认）
+# TASK_PHASE2_IP_CORE_RULES_READ_HANDOFF（交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_V2_RESULT.md`（PR #256）第四节：`ip-legal` 技能没有明确要求读取核心规则，两轮十次运行中有两次没有读取；所有者 2026-12-07 选定另起交接，要求读取核心规则，并与惩罚性赔偿线索调位置一并复验 |
 | 前序交接 | `TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_HANDOFF.md`（PR #253）、`TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_V2_HANDOFF.md`（PR #255） |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认，授权按第三节实施并复验。PR #257 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、问题
 
