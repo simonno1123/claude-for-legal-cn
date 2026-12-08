@@ -1,11 +1,11 @@
-# TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_V2_HANDOFF（修订交接，待确认）
+# TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_V2_HANDOFF（修订交接，已确认）
 
 | 字段 | 值 |
 | --- | --- |
 | 依据 | `docs/phase2/track-c/TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_RESULT.md`（PR #254）：判定标准第 1、2 项满足，第 3 项在一次运行中未满足，改动未合入；所有者 2026-12-07 选定另起修订交接 |
 | 前序交接 | `.codex-coordination/inbox/TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_HANDOFF.md`（PR #253） |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认，授权按第三节实施并复验。PR #255 经 Codex 评审（第 1 轮无发现） |
 
 ## 一、修订内容
 
