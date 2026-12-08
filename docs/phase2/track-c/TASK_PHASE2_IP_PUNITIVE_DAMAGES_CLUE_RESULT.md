@@ -4,7 +4,7 @@
 | --- | --- |
 | 依据 | `.codex-coordination/inbox/TASK_PHASE2_IP_PUNITIVE_DAMAGES_CLUE_HANDOFF.md`（已确认，PR #253） |
 | 起草 | Claude（记录人），2026-12-07 |
-| 状态 | 待所有者确认 |
+| 状态 | **已确认（2026-12-07）。** 所有者确认本结果并同意合并；改动不合入。PR #254 经 Codex 评审（第 1 轮 P0 1 项，已改；第 2 轮无发现） |
 
 ## 一、结论
 
