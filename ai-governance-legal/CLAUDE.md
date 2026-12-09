@@ -24,9 +24,9 @@ State files live beside the practice profile:
 
 This file is the plugin template and operating standard. Do not write user facts
 into this file. If the practice profile is missing or contains `[PLACEHOLDER]`
-or `[PENDING]`, stop before substantive work and ask the user to run
-`/ai-governance-legal:cold-start-interview`. The only commands that may run
-before setup are `cold-start-interview`, `customize`, and
+or `[PENDING]`, the skill does not stop: follow "执业画像缺失时的统一处理" at the end of
+this file and recommend running `/ai-governance-legal:cold-start-interview`.
+Commands that are designed to run before setup are `cold-start-interview`, `customize`, and
 `cold-start-interview --check-integrations`.
 
 All outputs are internal legal/compliance analysis drafts. They are not final
@@ -160,3 +160,12 @@ Skills must preserve state when relevant:
 - `/ai-governance-legal:reg-gap-analysis`: convert new China AI rules into gap actions.
 - `/ai-governance-legal:matter-workspace`: organize AI compliance projects with matter isolation.
 - `/ai-governance-legal:customize`: update the practice profile and related state files without creating a second profile.
+
+## 执业画像缺失时的统一处理
+
+适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。

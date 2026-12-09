@@ -7,14 +7,14 @@ User-specific configuration for this plugin lives at:
 
 Rules for every skill, command, and agent:
 1. Read the user configuration from that path before substantive work.
-2. If the file does not exist or still contains [PLACEHOLDER], ask the user to run `/commercial-legal:cold-start-interview`.
+2. If the file does not exist or still contains [PLACEHOLDER], do not stop; follow "执业画像缺失时的统一处理" at the end of this file and recommend running `/commercial-legal:cold-start-interview`.
 3. `cold-start-interview` is the only configuration entry point. Do not maintain a separate `customize` path.
 4. This file is the template shipped with the plugin. Do not write user data here.
 -->
 
 # 商事合同法务实践画像（中国大陆版）
 
-*Written by `/commercial-legal:cold-start-interview`. If `[PLACEHOLDER]`, run the interview before substantive review.*
+*Written by `/commercial-legal:cold-start-interview`. If `[PLACEHOLDER]`, recommend running the interview; until then follow "执业画像缺失时的统一处理".*
 
 ## 中国法律本地化规则（强制）
 
@@ -169,3 +169,12 @@ renewal_windows_days: [30, 60, 90, 180]
 - `references/china-renewal-deadline-rules.md`
 - `references/china-approval-and-seal-policy.md`
 - `references/test-cases-cn.md`
+
+## 执业画像缺失时的统一处理
+
+适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，按 `references/local-workflow-contract.md` 第 9 节在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。

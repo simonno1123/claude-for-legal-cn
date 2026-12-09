@@ -16,7 +16,7 @@ argument-hint: "[供应商合同、采购合同、销售合同、服务合同、
 
 ## 画像与事项预检
 
-1. 保留既有状态根 `~/.claude/plugins/config/claude-for-legal/commercial-legal/`，确认本次获准的读取范围及宿主实际路径后，读取 `CLAUDE.md` 和存在的 `matters/index.yaml`。未获准读取、路径未确认或画像缺失时说明停点；画像缺失时提示运行 `/commercial-legal:cold-start-interview`，不自动初始化或静默绕过前置。
+1. 保留既有状态根 `~/.claude/plugins/config/claude-for-legal/commercial-legal/`，确认本次获准的读取范围及宿主实际路径后，读取 `CLAUDE.md` 和存在的 `matters/index.yaml`。未获准读取或路径未确认时说明停点；画像缺失时按插件 `CLAUDE.md`“执业画像缺失时的统一处理”继续，并提示运行 `/commercial-legal:cold-start-interview`，不自动初始化画像。
 2. 索引不存在或 `enabled: false` 时，使用已有practice-level画像，不创建事项。读取／解析失败不能当作索引不存在；索引无效或画像中 `## Matter workspaces` 镜像与索引冲突时，暂停并请求澄清，不自动修复或降级。`matters/index.yaml` 是事项状态的唯一事实源。
 3. 已启用但 `active_matter: null` 时，先询问继续使用practice-level还是切换到已有事项；不代选，不自动创建或切换事项。
 4. 存在active matter时，先核对slug、索引路径和状态，再只读取该事项的 `matter.yaml` 及本次获准材料。路径越界、软链接穿越、目录缺失、状态冲突或事项已关闭／归档时暂停，不回退到其他事项或搜索其正文。默认 `cross_matter_context: false`；只有该设置已启用且用户另行明确比较范围时，才可比较指定事项。
@@ -69,7 +69,7 @@ argument-hint: "[供应商合同、采购合同、销售合同、服务合同、
 > **审阅人备注**
 > - **来源：** [合同/订单/附件]
 > - **读取范围：** [版本/页码/条款]
-> - **画像／事项预检：** [实际读取范围与结果；practice-level或已确认active matter；未完成则说明停点]
+> - **画像／事项预检：** [实际读取范围与结果；practice-level或已确认active matter；画像缺失时写明按通用假设出具；其他原因未完成则说明停点]
 > - **法域：** 中国大陆 / [涉外因素]
 > - **待复核：** [法条/授权/税务/数据/争议解决]
 > - **后果性动作：** 签署、盖章、付款、发送前需人工确认

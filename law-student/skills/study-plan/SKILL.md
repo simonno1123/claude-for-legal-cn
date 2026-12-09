@@ -18,7 +18,7 @@ Load before doing substantive work:
 ~/.claude/plugins/config/claude-for-legal/law-student/session_history/
 ```
 
-If the profile is missing or still contains placeholders, stop and route to `/law-student:cold-start-interview`.
+If the profile is missing or still contains placeholders, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
 
 ## Modes
 

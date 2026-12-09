@@ -13,7 +13,7 @@ argument-hint: "[list | add | edit <id> | classify <id> | show <id>]"
 - Use China Mainland tags and separate filing/assessment fields.
 - Do not collapse algorithm filing and generative AI service filing/security assessment into one field.
 - Read and write `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/ai-systems.yaml`.
-- If the practice profile is missing, direct the user to `/ai-governance-legal:cold-start-interview` first.
+- If the practice profile is missing, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/ai-governance-legal:cold-start-interview`.
 
 ## Storage
 

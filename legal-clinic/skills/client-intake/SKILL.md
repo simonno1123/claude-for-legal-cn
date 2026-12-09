@@ -19,7 +19,7 @@ Read:
 ~/.claude/plugins/config/claude-for-legal/legal-clinic/guides/
 ```
 
-If setup is missing, stop and route to `/legal-clinic:cold-start-interview`.
+If setup is missing, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md`: the intake may be drafted, but it is marked as an unconfigured draft and must go to the supervising teacher/lawyer before any use; route the supervisor to `/legal-clinic:cold-start-interview`.
 
 ## Intake Workflow
 
