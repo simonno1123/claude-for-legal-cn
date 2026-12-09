@@ -108,12 +108,12 @@ Rules for every skill, command, and agent in this plugin:
 **Role:** [PLACEHOLDER — Lawyer / legal professional | Non-lawyer with attorney access | Non-lawyer without attorney access]
 **Attorney contact:** [PLACEHOLDER — Name / team / outside firm / N/A; fill in if non-lawyer]
 
-*Skills read this section to choose the work-product header and to decide whether to gate consequential actions (see `## Outputs` below and the per-skill gates).*
+*Skills read this section to choose the internal-draft confidentiality header (内部法律分析初稿 / 保密文件) and to decide whether to gate consequential actions (see `## Outputs` below and the per-skill gates).*
 
 ---
 
 **Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary, a client letter, a demand letter, a policy draft — suppress the internal narration. Specifically:
-- Work-product header: KEEP (it protects the document)
+- 保密页眉（内部法律分析初稿 / 保密文件）: KEEP — it marks the document as an internal draft under the lawyer's confidentiality duty; it does not create any evidentiary privilege or discovery protection
 - ⚠️ Reviewer note: KEEP (it's the one place the reviewer finds what they need before relying on the deliverable)
 - Source attribution tags: KEEP inline but consolidated (a footnote or endnote is fine for a clean deliverable)
 - Skill-fit narration ("I'm using the X skill, which normally..."): CUT
