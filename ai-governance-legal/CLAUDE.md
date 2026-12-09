@@ -75,7 +75,7 @@ user-provided source in this session.
 Source tags describe what was actually read:
 
 - `[官方来源]` - official PRC regulator, standard, filing system, or government source read in this session.
-- `[legal-data]` - returned by the configured local legal-data layer.
+- `[legal-data]` - returned by an authorized legal-database MCP configured by the user (see `CONNECTORS.md` section 7), labelled with the service name.
 - `[用户提供]` - pasted, uploaded, or pointed to by the user.
 - `[企业制度库]` - read from the user's policy, inventory, vendor playbook, output folder, or matter workspace.
 - `[模型知识待核验]` - not retrieved in this session.

@@ -12,7 +12,7 @@
 - 当前 12 个根模块共有 162 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 169。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`。
 - 保留并接入 `references/china-legal-standards.md` 作为全局中国法引用、来源、审阅和争议解决规范。
 - 12 个第一方插件均位于根目录并进入默认 Marketplace；不存在 10+2 或教育/公益模块降权。
-- 12 个根模块 `.mcp.json` 使用统一中国占位配置；本地 `legal-data` 仅提供样例索引，WPS、商业数据库和企业系统仍是未生产接入的 Provider 占位。
+- 12 个根模块 `.mcp.json` 不声明任何连接器（2026-12-09，测试报告 S2）；法律数据库由使用者本机接入授权 MCP（CONNECTORS.md 第七节），仓库内 `legal-data` 为可选自部署样例。
 - 原国际办公协作、境外案例检索和境外诉讼数据连接器封存至 `references/international-extensions.md`。
 - 新增 `references/us-to-cn-legal-terms.md`，并在根 `CLAUDE.md` 中加入中国法语境下的强制术语替换约束。
 - 第三方 `external_plugins/cocounsel-legal` 标记为非中国版默认插件。

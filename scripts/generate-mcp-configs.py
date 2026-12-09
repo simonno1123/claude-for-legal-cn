@@ -25,8 +25,8 @@ def build_output(template: dict, module: dict) -> dict:
         "mcpServers": servers,
         "chinaLocalizationNote": (
             "中国版 MCP 配置统一由 scripts/generate-mcp-configs.py 生成。"
-            "法律法规和案例能力统一走 legal-data；政府源通常通过本地索引、"
-            "人工上传或企业自建采集管道接入；商业源需企业自有授权。"
+            "默认插件不声明连接器；法律法规和案例能力（legal-data 能力层）由使用者本机配置的"
+            "授权法律数据库 MCP 提供，见仓库 CONNECTORS.md 第七节；未配置时使用 Local File Mode。"
             f"{module['noteSuffix']}"
         ),
         "recommendedCategories": module["categories"],

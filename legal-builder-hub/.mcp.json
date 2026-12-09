@@ -1,35 +1,6 @@
 {
-  "mcpServers": {
-    "legal-data": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "connectors/legal-data/server.js"
-      ],
-      "title": "统一中国法律数据层",
-      "description": "统一提供法律法规、法条、案例、引用核验、最高人民法院法答网精选系列司法问答和案例权威排序能力；当前内置最小本地索引 server，后续可路由至官方本地索引、元典、北大法宝、法律之星或人工上传材料。",
-      "env": {
-        "LEGAL_DATA_PROVIDER": "${LEGAL_DATA_PROVIDER:auto}",
-        "YUANDIAN_API_KEY": "${YUANDIAN_API_KEY}",
-        "PKULAW_API_KEY": "${PKULAW_API_KEY}",
-        "LAW_STAR_API_KEY": "${LAW_STAR_API_KEY}",
-        "LOCAL_LEGAL_INDEX": "${LOCAL_LEGAL_INDEX:./data/legal-index}"
-      }
-    },
-    "wps-cloud-docs": {
-      "type": "http",
-      "url": "${WPS_CLOUD_DOCS_MCP_URL}",
-      "title": "WPS / 金山文档 (占位)",
-      "description": "读取企业云端 Word、Excel、PDF、制度、合同、案件材料和人工上传文件；未配置时使用 Local File Mode。"
-    },
-    "cn-collaboration": {
-      "type": "http",
-      "url": "${CN_COLLAB_MCP_URL}",
-      "title": "飞书 / 钉钉 / 企业微信 (占位)",
-      "description": "用于工具构建团队的任务流转和审查提醒。"
-    }
-  },
-  "chinaLocalizationNote": "中国版 MCP 配置统一由 scripts/generate-mcp-configs.py 生成。法律法规和案例能力统一走 legal-data；政府源通常通过本地索引、人工上传或企业自建采集管道接入；商业源需企业自有授权。法律工具构建模块默认通过 legal-data 测试标准化法律法规、法条、案例和引用核验接口。",
+  "mcpServers": {},
+  "chinaLocalizationNote": "中国版 MCP 配置统一由 scripts/generate-mcp-configs.py 生成。默认插件不声明连接器；法律法规和案例能力（legal-data 能力层）由使用者本机配置的授权法律数据库 MCP 提供，见仓库 CONNECTORS.md 第七节；未配置时使用 Local File Mode。法律工具构建模块通过 legal-data 能力层测试标准化法律法规、法条、案例和引用核验接口。",
   "recommendedCategories": [
     "legal-mcp-builder",
     "china-legal-data",

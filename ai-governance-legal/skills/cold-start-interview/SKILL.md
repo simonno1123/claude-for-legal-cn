@@ -20,7 +20,7 @@ argument-hint: "[--redo | --check-integrations | --full | enterprise / product /
 
 ### `--check-integrations`
 
-1. Inspect declared integrations in `.mcp.json`: `legal-data` and `wps-cloud-docs`.
+1. Inspect which authorized legal-database MCPs and document connectors are available in the current session (see `CONNECTORS.md` section 7 at the repo root); the plugin declares no connectors by default.
 2. Mark an integration as `已连接` only if a real tool call succeeds in the current session.
 3. If a connector is declared but untested, mark `已配置未核验`.
 4. If unavailable, document fallback: user-provided files, local paths, and manual official-source verification.
