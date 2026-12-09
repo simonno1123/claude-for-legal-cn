@@ -29,9 +29,9 @@ argument-hint: "[--redo | --check-integrations | --full]"
 
 ### `--check-integrations`
 
-1. 检查 `.mcp.json` 中声明的 `legal-data` 与 `wps-cloud-docs` 是否存在。
+1. 检查当前会话是否已接入授权法律数据库 MCP（见仓库根目录 `CONNECTORS.md` 第七节）及文档类连接器；插件默认不声明任何连接器。
 2. 只有实际工具调用成功时才标为 `已连接`；无法测试时标为 `已配置未核验`。
-3. 不得因 `.mcp.json` 存在就宣称数据源已生产级接入。
+3. 不得因连接器已配置就宣称数据源已经核验或可替代官方来源。
 4. 更新配置中的 `## 可用集成` 表。
 
 输出：

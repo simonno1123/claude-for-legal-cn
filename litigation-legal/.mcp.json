@@ -1,41 +1,6 @@
 {
-  "mcpServers": {
-    "legal-data": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "connectors/legal-data/server.js"
-      ],
-      "title": "统一中国法律数据层",
-      "description": "统一提供法律法规、法条、案例、引用核验、最高人民法院法答网精选系列司法问答和案例权威排序能力；当前内置最小本地索引 server，后续可路由至官方本地索引、元典、北大法宝、法律之星或人工上传材料。",
-      "env": {
-        "LEGAL_DATA_PROVIDER": "${LEGAL_DATA_PROVIDER:auto}",
-        "YUANDIAN_API_KEY": "${YUANDIAN_API_KEY}",
-        "PKULAW_API_KEY": "${PKULAW_API_KEY}",
-        "LAW_STAR_API_KEY": "${LAW_STAR_API_KEY}",
-        "LOCAL_LEGAL_INDEX": "${LOCAL_LEGAL_INDEX:./data/legal-index}"
-      }
-    },
-    "wps-cloud-docs": {
-      "type": "http",
-      "url": "${WPS_CLOUD_DOCS_MCP_URL}",
-      "title": "WPS / 金山文档 (占位)",
-      "description": "读取企业云端 Word、Excel、PDF、制度、合同、案件材料和人工上传文件；未配置时使用 Local File Mode。"
-    },
-    "cn-court-docket": {
-      "type": "http",
-      "url": "${CN_COURT_DOCKET_MCP_URL}",
-      "title": "法院案件进度 / 执行信息 (占位)",
-      "description": "读取法院案件进度、开庭、送达、执行和保全信息。"
-    },
-    "cn-arbitration": {
-      "type": "http",
-      "url": "${CN_ARBITRATION_DOCKET_MCP_URL}",
-      "title": "仲裁机构案件系统 (占位)",
-      "description": "读取仲裁案件进度、开庭、答辩和裁决信息。"
-    }
-  },
-  "chinaLocalizationNote": "中国版 MCP 配置统一由 scripts/generate-mcp-configs.py 生成。法律法规和案例能力统一走 legal-data；政府源通常通过本地索引、人工上传或企业自建采集管道接入；商业源需企业自有授权。诉讼仲裁模块默认通过 legal-data 查询程序法、案例和裁判规则；案件进度、仲裁系统和保全台账作为额外占位连接器。",
+  "mcpServers": {},
+  "chinaLocalizationNote": "中国版 MCP 配置统一由 scripts/generate-mcp-configs.py 生成。默认插件不声明连接器；法律法规和案例能力（legal-data 能力层）由使用者本机配置的授权法律数据库 MCP 提供，见仓库 CONNECTORS.md 第七节；未配置时使用 Local File Mode。诉讼仲裁模块通过 legal-data 能力层查询程序法、案例和裁判规则。",
   "recommendedCategories": [
     "laws-regulations",
     "cases",

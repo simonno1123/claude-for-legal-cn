@@ -30,7 +30,7 @@ https://github.com/user-attachments/assets/51394f0a-5277-4fe2-b81c-5c5e9ac876b5
    /privacy-legal:cold-start-interview
    ```
 
-6. **确认法律研究模式。** 仓库自带的 `legal-data` 仅是读取本地 JSON 索引的最小 server；未配置授权数据源时，引用应标记为待核验。北大法宝等商业数据库及企业系统需要部署方另行取得授权并实现连接器，本仓库不内置其生产接口。
+6. **确认法律研究模式。** 默认插件不声明连接器；法律数据库由使用者在本机自行接入授权 MCP（见 CONNECTORS.md 第七节），仓库内 `legal-data` 仅是可选的本地 JSON 索引样例 server；未配置授权数据源时，引用应标记为待核验。北大法宝等商业数据库及企业系统需要部署方另行取得授权并实现连接器，本仓库不内置其生产接口。
 
 ## 安装为用户级而非项目级
 
@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/51394f0a-5277-4fe2-b81c-5c5e9ac876b5
 
 ## 插件包含的内容
 
-12 个根级第一方插件、5 个托管代理 cookbook、一个最小本地 `legal-data` server，以及若干未生产接入的占位连接器。完整参考见 [README.md](README.md)。
+12 个根级第一方插件、5 个托管代理 cookbook、一个可选的本地 `legal-data` 样例 server；默认插件不声明任何连接器。完整参考见 [README.md](README.md)。
 
 ## 遇到问题？
 

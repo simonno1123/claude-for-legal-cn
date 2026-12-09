@@ -137,10 +137,8 @@ def check_marketplace(errors: list[str]) -> None:
 def check_mcp(errors: list[str]) -> None:
     template = load_json(ROOT / "scripts" / "mcp-template.json", errors)
     if template:
-        legal_data = template.get("baseServers", {}).get("legal-data", {})
-        args = legal_data.get("args", [])
-        if "connectors/legal-data/server.js" not in args:
-            fail(errors, "scripts/mcp-template.json must route legal-data to connectors/legal-data/server.js")
+        if template.get("baseServers"):
+            fail(errors, "scripts/mcp-template.json baseServers must stay empty: default plugins declare no connectors (test report S2)")
 
     server = ROOT / "connectors" / "legal-data" / "server.js"
     sample_index = ROOT / "connectors" / "legal-data" / "local-index.sample.json"
@@ -167,8 +165,8 @@ def check_mcp(errors: list[str]) -> None:
         mcp = load_json(ROOT / module / ".mcp.json", errors)
         if not mcp:
             continue
-        if "legal-data" not in mcp.get("mcpServers", {}):
-            fail(errors, f"{module}/.mcp.json must include legal-data")
+        if mcp.get("mcpServers"):
+            fail(errors, f"{module}/.mcp.json must not declare default connectors (test report S2)")
 
 
 def check_test_cases(errors: list[str]) -> None:
@@ -195,8 +193,8 @@ def check_docs(errors: list[str]) -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if "legal-data" not in readme or "connectors/legal-data/server.js" not in readme:
         fail(errors, "README.md must document the local legal-data server")
-    if "其他企业系统连接器仍为占位" not in readme:
-        fail(errors, "README.md must distinguish legal-data from other placeholder enterprise connectors")
+    if "默认插件不声明任何连接器" not in readme:
+        fail(errors, "README.md must state that default plugins declare no connectors")
 
 
 def require_tokens(

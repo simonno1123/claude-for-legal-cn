@@ -42,7 +42,7 @@ argument-hint: "[--redo | --check-integrations | --full]"
 
 - 你是企业法务、HR、外部律师，还是非法律业务人员？
 - 是否有中国执业律师或企业法务作为复核人？
-- 是否已配置 `npc-law-database`、`gov-regulatory-sites`、`wps-cloud-docs`？
+- 当前会话是否已接入授权法律数据库 MCP（见仓库根目录 `CONNECTORS.md` 第七节）？插件默认不声明连接器。
 - 未配置 MCP 时，是否采用 Local File Mode 上传劳动合同、员工手册、工资表、社保公积金表、考勤表？
 
 连接器只有实际调用成功才标记为 `✓`；配置但未验证标记为 `⚪`。

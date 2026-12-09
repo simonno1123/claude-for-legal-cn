@@ -46,16 +46,11 @@ Phase 1 不重新排序业务价值，也不把状态化工作流或真实外部
 
 在你的 MCP 客户端（如 Claude Desktop、Cursor 等）中配置项目路径，并激活默认的插件 Marketplace 配置文件。
 
-### 2. 配置中国连接器占位 (MCP)
+### 2. 接入法律数据库（MCP，可选）
 
-项目在 `.mcp.json` 中配置统一中国法律数据层，并预留国内办公与企业法务系统接口。除本地样例 `legal-data` server 外，其他接口均需要部署方自行实现和授权：
+默认插件不声明任何连接器（各插件 `.mcp.json` 的 `mcpServers` 为空），安装后不会启动任何本地或远程服务。法律法规、法条、案例和引用核验等 `legal-data` 能力，由使用者在本机 Claude Code 用户配置中自行接入的授权法律数据库 MCP 提供（例如北大法宝、聚法、企查查），密钥只保存在本机；能力映射和使用规则见 [CONNECTORS.md](CONNECTORS.md) 第七节。
 
-- `legal-data`: 已提供 `connectors/legal-data/server.js` 最小本地 MCP server，默认读取 `LOCAL_LEGAL_INDEX` 本地 JSON 索引；未配置时仅使用样例索引做离线冒烟测试。
-- `npc-law-database`: 国家法律法规数据库 / 中国人大网流式检索入口，现已收敛到 `legal-data` 统一层。
-- `gov-regulatory-sites`: 国务院及各部委、地方监管官网动态合规检查
-- `wps-cloud-docs`: 金山文档 / WPS WebOffice 云端文件同步
-
-其他企业系统连接器仍为占位，包括 CLM、电子签章、法院/仲裁案件进度、项目管理和协同系统。它们用于部署方按自身授权环境桥接，不表示仓库已经内置商业 API 或真实凭证。
+仓库另保留 `connectors/legal-data/server.js` 作为可选的自部署样例：它只读取 `LOCAL_LEGAL_INDEX` 指向的本地 JSON 索引，未配置时仅使用样例索引做离线冒烟测试，不随插件安装。CLM、电子签章、法院/仲裁案件进度、项目管理和协同系统等企业连接器，由部署方按自身授权环境另行接入。
 
 注：若未配置云端 MCP 连接器，系统默认激活 **Local File Mode**，你可直接向 Claude 拖入本地 `.docx`、`.xlsx`、`.pdf` 用工材料，Claude 将利用 Context Window 进行结构化解析。
 

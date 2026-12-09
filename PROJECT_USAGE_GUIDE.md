@@ -8,7 +8,7 @@
 
 `claude-for-legal-cn` 是面向中国大陆法律体系的 AI 法律协同插件集合。Phase 1 定位为中国执业律师和企业法务 AI 辅助工具基础层：完成中国法实体内容、12 个根模块、基线可运行性与文档真实性对齐，并保留上游职责映射。
 
-当前仓库包含 12 个根级中国法模块、案例规则层、MCP 占位配置和本地最小 `legal-data` server。Phase 1.5 已交付本地状态化工作流；Phase 2 承接真实 Provider、外部自动化、跨境专业包和高权限生态操作。阶段划分不是模块价值排序。
+当前仓库包含 12 个根级中国法模块、案例规则层、可选的本地 `legal-data` 样例 server（默认插件不声明连接器，法律数据库由使用者本机接入授权 MCP）。Phase 1.5 已交付本地状态化工作流；Phase 2 承接真实 Provider、外部自动化、跨境专业包和高权限生态操作。阶段划分不是模块价值排序。
 
 项目范围以 [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) 为准；上游映射以 [docs/UPSTREAM_MAPPING_MATRIX.md](docs/UPSTREAM_MAPPING_MATRIX.md) 为基线。
 

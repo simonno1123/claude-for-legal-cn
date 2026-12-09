@@ -1,27 +1,4 @@
 {
-  "_comment": "MCP 连接器基座模板。由 scripts/generate-mcp-configs.py 读取，用于生成各模块 .mcp.json。",
-  "baseServers": {
-    "legal-data": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "connectors/legal-data/server.js"
-      ],
-      "title": "统一中国法律数据层",
-      "description": "统一提供法律法规、法条、案例、引用核验、最高人民法院法答网精选系列司法问答和案例权威排序能力；当前内置最小本地索引 server，后续可路由至官方本地索引、元典、北大法宝、法律之星或人工上传材料。",
-      "env": {
-        "LEGAL_DATA_PROVIDER": "${LEGAL_DATA_PROVIDER:auto}",
-        "YUANDIAN_API_KEY": "${YUANDIAN_API_KEY}",
-        "PKULAW_API_KEY": "${PKULAW_API_KEY}",
-        "LAW_STAR_API_KEY": "${LAW_STAR_API_KEY}",
-        "LOCAL_LEGAL_INDEX": "${LOCAL_LEGAL_INDEX:./data/legal-index}"
-      }
-    },
-    "wps-cloud-docs": {
-      "type": "http",
-      "url": "${WPS_CLOUD_DOCS_MCP_URL}",
-      "title": "WPS / 金山文档 (占位)",
-      "description": "读取企业云端 Word、Excel、PDF、制度、合同、案件材料和人工上传文件；未配置时使用 Local File Mode。"
-    }
-  }
+  "_comment": "MCP 连接器基座模板。由 scripts/generate-mcp-configs.py 读取。默认插件不声明任何连接器（2026-12-09 所有者决定，测试报告 S2）：法律数据由使用者本机配置的授权 MCP 提供，见 CONNECTORS.md 第七节；仓库内 connectors/legal-data 为可选的自部署样例。",
+  "baseServers": {}
 }
