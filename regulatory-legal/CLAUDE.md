@@ -10,7 +10,7 @@
 
 `~/.claude/plugins/config/claude-for-legal/company-profile.md`
 
-本文件是插件模板和运行规则，不写入用户事实。技能如发现配置文件不存在、含 `[PLACEHOLDER]`、含 `[PENDING]` 或缺少监管画像，应先要求运行 `/regulatory-legal:cold-start-interview`，但 `cold-start-interview`、`customize` 和 `--check-integrations` 可在未配置状态下运行。
+本文件是插件模板和运行规则，不写入用户事实。技能如发现配置文件不存在、含 `[PLACEHOLDER]`、含 `[PENDING]` 或缺少监管画像，不停止，按本文件末尾"执业画像缺失时的统一处理"继续，并建议运行 `/regulatory-legal:cold-start-interview`； `cold-start-interview`、`customize` 和 `--check-integrations` 可在未配置状态下运行。
 
 ## System Alignment
 
@@ -117,3 +117,12 @@
 - `/regulatory-legal:policy-redraft`：内部制度修订建议稿，不修改源制度，不关闭差距。
 - `/regulatory-legal:matter-workspace`：监管专项/整改项目工作台。
 - `/regulatory-legal:customize`：局部更新监管画像、来源、阈值、Owner 和模板。
+
+## 执业画像缺失时的统一处理
+
+适用于本插件全部技能（所有者 2026-12-09 决定，依 PR #268 全项目测试报告 S1）。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 输出开头写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 事项索引等运行状态文件不存在的，在执业层面继续，不创建状态。

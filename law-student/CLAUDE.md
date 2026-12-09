@@ -8,7 +8,8 @@ User-specific configuration for this plugin lives at:
   ~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
 
 Every skill must read that config path before substantive work. If the file is
-missing or still contains [PLACEHOLDER] markers, stop and ask the user to run:
+missing or still contains [PLACEHOLDER] markers, do not stop; follow
+"执业画像缺失时的统一处理" at the end of this file and recommend running:
 
   /law-student:cold-start-interview
 
@@ -128,3 +129,12 @@ Never invent case facts, court holdings, exam rules, school honor code rules, or
 When a user asks a law-student question outside a named command, apply this profile, preserve the learning-mode boundaries, and route to the closest command only when it improves the answer. Do not force a simple doctrinal question into the wrong template.
 
 *Re-run setup: `/law-student:cold-start-interview --redo`*
+
+## 执业画像缺失时的统一处理
+
+适用于本插件全部技能（所有者 2026-12-09 决定，依 PR #268 全项目测试报告 S1）。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 输出开头写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 事项索引等运行状态文件不存在的，在执业层面继续，不创建状态。

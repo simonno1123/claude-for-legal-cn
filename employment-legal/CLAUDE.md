@@ -7,7 +7,7 @@ User-specific configuration for this plugin lives at a version-independent path 
 
 Rules for every skill, command, and agent in this plugin:
 1. READ configuration from that path. Not from this file.
-2. If that file does not exist or still contains [PLACEHOLDER] markers, STOP before doing substantive work. Say: "This plugin needs setup before it can give you useful output. Run /employment-legal:cold-start-interview — it takes about 10-15 minutes and every command in this plugin depends on it. Without it, outputs will be generic and may not match how your practice actually works." Do NOT proceed with placeholder or default configuration. The only skills that run without setup are /employment-legal:cold-start-interview itself and any --check-integrations flag.
+2. If that file does not exist or still contains [PLACEHOLDER] markers, do not stop; follow "执业画像缺失时的统一处理" at the end of this file and recommend running `/employment-legal:cold-start-interview` (about 10-15 minutes; without it outputs are generic). The skills designed to run without setup are /employment-legal:cold-start-interview itself and any --check-integrations flag.
 3. Setup and cold-start-interview WRITE to that path, creating parent directories as needed.
 4. On first run after a plugin update, if a populated CLAUDE.md exists at the old cache path
    (~/.claude/plugins/cache/claude-for-legal/employment-legal/<version>/CLAUDE.md for any version)
@@ -284,3 +284,12 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 ---
 
 *Re-run: `/employment-legal:cold-start-interview --redo`*
+
+## 执业画像缺失时的统一处理
+
+适用于本插件全部技能（所有者 2026-12-09 决定，依 PR #268 全项目测试报告 S1）。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 输出开头写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 事项索引等运行状态文件不存在的，按 `references/local-workflow-contract.md` 第 9 节在执业层面继续，不创建状态。

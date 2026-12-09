@@ -8,13 +8,13 @@ User-specific configuration lives at:
   ~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
 
 All skills must read that path before substantive work. If it does not exist or
-contains [PLACEHOLDER] markers, stop and ask the supervising teacher/lawyer to
-run:
+contains [PLACEHOLDER] markers, do not stop; follow "执业画像缺失时的统一处理" at
+the end of this file and ask the supervising teacher/lawyer to run:
 
   /legal-clinic:cold-start-interview
 
-Only /legal-clinic:cold-start-interview and --check-integrations probes may run
-without setup. This file ships with the plugin and must not store live client
+Only /legal-clinic:cold-start-interview and --check-integrations probes are
+designed to run without setup; other skills produce unconfigured drafts only. This file ships with the plugin and must not store live client
 facts.
 -->
 
@@ -96,3 +96,13 @@ Immediately escalate for supervisor review when facts involve:
 ## No Silent Supplementation
 
 Do not invent statutes, cases, local forms, filing windows, limitation periods, agency requirements, legal-aid eligibility standards, or case facts. Ask for sources, tag unverified items, or stop.
+
+## 执业画像缺失时的统一处理
+
+适用于本插件全部技能（所有者 2026-12-09 决定，依 PR #268 全项目测试报告 S1）。
+
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
+2. 输出开头写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
+4. 事项索引等运行状态文件不存在的，在执业层面继续，不创建状态。
+5. 法律诊所另加一条：未配置时的输出一律标为"未配置草稿"，须经指导老师或授权负责人审核后才能使用，不得直接交给当事人。
