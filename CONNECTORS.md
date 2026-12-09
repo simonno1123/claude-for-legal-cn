@@ -112,3 +112,36 @@
 - `workflow-docs`：WPS/金山文档、CLM、电子签约、飞书、钉钉、企业微信。
 
 当前优先级只聚焦 `legal-data`：法律法规与案例。
+
+## 七、已授权商业 MCP（可选，本机配置）
+
+本节记录所有者本机已授权的 22 个远程 HTTP MCP 服务与 `legal-data`、`enterprise-data` 能力的对应关系。
+
+- **不进入默认配置。** 这些服务需要各自的商业授权，不写入 `scripts/mcp-template.json`、`scripts/mcp-modules.json` 或任何模块 `.mcp.json`；未订阅的用户不受影响。
+- **密钥不进仓库。** 服务地址与 Authorization 只保存在使用者本机的 Claude Code 用户配置中；本仓库任何文件不得写入密钥、令牌或含令牌的地址。
+- **技能不写具体工具名。** 技能仍按本文件第一节的统一能力表述；下表只用于说明本机已安装时由哪个服务承担哪项能力。
+- 下表"对应能力"按服务地址名称归类，各服务的具体工具清单尚未经连通测试核对。
+
+| 服务名 | 供应商 | 对应能力 | 层 |
+|---|---|---|---|
+| `pkulaw-search` | 北大法宝 | `law_search`、`article_lookup`、`regulation_detail`、`citation_check` | legal-data |
+| `jufa-law` | 聚法 | `law_search`、`article_lookup` | legal-data |
+| `jufa-case` | 聚法 | `case_search`、`case_detail` | legal-data |
+| `jufa-jcws` | 聚法 | 裁判文书检索（按名称归类） | legal-data |
+| `qcc-legal-regulation` | 企查查 | `law_search` | legal-data |
+| `qcc-legal-case` | 企查查 | `case_search` | legal-data |
+| `jufa-company`、`qcc-company`、`qcc-operation`、`qcc-executive` | 聚法、企查查 | 企业工商、经营、高管 | enterprise-data |
+| `jufa-dishonest` | 聚法 | 失信被执行人 | enterprise-data |
+| `jufa-auction` | 聚法 | 司法拍卖 | enterprise-data |
+| `jufa-court` | 聚法 | 法院公告、开庭等司法信息（按名称归类） | enterprise-data |
+| `jufa-penalty`、`qcc-risk` | 聚法、企查查 | 行政处罚、风险信息 | enterprise-data |
+| `jufa-trademark`、`jufa-patent`、`qcc-ipr` | 聚法、企查查 | 商标、专利等知识产权登记信息 | enterprise-data |
+| `jufa-tender`、`qcc-tender` | 聚法、企查查 | 招投标 | enterprise-data |
+| `jufa-contract`、`qcc-document` | 聚法、企查查 | 用途待确认 | — |
+
+使用规则：
+
+1. **已安装时优先使用。** 会话中已有上表服务的，法条检索、条号定位、时效状态和案例检索先用这些服务；没有的，按第二节由记录人在官方网站逐字核对，或使用人工上传、数据库导出的材料。
+2. **来源层级。** 商业库 MCP 返回的文本和时效标注，在依据时效包中记为第 4 层（商业法律数据库），注明服务名和检索日期。由 AI 检索取得的，状态先记为"待核对"，经合格复核人确认后才能改为"律师已确认"；能在第 1—3 层官方来源逐字核对的，仍以官方来源为准。
+3. **商业源不伪装成官方源。** 输出按第五节标注"商业源，基于授权范围返回"。
+4. **失信等阴性结论。** 使用者观察到 `jufa-dishonest` 可能存在漏采（待核实）。自然人"无失信记录"一类阴性结论，以中国执行信息公开网复核为准。
