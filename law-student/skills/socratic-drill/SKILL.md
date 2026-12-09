@@ -17,7 +17,7 @@ Load the student profile and any relevant weak-subject tags from:
 ~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
 ```
 
-If setup is missing, route to `/law-student:cold-start-interview`.
+If setup is missing, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
 
 ## Ask-Wait-Pushback Rule
 

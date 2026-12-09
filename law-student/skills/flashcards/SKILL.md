@@ -18,7 +18,7 @@ Read:
 ~/.claude/plugins/config/claude-for-legal/law-student/flashcards/
 ```
 
-If no profile exists, route to cold-start.
+If no profile exists, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
 
 ## Card Types
 
