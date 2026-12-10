@@ -12,7 +12,8 @@
 | `/privacy-legal:use-case-triage` | 判断新处理活动是否可推进、需 PIPIA、需跨境专项复核或应暂停 |
 | `/privacy-legal:pia-generation` | 生成个人信息保护影响评估（PIPIA）报告初稿 |
 | `/privacy-legal:dpa-review` | 审查受托处理、共同处理、对外提供、跨境提供相关协议 |
-| `/privacy-legal:dsar-response` | 起草个人信息主体权利请求的内部处理记录和对外回复 |
+| `/privacy-legal:pi-rights-request` | 起草个人信息主体权利请求的内部处理记录和对外回复 |
+| `/privacy-legal:dsar-response` | 兼容旧命令，已映射到 `pi-rights-request` |
 | `/privacy-legal:reg-gap-analysis` | 将中国新规、监管问答或执法案例转化为差距清单 |
 | `/privacy-legal:policy-monitor` | 对照隐私政策、App 权限、SDK 清单、Cookie/追踪和实际处理活动 |
 | `/privacy-legal:matter-workspace` | 按处理活动、产品、供应商、跨境项目或事件管理 opt-in 本地 YAML 生命周期 |
@@ -30,7 +31,7 @@ Phase 1.5 的 `matter-workspace` 默认关闭，可人工启用 `status/new/list
 2. 对新产品功能、营销活动、SDK 接入、AI 训练、员工数据处理或跨境共享运行 `/privacy-legal:use-case-triage`。
 3. 命中敏感个人信息、自动化决策、委托处理/对外提供/公开/跨境提供等触发项时，运行 `/privacy-legal:pia-generation`。
 4. 签署云服务、外包客服、支付、广告、数据分析、集团共享或跨境相关协议时，运行 `/privacy-legal:dpa-review`。
-5. 用户提出查阅、复制、更正、删除、撤回同意、注销账号或自动化决策解释请求时，运行 `/privacy-legal:dsar-response`。
+5. 用户提出查阅、复制、更正、删除、撤回同意、注销账号或自动化决策解释请求时，运行 `/privacy-legal:pi-rights-request`。
 
 ## 参考资料
 
