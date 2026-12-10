@@ -59,20 +59,29 @@ deadlines: []
 
 ## Initialize `review-queue.yaml`
 
+按 `skills/supervisor-review-queue/references/review-queue.yaml` 的内容初始化（同一份模板，含 `required_review` 全部类别和条目结构说明）：
+
 ```yaml
 review_queue:
+  jurisdiction: China Mainland
   states:
     - pending_review
     - approved
     - returned_with_comments
   required_review:
+    - external_submission
     - client_letter
     - filing
     - arbitration_application
+    - lawsuit_material
     - legal_aid_application
     - settlement
     - withdrawal
+    - admission_of_liability
+    - payment_commitment
+    - waiver_or_disposition
     - deadline_expiring
+    - vulnerable_party
     - case_closure
   queue: []
   log: []
