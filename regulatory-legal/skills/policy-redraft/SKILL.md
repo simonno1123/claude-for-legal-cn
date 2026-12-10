@@ -16,7 +16,7 @@ argument-hint: "[GAP-ID | 现行制度 + 新规/差距]"
 必须取得三类材料：
 
 1. Gap：`GAP-ID`、`policy-diff` 输出或用户描述。
-2. 当前制度文本：文件、粘贴文本或制度库索引位置。
+2. 当前制度文本：文件、粘贴文本，或制度库索引登记的位置（制度库索引在监管画像 `~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md` 的"制度库索引"一节）。
 3. 监管要求原文：官方来源、legal-data、用户提供或待核验来源。
 
 缺少任一项时先询问，不得从模型知识推测正式制度内容。
@@ -25,7 +25,7 @@ argument-hint: "[GAP-ID | 现行制度 + 新规/差距]"
 
 ### Step 1: 读取 gap
 
-如输入 `GAP-ID`，读取 `gap-tracker.yaml`，带入 severity、source_tag、status_verified、due、owner。
+如输入 `GAP-ID`，读取 `gap-tracker.yaml`，带入 severity、source_tag、status_verified、due、owner。旧记录没有 `severity` 字段的，按 `unassessed` 处理并在输出中提示补填，不自行判断等级。
 
 ### Step 2: 确认制度版本
 

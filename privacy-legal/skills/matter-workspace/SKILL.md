@@ -60,7 +60,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 
 ## 实质技能联动
 
-`use-case-triage`、`pia-generation`、`dpa-review`、`dsar-response`、`reg-gap-analysis` 和 `policy-monitor` 开始前读取画像与索引。已启用但没有 active matter 时，询问继续 practice-level 还是切换；存在 active matter 时只读取该事项授权材料。输出落盘须经确认，并将路径与摘要写入历史。
+`use-case-triage`、`pia-generation`、`dpa-review`、`pi-rights-request`、`reg-gap-analysis` 和 `policy-monitor` 开始前读取画像与索引。已启用但没有 active matter 时，询问继续 practice-level 还是切换；存在 active matter 时只读取该事项授权材料。输出落盘须经确认，并将路径与摘要写入历史。
 
 ## 状态输出
 

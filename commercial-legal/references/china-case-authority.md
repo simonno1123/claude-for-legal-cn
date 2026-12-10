@@ -1,117 +1,117 @@
-# China Case Authority Layer
+# 中国案例权威层
 
-This file defines how `claude-for-legal-cn` should use guiding cases, reference cases, typical cases, gazette cases, and ordinary judgments in China Mainland legal workflows.
+本文件规定 `claude-for-legal-cn` 在中国大陆法律工作流中如何使用指导性案例、参考案例、典型案例、公报案例和普通裁判文书。
 
-## Purpose
+## 目的
 
-China is a statute-centered legal system. Cases improve judgment accuracy, but they must not be treated as common-law precedent.
+中国是以制定法为中心的法律体系。案例能提高判断的准确性，但不得当作普通法意义上的先例。
 
-Use cases to:
+案例可用于：
 
-- identify adjudication rules and judicial reasoning patterns;
-- compare similar facts and distinguish different facts;
-- calibrate burden of proof, remedy risk, damages, procedure, and local court practice;
-- reduce hallucinated legal conclusions where statutes are open-textured.
+- 识别裁判规则和裁判说理思路；
+- 比对类似事实，区分不同事实；
+- 校准证明责任、救济风险、损害赔偿、程序问题和地方法院实践；
+- 在法条开放性较强时，减少凭空生成的法律结论。
 
-Do not use cases to:
+案例不得用于：
 
-- override statutes, administrative regulations, judicial interpretations, or valid mandatory rules;
-- claim binding precedent in the common-law sense;
-- invent case numbers, holding text, or court reasoning;
-- present ordinary judgments as universal national rules.
+- 推翻法律、行政法规、司法解释或有效的强制性规定；
+- 主张普通法意义上的有约束力先例；
+- 编造案号、裁判要旨或法院说理；
+- 把普通裁判文书当作全国通行规则。
 
-## Authority Tiers
+## 权威层级
 
-| Tier | Source type | Use |
+| 层级 | 来源类型 | 用途 |
 |---|---|---|
-| A | Laws, administrative regulations, judicial interpretations | Direct normative basis |
-| B | Guiding cases released by the Supreme People's Court | Strong adjudication reference for similar disputes |
-| C | People's Court Case Library reference cases | Similar-case reference, rule extraction, reasoning calibration |
-| D | Supreme People's Court Fadawang selected answers (最高人民法院法答网精选系列) | Judicial Q&A and adjudication-caliber reference; not a judicial interpretation or binding case |
-| E | Gazette cases, typical cases, regulator/court selected cases | Supplementary practice reference, especially for emerging issues |
-| F | Ordinary public judgments | Trend and sample only; never universalize without corroboration |
+| A | 法律、行政法规、司法解释 | 直接规范依据 |
+| B | 最高人民法院发布的指导性案例 | 类似纠纷的重要裁判参照 |
+| C | 人民法院案例库参考案例 | 类案参考、规则提炼、说理校准 |
+| D | 最高人民法院法答网精选系列 | 司法问答和裁判口径参考；不是司法解释，也不是有约束力的案例 |
+| E | 公报案例、典型案例、监管机关或法院精选案例 | 补充性实践参考，尤其用于新问题 |
+| F | 普通公开裁判文书 | 只作趋势和样本；未经其他来源印证，不得推而广之 |
 
-## Required Output Fields
+## 必填输出字段
 
-When a skill uses cases, include:
+技能使用案例时，输出包括：
 
 ```markdown
-## Case Authority Check
+## 案例权威核查
 
-Statutory basis:
-- [law / article / paragraph]
+法律依据：
+- [法律 / 条 / 款]
 
-Guiding cases / reference cases:
-- [case name, source, case number if available, authority tier]
+指导性案例 / 参考案例：
+- [案例名称、来源、案号（如有）、权威层级]
 
-SPC Fadawang selected answers (最高人民法院法答网精选系列):
-- [question / answer title, source, publish date, retrieval date, authority tier if used]
+最高人民法院法答网精选系列：
+- [问题 / 答复标题、来源、发布日期、检索日期、权威层级（如使用）]
 
-Similarity:
-- [facts that match]
+相似之处：
+- [相同的事实]
 
-Distinctions:
-- [facts that differ]
+区别之处：
+- [不同的事实]
 
-Usability:
-- [strong / medium / weak / not comparable]
+可用程度：
+- [强 / 中 / 弱 / 不可比]
 
-Warning:
-- China Mainland cases are references for reasoning and similar-case review. They are not common-law precedent and do not replace statutes or judicial interpretations.
+提示：
+- 中国大陆案例是说理和类案检索的参考，不是普通法先例，不能替代法律或司法解释。
 ```
 
-## Trigger Gate
+## 触发条件
 
-Run a case authority check when any of the following appears:
+出现下列任一情形时，进行案例权威核查：
 
-- litigation, arbitration, enforcement, preservation, jurisdiction, limitation, evidence, or damages risk;
-- labor dismissal, employee handbook validity, social insurance, non-compete, or wage-hour dispute;
-- corporate governance, capital contribution, shareholder liability, equity transfer, or M&A dispute;
-- contract validity, seal/legal representative authority, liquidated damages adjustment, standard terms, or electronic signature dispute;
-- IP infringement, platform takedown, unfair competition, trade secret, or patent/trademark validity dispute;
-- consumer/product/advertising/platform enforcement risk;
-- privacy/data/AI governance issues where judicial or regulatory cases clarify standards;
-- local court practice, conflicting interpretations, or high-stakes risk scoring.
+- 诉讼、仲裁、执行、保全、管辖、时效、证据或损害赔偿风险；
+- 劳动解除、规章制度效力、社会保险、竞业限制或工资工时争议；
+- 公司治理、出资、股东责任、股权转让或并购争议；
+- 合同效力、印章或法定代表人权限、违约金调整、格式条款或电子签名争议；
+- 知识产权侵权、平台下架、不正当竞争、商业秘密或专利、商标效力争议；
+- 消费者、产品、广告或平台执法风险；
+- 司法或监管案例能够明确标准的隐私、数据、AI 治理问题；
+- 地方法院实践、解释冲突或高风险的风险评分。
 
-## Citation Rules
+## 引用规则
 
-Every case citation must state:
+每个案例引用都须写明：
 
-- source platform;
-- case category: guiding case, reference case, typical case, gazette case, ordinary judgment;
-- court or issuing body;
-- case name and case number if available;
-- for SPC Fadawang selected answers: question title, answer title, issuing source, publish date, and retrieval date;
-- retrieval date or update timestamp;
-- whether the text was retrieved from a connector, user upload, or manual research.
+- 来源平台；
+- 案例类别：指导性案例、参考案例、典型案例、公报案例、普通裁判文书；
+- 法院或发布机关；
+- 案例名称和案号（如有）；
+- 法答网精选系列：问题标题、答复标题、发布来源、发布日期和检索日期；
+- 检索日期或更新时间；
+- 文本取自连接器、用户上传还是人工检索。
 
-If the case text is unavailable, write `[case text not retrieved - verify]` and do not summarize the holding as fact.
+无法取得案例文本的，写 `[案例文本未取得 - 待核验]`，不得把裁判要旨当作事实概括。
 
-## Update Interface
+## 更新接口
 
-Case law changes over time. Skills must read the newest available case source through `references/case-authority-sources.json` or a configured MCP connector.
+案例会随时间变化。技能须通过 `references/case-authority-sources.json` 或已配置的 MCP 连接器读取最新的案例来源。
 
-Update policy:
+更新频率：
 
-- guiding cases: check monthly;
-- People's Court Case Library reference cases: check weekly for active modules and monthly for inactive modules;
-- Supreme People's Court Fadawang selected answers (最高人民法院法答网精选系列): check monthly, and check immediately when the answer is used as a material risk basis;
-- typical cases and regulator/court selected cases: check monthly;
-- ordinary judgments: check only when a matter requires similar-case research.
+- 指导性案例：每月检查；
+- 人民法院案例库参考案例：使用中的模块每周检查，未使用的模块每月检查；
+- 法答网精选系列：每月检查；作为重大风险依据使用时立即检查；
+- 典型案例和监管机关或法院精选案例：每月检查；
+- 普通裁判文书：只在事项需要类案检索时检查。
 
-Freshness tags:
+时效标签：
 
-| Tag | Meaning |
+| 标签 | 含义 |
 |---|---|
-| `[case-current]` | Retrieved through a connected source during the current session |
-| `[case-cache]` | Retrieved from local cache or stored reference; verify before relying |
-| `[case-stale]` | Older than the configured freshness window |
-| `[case-missing]` | No case source connected or no comparable case found |
+| `[case-current]` | 本次会话中通过已连接来源检索取得 |
+| `[case-cache]` | 取自本地缓存或已存参考资料；依赖前须核验 |
+| `[case-stale]` | 超出设定的时效期限 |
+| `[case-missing]` | 未连接案例来源，或未找到可比案例 |
 
-## Fallback
+## 无连接器时
 
-If no connector is available:
+没有可用连接器的：
 
-1. Ask the user to upload case search results or relevant judgments.
-2. Use statutory and judicial-interpretation analysis as the main answer.
-3. Add: `No live case authority source is connected. Similar-case conclusions are incomplete and should be checked against the People's Court Case Library or another authoritative database.`
+1. 请用户上传案例检索结果或相关裁判文书。
+2. 以法律和司法解释分析为主要回答。
+3. 加注：`未连接实时案例来源。类案结论不完整，应在人民法院案例库或其他权威数据库中核对。`

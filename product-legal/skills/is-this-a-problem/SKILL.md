@@ -1,7 +1,7 @@
 ---
 name: is-this-a-problem
 description: >
-  中国产品合规快速判断。用于 PM、运营、市场或业务提出“这个能不能做/能不能说/需不需要法务审”的快速分流，输出 Fine / Needs Review / Hold。
+  中国产品合规快速判断。用于 PM、运营、市场或业务提出“这个能不能做/能不能说/需不需要法务审”的快速分流，输出"可推进 / 待复核 / 暂停"三级判断。
 argument-hint: "[产品、营销、价格、数据、平台或用户问题]"
 ---
 
@@ -25,11 +25,13 @@ argument-hint: "[产品、营销、价格、数据、平台或用户问题]"
 
 ## 快速分流
 
-| Call | 含义 |
+快速判断只用 `launch-review`"结论等级"中的三级：
+
+| 判断 | 含义 |
 |---|---|
-| Fine | 低风险，可继续推进，但不等于正式批准 |
-| Needs Review | 需要运行 `launch-review`、`marketing-claims-review`、`privacy-legal` 或 `ai-governance-legal` |
-| Hold | 暂停对外承诺/发布/上线，先由法务或律师复核 |
+| 可推进 | 低风险，可继续推进，但不等于正式批准 |
+| 待复核 | 需要运行 `launch-review`、`marketing-claims-review`、`privacy-legal` 或 `ai-governance-legal` |
+| 暂停（按高风险处理） | 暂停对外承诺、发布、上线，先由法务或律师复核 |
 
 ## Trap checks
 
@@ -49,7 +51,7 @@ argument-hint: "[产品、营销、价格、数据、平台或用户问题]"
 ## Output
 
 ```markdown
-**Call:** [Fine / Needs Review / Hold]
+**判断：** [可推进 / 待复核 / 暂停（按高风险处理）]
 
 **理由：** [一句话说明中国法风险]
 

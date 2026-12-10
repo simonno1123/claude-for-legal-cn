@@ -33,7 +33,9 @@ If setup is missing, follow "执业画像缺失时的统一处理" in the plugin
    - 小额债务,
    - 校园权益,
    - 行政投诉/复议/诉讼,
+   - 欠薪/劳动监察投诉,
    - legal-aid application or referral.
+   Use the matching template in `references/intake-templates/` (`common.md` plus the case-type file; see its README). A clinic-specific version under `guides/` takes priority.
 4. Collect:
    - parties and related parties,
    - opposing party,
@@ -95,6 +97,7 @@ For each deadline:
 ```text
 /legal-clinic:deadlines add
   case_id=
+  case_name=
   matter_type=
   deadline_type=
   description=

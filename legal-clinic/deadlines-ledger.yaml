@@ -17,7 +17,7 @@ deadlines: []
 # - id: "case-short-deadline-YYYYMMDD"
 #   case_id: ""
 #   case_name: ""
-#   matter_type: "labor_arbitration | civil_litigation | administrative_reconsideration | administrative_litigation | consumer_complaint | legal_aid_application | other"
+#   matter_type: "labor_arbitration | labor_inspection_complaint | wage_arrears_complaint | civil_litigation | administrative_reconsideration | administrative_litigation | consumer_complaint | legal_aid_application | other"
 #   deadline_type: "limitation | filing | evidence | hearing | appeal | correction | complaint | service | other"
 #   description: ""
 #   due_date: "YYYY-MM-DD | VERIFY"

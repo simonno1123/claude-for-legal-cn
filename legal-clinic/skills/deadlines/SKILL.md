@@ -31,7 +31,7 @@ Required fields:
 
 - `case_id`
 - `case_name`
-- `matter_type`
+- `matter_type`（`labor_arbitration | labor_inspection_complaint | wage_arrears_complaint | civil_litigation | administrative_reconsideration | administrative_litigation | consumer_complaint | legal_aid_application | other`）
 - `deadline_type`
 - `description`
 - `due_date` or `VERIFY`

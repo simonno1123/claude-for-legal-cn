@@ -68,7 +68,7 @@
 - `/privacy-legal:use-case-triage`：个人信息处理活动初筛与 PIPIA 触发判断。
 - `/privacy-legal:pia-generation`：个人信息保护影响评估报告。
 - `/privacy-legal:dpa-review`：受托处理、共同处理、对外提供、跨境提供协议审查。
-- `/privacy-legal:dsar-response`：个人信息主体权利请求响应。
+- `/privacy-legal:pi-rights-request`：个人信息主体权利请求响应（旧命令 `dsar-response` 保留兼容）。
 - `/privacy-legal:reg-gap-analysis`：中国数据合规新规差距分析。
 - `/privacy-legal:policy-monitor`：隐私政策、App 权限、SDK、Cookie/追踪、对外承诺一致性监控。
 - `/privacy-legal:matter-workspace`：以处理活动/项目为单位的合规工作台。

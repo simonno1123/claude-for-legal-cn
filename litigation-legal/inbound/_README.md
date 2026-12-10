@@ -24,5 +24,5 @@ inbound/
 | 类型 | 命令 | 输出 |
 |---|---|---|
 | 收到律师函/催告函 | `/litigation-legal:demand-received [path]` | 来函分析和回复选项 |
-| 法院文书/调查令/协助执行 | `/litigation-legal:subpoena-triage [path]` | 文书甄别、期限和响应方案 |
+| 法院文书/调查令/协助执行 | `/litigation-legal:court-order-triage [path]` | 文书甄别、期限和响应方案 |
 | 形成正式案件 | `/litigation-legal:matter-intake` | 案件台账和案情文件 |

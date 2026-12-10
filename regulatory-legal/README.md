@@ -24,7 +24,7 @@
 reg-feed-watcher -> policy-diff -> gaps/gap-surfacer -> comments -> policy-redraft -> close/risk-accept
 ```
 
-- `cold-start-interview` 建立监管画像、制度库索引、重大性阈值和 Owner。
+- `cold-start-interview` 建立监管画像、制度库索引、重大性阈值和 Owner；制度库索引记在监管画像（`~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md`）的"制度库索引"一节。
 - `reg-feed-watcher` 发现监管动态并按重大性分流。
 - `policy-diff` 将监管要求映射到内部制度并生成 gap。
 - `gaps` 和 `gap-surfacer` 维护整改生命周期，直到关闭或风险接受。

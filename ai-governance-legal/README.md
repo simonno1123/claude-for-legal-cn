@@ -46,7 +46,7 @@ The default framework is China Mainland law and regulator practice. EU AI Act, N
 - Deep synthesis requires real-name authentication, visible marking, and implicit watermark/metadata where required.
 - Public-facing Web/App/mini-program services must check ICP filing and App filing.
 - Paid SaaS/API/membership AI services must check value-added telecom license / ICP License triggers.
-- Public-facing or high-risk AI systems must check MLPS 2.0 status; Level 3 is the default high-risk expectation unless local practice accepts Level 2 or transitional evidence.
+- Public-facing AI systems, and AI systems used in a high-impact sector (medical, financial, legal, credit, recruitment, education, minors), must check MLPS 2.0 status; Level 3 is the default expectation for these systems unless local practice accepts Level 2 or transitional evidence.
 - Content safety must include detect, intercept, dispose, preserve logs, and report to local CAC/public security where required.
 - Important data cannot use the ordinary personal-information export exemption path.
 - 2024 CAC cross-border data flow thresholds are treated as effective baseline rules.

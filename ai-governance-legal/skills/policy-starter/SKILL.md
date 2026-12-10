@@ -20,7 +20,7 @@ argument-hint: "[enterprise type / AI use scope / existing policy]"
 - Require separate approval for public-facing AI services, generative AI, algorithm recommendation, deep synthesis, minors, medical, financial, legal, recruitment, credit, education, important data, data export, and paid commercial AI services.
 - Require real-name authentication before public-facing generative AI or deep synthesis services launch.
 - Require ICP filing/App filing and ICP License checks before public or paid launch.
-- Require MLPS 2.0 assessment status before public high-risk AI launch or filing/security-assessment submission.
+- Require MLPS 2.0 assessment status before launching a public-facing AI service or an AI system in a high-impact sector (medical, financial, legal, credit, recruitment, education, minors), or filing/security-assessment submission.
 - Require visible marking and implicit watermark/metadata controls for deep synthesis outputs.
 - Require content safety stop-filter: detect, intercept, dispose, preserve logs, and report to local CAC/public security within 24 hours where required.
 - Require TC260-PG-20241A aligned safety testing for generative AI service safety review.

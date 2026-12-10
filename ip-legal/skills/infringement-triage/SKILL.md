@@ -114,7 +114,7 @@ argument-hint: "[侵权事实/权利类型/平台链接/产品资料/来函]"
 ## 1. 事项与权利类型
 
 ## 2. 初步风险方向
-**风险等级：** [Block / Danger / Needs Review / Low]
+**风险等级：** [阻断 / 高风险 / 待复核 / 有条件推进 / 低风险]（定义见 `references/china-ip-core-rules.md`"风险等级"）
 **一句话理由：**
 
 ## 3. 权利基础

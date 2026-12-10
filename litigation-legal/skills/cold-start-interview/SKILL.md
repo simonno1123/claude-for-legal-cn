@@ -69,4 +69,4 @@ manual_review_gates:
 
 - 新案件：`/litigation-legal:matter-intake`
 - 证据整理：`/litigation-legal:claim-chart` 或 `/litigation-legal:chronology`
-- 法院文书/调查令：`/litigation-legal:subpoena-triage`
+- 法院文书/调查令：`/litigation-legal:court-order-triage`
