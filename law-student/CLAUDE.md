@@ -33,8 +33,10 @@ student data here.
 Every study output starts with:
 
 ```text
-学习笔记 / 非法律意见
+学习材料 — 非法律意见 — 引用前须核对原文
 ```
+
+页眉之后放审阅人备注（格式见下文“页眉与审阅人备注”）。
 
 Do not use U.S. privilege or work-product labels. Student study material is not attorney work product, and applying such labels would be misleading in a China-law learning plugin.
 
