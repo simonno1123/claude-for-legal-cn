@@ -111,7 +111,7 @@ argument-hint: "[产品/技术方案/专利号/上市地区/技术资料]"
 ## 1. 技术方案与行为范围
 
 ## 2. 初步结论
-**风险等级：** [Block / Danger / Needs Review / Conditional Go]
+**风险等级：** [阻断 / 高风险 / 待复核 / 有条件推进 / 低风险]（定义见 `references/china-ip-core-rules.md`"风险等级"）
 **一句话理由：**
 
 ## 3. 检索范围和缺口
