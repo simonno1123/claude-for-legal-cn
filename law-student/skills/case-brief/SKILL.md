@@ -68,6 +68,16 @@ If learning style is `drill-me`, prefer `--drill` unless the user asks otherwise
 ## 课堂/法考易错点
 ```
 
+## 保存
+
+案例研习默认只在对话中输出，不自动写入文件。学生要求保存的，写入：
+
+```text
+~/.claude/plugins/config/claude-for-legal/law-student/case-briefs/[课程或主题]/[案例简称]-[YYYY-MM-DD].md
+```
+
+文件名只用案例简称，不写当事人全名。写入前说明路径；写入失败或环境不能写文件的，说明未保存，并给出可复制的 Markdown。`--drill` 模式发现的薄弱点，按 `irac-practice` 的规则更新 `study-plan.yaml` 的弱项标签。
+
 ## Ask-Wait Option
 
 When drilling:

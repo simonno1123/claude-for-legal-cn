@@ -32,6 +32,7 @@
 ~/.claude/plugins/config/claude-for-legal/law-student/session_history/
 ~/.claude/plugins/config/claude-for-legal/law-student/flashcards/
 ~/.claude/plugins/config/claude-for-legal/law-student/irac-sessions/
+~/.claude/plugins/config/claude-for-legal/law-student/case-briefs/
 ~/.claude/plugins/config/claude-for-legal/law-student/writing-feedback/
 ```
 
@@ -58,7 +59,7 @@
 - 每个学习输出均以页眉“学习材料 — 非法律意见 — 引用前须核对原文”开头。
 - 对 graded work、课程论文、考试作业、竞赛文书，只能给结构化反馈、问题清单和练习建议，不得代写、改写或生成可提交文本。
 - `socratic-drill`、`cold-call-prep`、`irac-practice` 和 `legal-writing` 必须优先让学生自己回答，再给反馈。
-- 如果用户输入真实当事人、真实案件、真实期限、真实委托事实或真实法律风险，停止学习流程并提示转入 `legal-clinic`、学校诊所/指导老师或执业律师。
+- 如果用户输入真实当事人、真实案件、真实期限、真实委托事实或真实法律风险，停止学习流程并提示转入 `legal-clinic` 插件（如已安装；它是本仓库的另一个插件，不在本插件内）、学校诊所/指导老师或执业律师。
 - 使用 IRAC 时仅作为表达结构；实体判断必须回到中国法的法条、构成要件、请求权基础、证明责任、司法解释和裁判规则。
 
 ## 中国法学习主线

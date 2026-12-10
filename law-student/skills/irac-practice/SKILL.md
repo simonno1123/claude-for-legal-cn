@@ -35,7 +35,18 @@ If the user wants grading, require their own answer first. Do not provide a mode
 
 - `--drill`: ask one issue or element question at a time and wait.
 - `--grade`: grade the student's answer against a rubric.
+- `--reference`: give a reference answer (参考作答) for comparison. See "参考作答" below.
 - default: if no student answer is provided, run `--drill`.
+
+## 参考作答
+
+学生要求"参考作答""示范答案"时，不直接拒绝，也不直接给成稿，按下列顺序处理：
+
+1. 先问一句：这道题是否为需要提交的作业、论文或考试题。
+2. 不是需提交的（自主练习、法考真题或模拟题复习）：可以给参考作答。开头标"参考作答，仅供对照学习"；按争点、规则（法条与条号）、要件对应、抗辩与证明责任、结论组织；条号和司法解释按"待核验"规则标注。
+3. 是需提交的：不写可直接提交的成稿，只给争点清单、应检索的法条范围和评分要点，并建议先用 `--drill` 或 `--grade`。
+4. 学生已提交自己的答案的：批改（`--grade`）之后可以附参考作答，供对照。
+5. 学生没有说明、追问后仍不回答的：按第 3 项处理。
 
 ## Rubric
 
@@ -78,7 +89,7 @@ If the user wants grading, require their own answer first. Do not provide a mode
 
 ## Anti-Ghostwriting Boundary
 
-Do not write the student's final answer. You may give a short generic example of a reasoning move, but not a paragraph that answers the actual graded question for submission.
+Do not write the student's final answer for graded or submitted work (see "参考作答" for practice questions). You may give a short generic example of a reasoning move, but not a paragraph that answers the actual graded question for submission.
 
 ## Tracking
 

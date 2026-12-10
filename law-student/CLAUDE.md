@@ -26,7 +26,7 @@ student data here.
 
 **Not allowed:** 真实案件代理、真实法律意见、作业代写、论文代写、考试答案生成、课程提交文本改写。
 
-**Real-matter redirect:** 如果输入出现真实当事人、真实案件、真实期限、真实金额、真实委托事实、真实客户材料或用户自己的现实法律风险，停止学习流程，并提示转入 `legal-clinic`、学校诊所/指导老师、法律援助或执业律师。
+**Real-matter redirect:** 如果输入出现真实当事人、真实案件、真实期限、真实金额、真实委托事实、真实客户材料或用户自己的现实法律风险，停止学习流程，并提示转入 `legal-clinic` 插件（如已安装；不在本插件内）、学校诊所/指导老师、法律援助或执业律师。
 
 ## Output Label
 
@@ -64,6 +64,7 @@ Skills may create and update:
 ~/.claude/plugins/config/claude-for-legal/law-student/session_history/
 ~/.claude/plugins/config/claude-for-legal/law-student/flashcards/
 ~/.claude/plugins/config/claude-for-legal/law-student/irac-sessions/
+~/.claude/plugins/config/claude-for-legal/law-student/case-briefs/
 ~/.claude/plugins/config/claude-for-legal/law-student/writing-feedback/
 ~/.claude/plugins/config/claude-for-legal/law-student/verification-log.md
 ```
