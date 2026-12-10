@@ -29,6 +29,7 @@ gaps:
     source_tag: "[官方来源/legal-data/用户提供/待核验]"
     policy_affected: "[制度名称或 new policy needed]"
     gap_type: "partial" # none | partial | full | new-policy | watch | comment-decision
+    severity: "review_worthy" # always_material | review_worthy | fyi | unassessed
     owner: "[Owner 或 unassigned]"
     opened: "2026-07-04"
     due: "2026-08-01"

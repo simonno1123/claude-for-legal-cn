@@ -39,6 +39,7 @@ argument-hint: "[list | add | close GAP-ID | accept GAP-ID | show GAP-ID]"
 - source_level
 - policy_affected
 - gap_type
+- severity（`always_material` / `review_worthy` / `fyi` / `unassessed`；旧记录缺此字段的按 `unassessed` 显示）
 - owner
 - due
 - status_verified

@@ -18,7 +18,7 @@ argument-hint: "[法规/政策文本 + 内部制度/流程/模板 | GAP/事项 I
 读取：
 
 - `~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md`
-- 制度库索引。
+- 制度库索引：监管画像 `~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md` 中"制度库索引"一节（由 `cold-start-interview` 第 3 步建立，`customize` 更新）。该节不存在或标为 `[PENDING]` 的，按"未匹配制度，需人工确认"处理，不推测制度内容。
 - 用户提供、官方来源或 `reg-feed-watcher` 传入的监管文本。
 
 若缺少监管原文或制度原文，不得推测。要求用户粘贴、上传、指定文件，或同意使用待核验来源。
@@ -49,15 +49,20 @@ argument-hint: "[法规/政策文本 + 内部制度/流程/模板 | GAP/事项 I
 
 对每项要求匹配：
 
-- 直接命中：制度明确覆盖。
-- 部分命中：制度涉及主题但缺少新要求。
-- 未命中：没有对应制度或流程。
-- 不适用：企业业务/地域/主体不适用，但需说明依据。
-- 观察项：征求意见稿、草案、监管趋势，暂不构成整改义务。
+| 匹配结果 | 含义 | `gap_type` | 是否写入 tracker |
+|---|---|---|---|
+| 直接命中 | 制度明确覆盖 | `none` | 否，只在输出中列明 |
+| 部分命中 | 制度涉及主题但缺少新要求 | `partial` | 是 |
+| 未命中（已有相关制度可补） | 有对应主题的制度，但完全没有覆盖该要求 | `full` | 是 |
+| 未命中（须新建制度） | 没有对应制度或流程 | `new-policy` | 是 |
+| 不适用 | 企业业务、地域或主体不适用，须说明依据 | 不设 | 否，只在输出中列明依据 |
+| 观察项 | 征求意见稿、草案、监管趋势，暂不构成整改义务 | `watch` | 仅用户要求时写入，不当作已确认差距 |
+
+`comment-decision` 只由 `comments` 技能写入（是否提交征求意见的决定），本技能不使用。
 
 ### Step 5: 生成差距并写入 tracker
 
-对 `partial`、`full`、`new-policy` 生成 gap 项：
+对 `partial`、`full`、`new-policy` 生成 gap 项。`severity` 按监管画像"重大性阈值"取 `always_material`、`review_worthy` 或 `fyi`；画像未设阈值的，写 `unassessed`，由复核人确定：
 
 ```yaml
 - id: GAP-[next]
@@ -67,6 +72,7 @@ argument-hint: "[法规/政策文本 + 内部制度/流程/模板 | GAP/事项 I
   source_tag: "[官方来源/legal-data/用户提供/待核验]"
   policy_affected: "[制度名称或 new policy needed]"
   gap_type: "partial|full|new-policy|watch"
+  severity: "always_material|review_worthy|fyi|unassessed"
   owner: "[Owner 或 unassigned]"
   opened: "[YYYY-MM-DD]"
   due: "[YYYY-MM-DD 或 null]"

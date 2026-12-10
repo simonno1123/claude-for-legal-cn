@@ -11,6 +11,7 @@ gaps: []
 #   source_tag: "官方来源"
 #   policy_affected: "个人信息保护制度 v2.1"
 #   gap_type: "partial" # none | partial | full | new-policy | watch | comment-decision
+#   severity: "review_worthy" # always_material | review_worthy | fyi | unassessed
 #   owner: "合规负责人"
 #   opened: "2026-07-04"
 #   due: "2026-08-01"
