@@ -100,7 +100,7 @@ classification, cross-border thresholds, or vendor terms from model knowledge.
 
 ## P0 Launch Gates
 
-Escalate to `STOP` or `SPECIAL REVIEW` when any of the following appears:
+Escalate to `STOP` or `SPECIAL REVIEW` when any of the following appears. `STOP` when the missing element is confirmed and will not be fixed before launch; `SPECIAL REVIEW` when facts are unconfirmed, remediation before launch is in progress, or the hit is by sector/content/data type only (see `use-case-triage` "STOP vs SPECIAL REVIEW"):
 
 - Public-facing generative AI or deep synthesis service lacks real-name authentication.
 - Public-facing Web/App/mini-program service lacks ICP filing or App filing with MIIT.

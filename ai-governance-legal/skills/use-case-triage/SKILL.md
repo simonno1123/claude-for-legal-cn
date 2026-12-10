@@ -1,7 +1,7 @@
 ---
 name: use-case-triage
 description: >
-  China AI use-case triage. Reads/writes use-case-registry.yaml, classifies launch gates, enforces non-lawyer approval/rejection gates, and routes to inventory, assessment, vendor review, privacy, IP, and product counsel.
+  China AI use-case triage. Reads/writes use-case-registry.yaml, classifies launch gates, enforces non-lawyer approval/rejection gates, and routes to this plugin's ai-inventory, security-assessment / aia-generation and vendor-ai-review; privacy, IP and product issues are flagged for the separate privacy-legal, ip-legal and product-legal plugins (if installed) or human counsel.
 argument-hint: "[AI use case / product requirement / vendor description]"
 ---
 
@@ -46,7 +46,7 @@ use_cases:
 
 - `PROCEED`: May enter ordinary human compliance review.
 - `ASSESSMENT REQUIRED`: Needs AI assessment, PIPIA, supplier review, IP/data review, MIIT/MLPS check, or policy approval before launch.
-- `SPECIAL REVIEW`: Filing/security assessment, provincial CAC communication, high-risk sector, public opinion, deep synthesis, minors, important data, MLPS, telecom license, or cross-border issues are triggered.
+- `SPECIAL REVIEW`: Filing/security assessment, provincial CAC communication, high-impact sector (medical, financial, legal, credit, recruitment, education, minors), public opinion, deep synthesis, minors, important data, MLPS, telecom license, or cross-border issues are triggered.
 - `STOP`: A P0 red line blocks launch.
 
 Registry status mapping:
@@ -56,14 +56,26 @@ Registry status mapping:
 - `rejected` for `STOP` after legal/compliance confirmation.
 - `watch` for insufficient facts or unverified rule status.
 
+## STOP vs SPECIAL REVIEW
+
+When a P0 gate below is hit, choose the label by the state of the facts, not by how serious the topic sounds:
+
+| Facts about the P0 item | Label |
+|---|---|
+| Confirmed missing (documents or the user confirm the filing, license, assessment, authorization or control does not exist) **and** no remediation that will be completed before launch | `STOP` |
+| Not yet confirmed (facts incomplete, status unverified), **or** in progress / remediation plan exists that will be completed before launch, **or** depends on regulator communication or an assessment still pending | `SPECIAL REVIEW` |
+| Triggered only by sector, content or data type, with no P0 item missing | `SPECIAL REVIEW` |
+
+A `SPECIAL REVIEW` item turns into `STOP` once the missing element is confirmed and launch would happen before it is fixed. State in the output which row applied and which facts it rests on. Final `STOP` / rejection still requires legal/compliance confirmation.
+
 ## P0 One-Vote-Veto Checks
 
-Return `STOP` or `SPECIAL REVIEW` if any of the following is true:
+Return `STOP` or `SPECIAL REVIEW` (choose by the table above) if any of the following is true:
 
 - Public-facing generative AI or deep synthesis service has no real-name authentication plan.
 - Public-facing Web/App/mini-program service lacks ICP filing or App filing evidence where required.
 - Paid AI service, SaaS subscription, API billing, or membership fee lacks ICP License / value-added telecom license review.
-- System has no MLPS 2.0 assessment plan where algorithm filing, generative AI security assessment, or public-facing high-risk AI service is triggered.
+- System has no MLPS 2.0 assessment plan where algorithm filing, generative AI security assessment, or a public-facing AI service in a high-impact sector (medical, financial, legal, credit, recruitment, education, minors) is triggered.
 - Public-facing service uses an overseas or unfiled model API where China filing/security assessment is required.
 - Training or fine-tuning uses sensitive personal information, children's personal information, medical data, biometric data, important data, or customer confidential data without lawful basis, separate consent, anonymization, PIPIA, classification/grading, and storage/export controls.
 - The service can generate illegal or harmful content and lacks detect-intercept-dispose-log-report controls.
@@ -109,6 +121,7 @@ or `watch`.
 > - **后果性动作：** no launch, rejection, or approval without authorized review
 
 **CLASSIFICATION:** [PROCEED / ASSESSMENT REQUIRED / SPECIAL REVIEW / STOP]
+**STOP / SPECIAL REVIEW basis:** [which row of the decision table applied; facts relied on]
 **Registry match:** [Direct / Near / New]
 
 ## Trigger Matrix

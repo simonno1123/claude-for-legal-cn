@@ -78,7 +78,7 @@ For public-facing AI systems and systems used in algorithm/generative AI filing/
 
 Core checks:
 - MLPS filing and assessment status.
-- Level 3 assessment as default expectation for high-risk/public-facing AI systems unless local practice accepts Level 2.
+- Level 3 assessment as default expectation for public-facing AI systems and AI systems in a high-impact sector (medical, financial, legal, credit, recruitment, education, minors), unless local practice accepts Level 2.
 - Assessment report number, testing institution, assessment date, scope, and整改 status.
 - Public security authority reporting/coordination where AI fraud, deepfake fraud, network security incident, or illegal content risk appears.
 
@@ -133,5 +133,6 @@ For illegal or harmful generated content, require:
 
 - `PROCEED`: Low-risk internal use with no public-facing, sensitive data, automated decision, training, vendor, or infrastructure red flags. Still requires human review.
 - `ASSESSMENT REQUIRED`: AI compliance assessment, PIPIA, supplier review, IP/data review, MIIT filing check, MLPS check, or policy approval is needed.
-- `SPECIAL REVIEW`: Filing/security assessment, high-risk sector, public opinion, deep synthesis, minors, medical/financial/legal, important data, telecom license, MLPS, or cross-border issues are triggered.
+- `SPECIAL REVIEW`: Filing/security assessment, high-impact sector (medical, financial, legal, credit, recruitment, education, minors), public opinion, deep synthesis, minors, medical/financial/legal, important data, telecom license, MLPS, or cross-border issues are triggered.
+- Choosing between `STOP` and `SPECIAL REVIEW`: see the decision table in `skills/use-case-triage/SKILL.md` ("STOP vs SPECIAL REVIEW").
 - `STOP`: Real-name, ICP/App filing, ICP License, MLPS, data source, important data export, content safety, sensitive PI, vendor, or illegal-harmful content red line blocks launch.
