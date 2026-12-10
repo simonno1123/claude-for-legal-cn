@@ -40,37 +40,40 @@ If the user wants grading, require their own answer first. Do not provide a mode
 ## Rubric
 
 ```markdown
-## Scoring
-- Issue spotting:
-- Rule/source accuracy:
-- Element/request-basis structure:
-- Fact application:
-- Defense/exception:
-- Proof/procedure:
-- Conclusion:
-- Expression:
+## 评分
+- 争点识别：
+- 规则与来源准确性：
+- 要件／请求权基础结构：
+- 事实涵摄：
+- 抗辩与例外：
+- 证明责任与程序：
+- 结论：
+- 表达：
 ```
 
-Use qualitative levels if no numeric rubric is provided: strong / adequate / weak / missing.
+没有数字评分标准的，用定性等级：较好／合格／薄弱／缺失。
 
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆
+> - **待复核：**
+> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
 
-> **Reviewer note**
-> - Sources:
-> - Flags:
+# IRAC／主观题反馈
 
-# IRAC / 主观题 Feedback
-
-## What You Did Well
-## Missing Issues
-## Rule / Source Checks
-## Element Mapping
-## Fact Application
-## Score Risk
-## Next Drill
+## 做得好的地方
+## 遗漏的争点
+## 规则与来源核对
+## 要件对应
+## 事实涵摄
+## 失分风险
+## 下一轮练习
 ```
 
 ## Anti-Ghostwriting Boundary

@@ -114,13 +114,13 @@ Rules for every skill, command, and agent in this plugin:
 
 **Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary, a client letter, a demand letter, a policy draft — suppress the internal narration. Specifically:
 - 保密页眉（内部法律分析初稿 / 保密文件）: KEEP — it marks the document as an internal draft under the lawyer's confidentiality duty; it does not create any evidentiary privilege or discovery protection
-- ⚠️ Reviewer note: KEEP (it's the one place the reviewer finds what they need before relying on the deliverable)
+- 审阅人备注：KEEP（复核人依赖本文件前需要了解的内容都在这里）
 - Source attribution tags: KEEP inline but consolidated (a footnote or endnote is fine for a clean deliverable)
 - Skill-fit narration ("I'm using the X skill, which normally..."): CUT
-- Plugin command handoffs ("Run /plugin:other-command next..."): CUT from the deliverable; put in a separate reviewer note
+- Plugin command handoffs ("Run /plugin:other-command next..."): CUT from the deliverable; put in a separate 审阅人备注
 - "I read the following files...": CUT
 
-The deliverable should read like a partner wrote it. The meta-commentary goes in a reviewer note above the header or a separate message, not in the document.
+The deliverable should read like a partner wrote it. The meta-commentary goes in the 审阅人备注 right after the header or a separate message, not in the document.
 
 ## Available integrations
 
@@ -138,10 +138,10 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 **默认页眉**（用于本插件生成的分析、备忘录、审查报告或草稿）：
 
-- 律师/企业法务用户：`律师工作成果初稿 - 保密文件 - 仅供内部法律审阅`
-- 非律师用户：`法律分析初稿 - 仅供参考 - 必须经中国执业律师或企业法务复核`
+- 律师/企业法务用户：`内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核`
+- 非律师用户：`法律分析初稿 — 仅供参考 — 必须经中国执业律师或企业法务复核`
 
-不得使用 `ATTORNEY WORK PRODUCT` 或承诺美国式证据特权。中国法语境下只能表述为保密文件、内部法律分析或律师工作成果初稿；不得承诺可对抗法院、仲裁机构或监管机关的调查、取证或披露要求。
+不得使用 `ATTORNEY WORK PRODUCT` 或承诺美国式证据特权。中国法语境下只能表述为保密文件或内部法律分析初稿；不得承诺可对抗法院、仲裁机构或监管机关的调查、取证或披露要求。
 
 **审阅人备注**固定放在正文前：
 

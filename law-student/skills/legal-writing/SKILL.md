@@ -64,12 +64,14 @@ Ask whether the task is graded and what the course/teacher AI policy says. If un
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
-
-> **Reviewer note**
-> - Sources:
-> - Flags:
-> - Before relying: check school policy and source text
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆
+> - **待复核：**
+> - **后果性动作：** check school policy and source text
 
 # Writing Feedback
 

@@ -49,11 +49,14 @@ For民法, prioritize 请求权基础 and抗辩. For刑法, prioritize构成要�
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
-
-> **Reviewer note**
-> - Sources:
-> - Flags:
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆
+> - **待复核：**
+> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
 
 # [Subject] Outline
 

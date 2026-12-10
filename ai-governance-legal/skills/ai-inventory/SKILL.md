@@ -116,12 +116,15 @@ systems:
 ```markdown
 # AI 系统台账
 
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** ai-systems.yaml / 用户提供 / 企业制度库
 > - **读取范围：** [N systems]
-> - **待判断事项：** [unclassified / missing evidence / next review]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [unclassified / missing evidence / next review]
 > - **时效性：** [filing status and standards needing verification]
-> - **行动前：** launch gates require human review
+> - **后果性动作：** launch gates require human review
 
 | ID | 系统 | AI 类型 | 场景 | 内部/对外 | 数据类型 | 供应商 | 分类 | 下一次复核 |
 |---|---|---|---|---|---|---|---|---|

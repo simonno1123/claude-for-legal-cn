@@ -99,12 +99,15 @@ Do not mark any system launched, approved, filed, or compliant.
 ```markdown
 # China AI Impact And Safety Assessment (Draft)
 
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** profile / ai-systems.yaml / registry / 用户材料 / security-assessment
 > - **读取范围：** [materials read]
-> - **待判断事项：** [legal/compliance/security/product questions]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [legal/compliance/security/product questions]
 > - **时效性：** [filing/status/practice items to verify]
-> - **行动前：** no filing, launch, signing, or public claim without authorized review
+> - **后果性动作：** no filing, launch, signing, or public claim without authorized review
 
 ## Assessment Track
 | Track | Triggered? | Reason | Evidence gap |

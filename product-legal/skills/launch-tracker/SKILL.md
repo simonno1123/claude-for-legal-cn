@@ -7,6 +7,18 @@ argument-hint: "<status | add | import | list | update | queue | close> [launch-
 
 # /launch-tracker
 
+## 事项预检
+
+开始实质工作前执行，只读，不创建、启用或修改画像、事项或任何状态文件：
+
+1. 读取执业画像 `~/.claude/plugins/config/claude-for-legal/product-legal/CLAUDE.md` 和同目录下的 `matters/index.yaml`（如有）。画像缺失的，按插件 `CLAUDE.md`“执业画像缺失时的统一处理”继续。
+2. 索引不存在或未启用事项空间的，以执业层面（practice-level）继续，不创建事项。索引读取或解析失败，不当作索引不存在，暂停并说明。
+3. 已启用但没有当前事项（`active_matter: null`）的，询问继续执业层面还是切换到已有事项，不代为选择。
+4. 有当前事项的，只读取该事项的 `matter.yaml` 和本次获准的材料。默认不跨事项读取；`heightened`、`clean_team` 事项不得隐式跨读。
+5. 生成的文件须经用户确认写入并实际写入成功后，才记入该事项的 `history.yaml`。
+
+输出开头写明本次读取范围：执业层面，或当前事项的 slug。
+
 ## 定位
 
 这是 Phase 1.5 的本地、人工触发上线台账。输入只来自用户手工录入或当前会话上传的 PRD、排期表和需求清单。它不连接飞书、企微、钉钉、WPS、TAPD、Jira 或内部系统，也不决定是否上线。

@@ -32,7 +32,7 @@ Read clinic guides, official/local template notes, review queue and deadline led
 ## Output
 
 ```markdown
-学生/志愿者法律服务工作底稿 / 需导师或执业律师复核
+> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
 
 # Form Draft
 

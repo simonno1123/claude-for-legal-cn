@@ -65,12 +65,14 @@ If setup is missing, follow "执业画像缺失时的统一处理" in the plugin
 ## Output
 
 ```markdown
-学生/志愿者法律服务工作底稿 / 需导师或执业律师复核
-
-> **Reviewer note**
-> - Sources:
-> - Flags:
-> - Before relying: confirm facts, conflict check and deadline calculation
+> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：**
+> - **后果性动作：** 核实事实、利益冲突审查和期限计算；交给当事人或对外提交前须指导老师或授权负责人审核
 
 # 接待初筛
 

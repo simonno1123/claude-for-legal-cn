@@ -80,12 +80,14 @@ If writes fail, present the updated YAML for manual saving and flag that persist
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
-
-> **Reviewer note**
-> - Sources: 学习画像 + study-plan.yaml + session_history
-> - Flags: [missing data / none]
-> - Before relying: 核对考试日期、学校规则和法考大纲版本
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：** 学习画像 + study-plan.yaml + session_history
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆
+> - **待复核：** [missing data / none]
+> - **后果性动作：** 核对考试日期、学校规则和法考大纲版本
 
 # 学习计划
 

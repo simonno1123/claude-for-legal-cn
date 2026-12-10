@@ -44,12 +44,14 @@ If learning style is `drill-me`, prefer `--drill` unless the user asks otherwise
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
-
-> **Reviewer note**
-> - Sources:
-> - Read:
-> - Flags:
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：**
+> - **法域：** 中国大陆
+> - **待复核：**
+> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
 
 # 案例研习
 

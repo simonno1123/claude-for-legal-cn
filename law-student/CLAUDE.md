@@ -33,8 +33,10 @@ student data here.
 Every study output starts with:
 
 ```text
-学习笔记 / 非法律意见
+学习材料 — 非法律意见 — 引用前须核对原文
 ```
+
+页眉之后放审阅人备注（格式见下文“页眉与审阅人备注”）。
 
 Do not use U.S. privilege or work-product labels. Student study material is not attorney work product, and applying such labels would be misleading in a China-law learning plugin.
 
@@ -102,16 +104,19 @@ Do not silently claim persistence. If file writes are unavailable, say so and pr
 
 **LIMITED DATA:** [yes / no]
 
-## Reviewer Note Rule
+## 页眉与审阅人备注
 
-Before every deliverable, include one compact reviewer note:
+每份输出以页眉开头，随后是审阅人备注：
 
 ```markdown
-> **Reviewer note**
-> - Sources: [用户材料 / legal-data / model knowledge — verify]
-> - Read: [materials read]
-> - Flags: [items marked 待核验 / none]
-> - Before relying: [what the student should verify]
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：** [用户材料 / legal-data / 模型知识 - 待核验]
+> - **读取范围：** [已读取的材料]
+> - **法域：** 中国大陆
+> - **待复核：** [标为待核验的事项 / 无]
+> - **后果性动作：** [提交作业、考试作答或对外引用前，学生须自行核对的内容]
 ```
 
 ## No Silent Supplementation

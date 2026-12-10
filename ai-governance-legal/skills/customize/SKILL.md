@@ -52,12 +52,13 @@ Affected state examples:
 ```markdown
 # AI Governance Profile Update
 
-> **复核提示**
+> **审阅人备注**
 > - **来源：** current profile / user instruction / state files
 > - **读取范围：** [profile and affected state files]
-> - **待判断事项：** [records requiring re-review]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [records requiring re-review]
 > - **时效性：** [filing/status changes needing verification]
-> - **行动前：** confirm before writing profile or state changes
+> - **后果性动作：** confirm before writing profile or state changes
 
 | Field | Old value | New value | Affected files | Follow-up |
 |---|---|---|---|---|

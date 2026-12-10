@@ -33,17 +33,19 @@ argument-hint: "[技能或插件路径]"
 ## 结论格式
 
 ```markdown
-## Verdict
+> **内部工具构建建议 — 技术与合规审查初稿**
 
-[PASS / PASS WITH CONDITIONS / FAIL]
+## 结论
 
-## P0 Blocking Issues
+[通过 / 附条件通过 / 不通过]（PASS / PASS WITH CONDITIONS / FAIL）
 
-## P1 Important Issues
+## P0 阻断问题
 
-## P2 Polish
+## P1 重要问题
 
-## Recommended File-Level Actions
+## P2 完善建议
 
-## Regression Cases Needed
+## 建议的文件级修改
+
+## 需补充的回归用例
 ```

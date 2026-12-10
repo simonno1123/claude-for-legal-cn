@@ -46,9 +46,9 @@
 | --- | --- | --- |
 | S1 | **执业画像缺失时的处理不一致。** 插件 `CLAUDE.md` 模板规定配置缺失或含占位时"停止"，而多数技能本身未写读取画像、也未规定缺失时如何处理 | 12 个插件全部运行中出现 |
 | S2 | **`legal-data` 连接器安装后不可用。** `.mcp.json` 以相对路径启动 `connectors/legal-data/server.js`，该目录不在插件内，路径也不以插件目录为基准（实际安装验证） | 12 个插件 |
-| S3 | **插件文件引用仓库根目录文件。** 如 `CONNECTORS.md`、`docs/phase2/...`，安装后不可读（与已知的 `references/` 缺口同类） | ip、litigation |
-| S4 | **事项预检（matter preflight）只在 `CLAUDE.md` 和工作流契约中规定，技能未提及** | 多数插件 |
-| S5 | **页眉、审阅人备注字段在技能、`CLAUDE.md`、README 之间不一致**；部分模板仍为英文标题 | litigation、privacy、product、law-student、employment、ip、builder-hub、clinic |
+| S3 | **插件文件引用仓库根目录文件。** 如 `CONNECTORS.md`、`docs/phase2/...`，安装后不可读（与已知的 `references/` 缺口同类） | ip、litigation（2026-12-09 已修订：所需规则写入插件文件，根目录文件只作完整说明出处） |
+| S4 | **事项预检（matter preflight）只在 `CLAUDE.md` 和工作流契约中规定，技能未提及** | 多数插件（2026-12-09 已修订：参与事项空间的五个插件，47 个实质技能各加“事项预检”一节） |
+| S5 | **页眉、审阅人备注字段在技能、`CLAUDE.md`、README 之间不一致**；部分模板仍为英文标题 | litigation、privacy、product、law-student、employment、ip、builder-hub、clinic（2026-12-09 已修订：按插件定一版页眉；审阅人备注统一为中文五项基础——来源、读取范围、法域、待复核、后果性动作，诉讼插件的“人工确认门”视同后果性动作） |
 
 ### （三）单个技能的问题
 

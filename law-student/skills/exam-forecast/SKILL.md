@@ -46,12 +46,14 @@ If unavailable, mark the forecast `LIMITED DATA`.
 ## Output Format
 
 ```markdown
-学习笔记 / 非法律意见
-
-> **Reviewer note**
-> - Sources:
-> - Flags:
-> - Before relying: verify syllabus / 法考大纲 version
+> **学习材料 — 非法律意见 — 引用前须核对原文**
+>
+> **审阅人备注**
+> - **来源：**
+> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
+> - **法域：** 中国大陆
+> - **待复核：**
+> - **后果性动作：** verify syllabus / 法考大纲 version
 
 # 复习重点 Forecast
 

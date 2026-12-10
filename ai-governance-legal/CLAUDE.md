@@ -52,17 +52,20 @@ attorney work product, privilege circle, provider/deployer, or high-risk AI as
 the default China Mainland framework. They may appear only as overseas,
 comparative, or negative-constraint references when the user asks for them.
 
-## Reviewer Note
+## 页眉与审阅人备注
 
-Every substantive output must include one reviewer note before the deliverable:
+每个实质性输出以页眉开头（律师/企业法务用户：`内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核`；非律师用户：`法律分析初稿 — 仅供参考 — 必须经中国执业律师或企业法务复核`），随后是审阅人备注，放在正文前：
 
 ```markdown
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** [官方来源 / legal-data / 用户提供 / 企业制度库 / 模型知识待核验]
 > - **读取范围：** [已读取材料；未读取材料]
-> - **待判断事项：** [需法务/合规/安全/业务负责人判断的事项]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [需法务/合规/安全/业务负责人判断的事项]
 > - **时效性：** [已核验 / 待核验 / 征求意见或草案 / 监管实践待核验]
-> - **行动前：** [上线、备案、提交、签约、关闭风险前必须完成的确认]
+> - **后果性动作：** [上线、备案、提交、签约、关闭风险前必须完成的确认]
 ```
 
 Use `[待核验]` for any citation, threshold, filing status, provincial CAC window,
@@ -75,7 +78,7 @@ user-provided source in this session.
 Source tags describe what was actually read:
 
 - `[官方来源]` - official PRC regulator, standard, filing system, or government source read in this session.
-- `[legal-data]` - returned by an authorized legal-database MCP configured by the user (see `CONNECTORS.md` section 7), labelled with the service name.
+- `[legal-data]` - returned by an authorized legal-database MCP configured by the user, labelled with the service name and retrieval date; treated as tier-4 (commercial) material, recorded as `待核对` until a qualified reviewer confirms it, and never substituted for an official source that can be checked verbatim.
 - `[用户提供]` - pasted, uploaded, or pointed to by the user.
 - `[企业制度库]` - read from the user's policy, inventory, vendor playbook, output folder, or matter workspace.
 - `[模型知识待核验]` - not retrieved in this session.
