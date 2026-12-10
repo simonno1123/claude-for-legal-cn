@@ -53,13 +53,22 @@ No client communication, filing, complaint, arbitration application, lawsuit mat
 
 If file writes are unavailable, output YAML/Markdown records for manual saving and explicitly state persistence failed.
 
-## Output Label
+## 页眉与审阅人备注
 
-Every internal output starts with:
+每份内部输出以页眉开头，随后是审阅人备注：
 
-```text
-学生/志愿者法律服务工作底稿 / 需导师或执业律师复核
+```markdown
+> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
+>
+> **审阅人备注**
+> - **来源：** [当事人陈述 / 用户提供材料 / 官方来源 / 模型知识 - 待查证]
+> - **读取范围：** [已读取的材料；未读取原件]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [事实、利益冲突、期限计算、法条版本与条号]
+> - **后果性动作：** [交给当事人、对外发送或提交前，须指导老师或授权负责人审核]
 ```
+
+画像未配置时，页眉后另加"未配置草稿"标注（见下文"执业画像缺失时的统一处理"第 5 项）。
 
 Client-facing text must remove internal notes only after supervisor approval. Until then, it is not final advice.
 

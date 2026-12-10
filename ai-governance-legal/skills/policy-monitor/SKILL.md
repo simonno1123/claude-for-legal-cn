@@ -64,12 +64,15 @@ After user says results are reviewed, update:
 ```markdown
 # AI 治理一致性监控
 
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** outputs folder / profile / inventory / registry / vendor playbook
 > - **读取范围：** [files and state records]
-> - **待判断事项：** [required/advisable/watch]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [required/advisable/watch]
 > - **时效性：** [rules and filings needing verification]
-> - **行动前：** profile sweep status updates only after acknowledgment
+> - **后果性动作：** profile sweep status updates only after acknowledgment
 
 ## 漂移发现
 | 类型 | 政策/承诺 | 实际情况 | 缺口 | 动作 |

@@ -77,10 +77,11 @@ Collect:
 ```markdown
 # AI 治理工作台状态
 
-> **复核提示**
+> **审阅人备注**
 > - **来源：** matter workspace / practice profile
 > - **读取范围：** [matter files read]
-> - **待判断事项：** [active matter / isolation / close]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [active matter / isolation / close]
 > - **时效性：** [open actions]
-> - **行动前：** no cross-matter read or external action without confirmation
+> - **后果性动作：** no cross-matter read or external action without confirmation
 ```

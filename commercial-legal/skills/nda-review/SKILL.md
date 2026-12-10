@@ -7,6 +7,18 @@ argument-hint: "[NDA、保密协议、商业秘密协议、技术交流协议]"
 
 # /nda-review
 
+## 事项预检
+
+开始实质工作前执行，只读，不创建、启用或修改画像、事项或任何状态文件：
+
+1. 读取执业画像 `~/.claude/plugins/config/claude-for-legal/commercial-legal/CLAUDE.md` 和同目录下的 `matters/index.yaml`（如有）。画像缺失的，按插件 `CLAUDE.md`“执业画像缺失时的统一处理”继续。
+2. 索引不存在或未启用事项空间的，以执业层面（practice-level）继续，不创建事项。索引读取或解析失败，不当作索引不存在，暂停并说明。
+3. 已启用但没有当前事项（`active_matter: null`）的，询问继续执业层面还是切换到已有事项，不代为选择。
+4. 有当前事项的，只读取该事项的 `matter.yaml` 和本次获准的材料。默认不跨事项读取；`heightened`、`clean_team` 事项不得隐式跨读。
+5. 生成的文件须经用户确认写入并实际写入成功后，才记入该事项的 `history.yaml`。
+
+输出开头写明本次读取范围：执业层面，或当前事项的 slug。
+
 ## 强制规则
 
 - 调用 `references/china-nda-playbook.md` 和 `references/china-nda-triage-rules.yaml`。
@@ -36,11 +48,14 @@ argument-hint: "[NDA、保密协议、商业秘密协议、技术交流协议]"
 ```markdown
 # 保密协议审查初稿
 
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
 > **审阅人备注**
 > - **来源：** [协议版本]
 > - **读取范围：** [条款]
 > - **法域：** 中国大陆 / [涉外因素]
 > - **待复核：** [商业秘密/个人信息/竞业/违约金]
+> - **后果性动作：** [发送、签署、提交、付款等须人工确认]
 
 ## 分流结论
 [Green / Yellow / Red]

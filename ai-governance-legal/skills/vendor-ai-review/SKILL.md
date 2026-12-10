@@ -58,12 +58,15 @@ If the playbook is missing or incomplete, offer:
 ```markdown
 # 第三方 AI 供应商审查初稿
 
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** vendor documents / playbook / inventory / registry
 > - **读取范围：** [contract sections and missing docs]
-> - **待判断事项：** [red lines / fallback acceptance / missing addendum]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [red lines / fallback acceptance / missing addendum]
 > - **时效性：** [filing or regulatory evidence needing verification]
-> - **行动前：** no signing or public-service deployment without authorized review
+> - **后果性动作：** no signing or public-service deployment without authorized review
 
 ## 结论
 [可进入签署前复核 / 需补正 / 需升级 / 暂不建议推进 / STOP]

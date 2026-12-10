@@ -20,7 +20,7 @@ argument-hint: "[--redo | --check-integrations | --full | enterprise / product /
 
 ### `--check-integrations`
 
-1. Inspect which authorized legal-database MCPs and document connectors are available in the current session (see `CONNECTORS.md` section 7 at the repo root); the plugin declares no connectors by default.
+1. Inspect which authorized legal-database MCPs and document connectors are available in the current session ; the plugin declares no connectors by default. Results from such MCPs are tier-4 (commercial) material: label the service name and retrieval date, record them as `待核对` until a qualified reviewer confirms, and do not treat them as replacing official sources.
 2. Mark an integration as `已连接` only if a real tool call succeeds in the current session.
 3. If a connector is declared but untested, mark `已配置未核验`.
 4. If unavailable, document fallback: user-provided files, local paths, and manual official-source verification.
@@ -109,12 +109,13 @@ sweeps: []
 ```markdown
 # China AI Governance Profile
 
-> **复核提示**
+> **审阅人备注**
 > - **来源：** 用户提供 / 企业制度库 / 官方来源待核验
 > - **读取范围：** [seed documents and config sections]
-> - **待判断事项：** [PENDING items]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [PENDING items]
 > - **时效性：** [rules or practices needing verification]
-> - **行动前：** first live use should confirm inventory, registry, and launch gates
+> - **后果性动作：** first live use should confirm inventory, registry, and launch gates
 
 ## Enterprise And Role
 ...

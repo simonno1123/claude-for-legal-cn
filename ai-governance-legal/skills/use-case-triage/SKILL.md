@@ -98,12 +98,15 @@ or `watch`.
 ```markdown
 # AI Use-Case Triage
 
-> **复核提示**
+> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
+>
+> **审阅人备注**
 > - **来源：** use-case-registry.yaml / ai-systems.yaml / 用户提供
 > - **读取范围：** [registry/system records]
-> - **待判断事项：** [approval/rejection gates and unresolved facts]
+> - **法域：** 中国大陆 / [涉港澳台或境外因素]
+> - **待复核：** [approval/rejection gates and unresolved facts]
 > - **时效性：** [filing/status items needing verification]
-> - **行动前：** no launch, rejection, or approval without authorized review
+> - **后果性动作：** no launch, rejection, or approval without authorized review
 
 **CLASSIFICATION:** [PROCEED / ASSESSMENT REQUIRED / SPECIAL REVIEW / STOP]
 **Registry match:** [Direct / Near / New]

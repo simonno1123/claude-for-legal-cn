@@ -7,6 +7,18 @@ argument-hint: "[无参数；从 HRIS、leave-register.yaml 或用户上传的�
 
 # /leave-tracker
 
+## 事项预检
+
+开始实质工作前执行，只读，不创建、启用或修改画像、事项或任何状态文件：
+
+1. 读取执业画像 `~/.claude/plugins/config/claude-for-legal/employment-legal/CLAUDE.md` 和同目录下的 `matters/index.yaml`（如有）。画像缺失的，按插件 `CLAUDE.md`“执业画像缺失时的统一处理”继续。
+2. 索引不存在或未启用事项空间的，以执业层面（practice-level）继续，不创建事项。索引读取或解析失败，不当作索引不存在，暂停并说明。
+3. 已启用但没有当前事项（`active_matter: null`）的，询问继续执业层面还是切换到已有事项，不代为选择。
+4. 有当前事项的，只读取该事项的 `matter.yaml` 和本次获准的材料。默认不跨事项读取；`heightened`、`clean_team` 事项不得隐式跨读。
+5. 生成的文件须经用户确认写入并实际写入成功后，才记入该事项的 `history.yaml`。
+
+输出开头写明本次读取范围：执业层面，或当前事项的 slug。
+
 ## 适用场景
 
 每周或在拟解除、调岗、停发工资、年休假结算前，检查员工请假和缺勤台账，识别需要 HR/法务立即处理的中国法风险。

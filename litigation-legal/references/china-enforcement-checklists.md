@@ -1,6 +1,6 @@
 # 中国民事执行审查清单（`enforcement-review` 参考文件）
 
-> 来源：`docs/phase2/route-b/TASK_PHASE2_ROUTE_B_C03_ENFORCEMENT_MODULE_LESSONS_AND_AUTHORITY_CATALOG.md`（已确认），2026-11-23 迁移其中不涉及任何案件的三部分。
+> 来源：仓库文档 `docs/phase2/route-b/TASK_PHASE2_ROUTE_B_C03_ENFORCEMENT_MODULE_LESSONS_AND_AUTHORITY_CATALOG.md`（已确认），2026-11-23 迁移其中不涉及任何案件的三部分。该文档不随插件安装，使用时以本文件为准；来源分级见 `references/china-litigation-core-rules.md` 第 0 节第 6 项。
 > 本文件只是检索起点和检查清单，不是依据，不表示任何条文已核对。每个案件须在自己的依据时效包中核对版本、条号和现行有效性。
 
 ## 一、应调取文书清单（按维度）
