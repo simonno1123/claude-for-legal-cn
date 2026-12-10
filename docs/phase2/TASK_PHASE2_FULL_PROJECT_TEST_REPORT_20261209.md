@@ -52,6 +52,8 @@
 
 ### （三）单个技能的问题
 
+> 2026-12-10 已逐项修订（"单项技能问题修订"PR）。知产"README 连接器表与 `.mcp.json` 不一致"一项已在 PR #271 解决。产品 `currency-watch.md` 只增加了 AI 检索记录，"最后人工核验日期"仍待合格复核人更新。
+
 | 插件 | 问题 |
 | --- | --- |
 | litigation | `inbound/_README.md` 仍把法院文书路由到旧命令 `subpoena-triage`；`demand-draft` 缺 claim-chart 时是否继续起草未规定；`court-order-triage` 未规定期限计算方法，"调查令特别提示"节不适用时无省略规则 |
