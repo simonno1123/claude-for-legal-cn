@@ -26,7 +26,7 @@ gaps:
     requirement: "[监管要求]"
     regulation: "[文件名称 + 条款/来源]"
     source_level: "[法律/行政法规/部门规章/地方规定/规范性文件/监管问答/执法案例]"
-    source_tag: "[官方来源/legal-data/用户提供/待核验]"
+    source_tag: "[官方来源/商业数据库/用户提供/待核对]"
     policy_affected: "[制度名称或 new policy needed]"
     gap_type: "partial" # none | partial | full | new-policy | watch | comment-decision
     severity: "review_worthy" # always_material | review_worthy | fyi | unassessed
@@ -73,7 +73,7 @@ comments:
 
 `gaps` 输出必须区分：
 
-- `overdue`：已核验现行有效，且 due 已过。
+- `overdue`：已核对现行有效，且 due 已过。
 - `due_soon`：30 日内到期。
 - `open`：仍需整改。
 - `watch`：草案、征求意见、监管趋势或规则效力未核验。
@@ -87,7 +87,7 @@ comments:
 
 关闭 gap 前必须确认：
 
-- 规则效力和适用性已核验。
+- 规则效力和适用性已核对。
 - 制度或流程已实际修订、审批、发布或整改证据已留存。
 - 关闭人/确认人具备权限。
 - resolution 写明证据位置和日期。

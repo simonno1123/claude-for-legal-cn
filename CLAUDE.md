@@ -27,6 +27,10 @@ marketplace — twelve default China legal plugins, optional external vendor plu
 managed-agent cookbooks. Most work here is editing prompt content (skills,
 agents, hooks), plugin metadata, or cookbook config — not application code.
 
+## 依据来源规则（统一一套）
+
+引用法律依据、检索官方来源和商业数据库的规则只有一套：根目录 `references/legal-source-rules.md`。各插件 `references/legal-source-rules.md` 是逐字副本，不单独修改；改母本后运行 `python3 scripts/check-plugin-references.py --fix` 同步，校验时该脚本比对副本是否一致。插件内其他文件只写指引，不另写检索顺序、来源层级或状态用语；状态只用"已核对""律师已确认""待核对"。
+
 ## 原版仓库技术贡献规范（保留英文）
 
 以下 `Layout`、`Validation`、`Conventions` 等章节属于原版仓库的技术贡献规范，用于维护目录结构、manifest、frontmatter 和校验命令。法律内容、Prompt 输出、默认连接器和用户可见文案仍必须遵守上方中国法本土化规则。

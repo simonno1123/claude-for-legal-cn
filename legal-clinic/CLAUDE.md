@@ -61,7 +61,7 @@ If file writes are unavailable, output YAML/Markdown records for manual saving a
 > **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
 >
 > **审阅人备注**
-> - **来源：** [当事人陈述 / 用户提供材料 / 官方来源 / 模型知识 - 待查证]
+> - **来源：** [当事人陈述 / 用户提供材料 / 官方来源（注明层级）/ 商业数据库（注明服务名）/ 模型知识 - 待核对]
 > - **读取范围：** [已读取的材料；未读取原件]
 > - **法域：** 中国大陆 / [涉港澳台或境外因素]
 > - **待复核：** [事实、利益冲突、期限计算、法条版本与条号]
@@ -81,7 +81,7 @@ Prioritize:
 - 劳动仲裁、人民法院诉讼服务、市场监管、消协、人社、公安、民政、住建等主管机关规则。
 - 用户提供的文书、通知、合同、聊天记录、证据和当地模板。
 
-Use `[待核验]` when a source, effective date, deadline, jurisdictional rule or official form is not verified.
+Use `[待核对]` when a source, effective date, deadline, jurisdictional rule or official form is not verified.
 
 ## Referral Resources
 
@@ -115,3 +115,7 @@ Do not invent statutes, cases, local forms, filing windows, limitation periods, 
 3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
 4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。
 5. 法律诊所另加一条：未配置时的输出一律标为"未配置草稿"，须经指导老师或授权负责人审核后才能使用，不得直接交给当事人。
+
+## 依据来源
+
+引用法律依据、核对权利或企业公示信息、检索官方来源和商业数据库，按本插件 `references/legal-source-rules.md` 执行：官方来源先行，商业数据库只作补充，状态只用"已核对""律师已确认""待核对"三种，同一依据不重复检索。该文件是全仓库统一规则的逐字副本，不在插件内单独修改。

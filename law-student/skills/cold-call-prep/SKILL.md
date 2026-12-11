@@ -16,7 +16,7 @@ Read profile, current courses and materials:
 ~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
 ```
 
-If the case or chapter text is not provided, ask the student to paste it, provide a path, or authorize use of model knowledge with `[待核验]` tags. Do not invent case facts.
+If the case or chapter text is not provided, ask the student to paste it, provide a path, or authorize use of model knowledge with `[待核对]` tags. Do not invent case facts.
 
 ## Workflow
 

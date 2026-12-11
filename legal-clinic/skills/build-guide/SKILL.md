@@ -25,7 +25,7 @@ Read `CLAUDE.md`, existing guides, `deadlines-ledger.yaml` patterns and `review-
 ## 不接收 / 必须分流
 ## 接待问题
 ## 材料清单
-## 法律依据和待核验来源
+## 法律依据和待核对来源
 ## 常见程序路径
 ## 期限风险和 deadlines-ledger.yaml 字段
 ## 法援资格初核

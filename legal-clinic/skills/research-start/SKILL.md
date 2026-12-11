@@ -19,7 +19,7 @@ Read clinic profile, relevant guide, case intake, `deadlines-ledger.yaml` and re
 3. List primary statutes, regulations, judicial interpretations and official guidance.
 4. Identify official bodies: court, arbitration commission, legal aid center, regulator, mediation organization.
 5. Generate search terms for legal-data, official websites and user-provided materials.
-6. Mark every unverified source `[待核验]`.
+6. Mark every unverified source `[待核对]`.
 7. If a possible deadline appears, hand off to `/legal-clinic:deadlines add`.
 8. If research is for an external-facing memo/draft, submit output to review queue before final use.
 

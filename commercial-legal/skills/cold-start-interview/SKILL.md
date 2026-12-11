@@ -11,7 +11,7 @@ argument-hint: "[--redo | --update profile|playbook|approval|integrations|output
 
 - 默认法域为中国大陆；不得询问 Delaware C-corp、LLC、state bar、DocuSign/Slack/Google Drive 作为默认生态。
 - 若用户要求更新配置，仍通过本技能处理；不得使用独立 `customize` 入口。
-- 任何用户提供的法条、阈值、资质、登记号、授权事实都标注来源；无法核验时写 `[待查证]`。
+- 任何用户提供的法条、阈值、资质、登记号、授权事实都标注来源；无法核验时写 `[待核对]`。
 
 ## 目标
 
