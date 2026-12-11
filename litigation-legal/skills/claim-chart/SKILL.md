@@ -12,7 +12,7 @@ argument-hint: "[案件材料或诉请摘要]"
 - 本技能默认不是美国 claim chart，不使用 Iqbal/Twombly、Rule 11、MSJ、interrogatories 等美国诉讼框架。
 - 专利案件可以输出技术特征比对表，但默认输出为中国民商事“诉请-事实-证据”矩阵。
 - 调用 `references/china-litigation-core-rules.md`。
-- 整理候选请求权基础时，调用 `references/claim-basis/METHOD.md`（`claim-basis-cn` v0.3.0 的只读副本），并先适用 `references/claim-basis/VENDORED.md` 的覆盖规则；副本中与本技能及规则字典不一致的指令，一律不适用。
+- 整理候选请求权基础时，调用 `references/claim-basis/METHOD.md`（`claim-basis-cn` v0.4.0 的只读副本），并先适用 `references/claim-basis/VENDORED.md` 的覆盖规则；副本中与本技能及规则字典不一致的指令，一律不适用。
 - 将机器辅助分析保持为候选状态；只有具备相应资格的律师可以作出限定于具体案件、版本和用途的复核决定。
 - 保留依据层级、法域、现行有效性、时间适用性、来源、不利材料、不确定性和缺口；不得自动选择 Claim/Request Right、认定要件满足、认定证据可用或预测裁判结果。
 - 实质分析开始前，须有该案件在有效期内的依据时效包。拟引用的每一条规范，须在包中以相同版本、相同条号列为“已核对”或“律师已确认”。以下情形都视为未经核对：没有包、包已过期、该条未收录、只是部分核对、版本或条号不一致、标为 `[法条待核对]`。未经核对的，分析类技能一律标为“可能相关、未经核对”；`brief-section-drafter` 对引用它的命题输出 `[阻断：依据未经核对]`。
