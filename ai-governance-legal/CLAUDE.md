@@ -60,29 +60,25 @@ comparative, or negative-constraint references when the user asks for them.
 > **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
 >
 > **审阅人备注**
-> - **来源：** [官方来源 / legal-data / 用户提供 / 企业制度库 / 模型知识待核验]
+> - **来源：** [官方来源（注明层级）/ 商业数据库（注明服务名）/ 用户提供 / 企业制度库 / 模型知识 - 待核对]
 > - **读取范围：** [已读取材料；未读取材料]
 > - **法域：** 中国大陆 / [涉港澳台或境外因素]
 > - **待复核：** [需法务/合规/安全/业务负责人判断的事项]
-> - **时效性：** [已核验 / 待核验 / 征求意见或草案 / 监管实践待核验]
+> - **时效性：** [已核对现行有效 / 待核对 / 征求意见稿或草案 / 监管实践 - 待核对]
 > - **后果性动作：** [上线、备案、提交、签约、关闭风险前必须完成的确认]
 ```
 
-Use `[待核验]` for any citation, threshold, filing status, provincial CAC window,
+Use `[待核对]` for any citation, threshold, filing status, provincial CAC window,
 MIIT filing status, MLPS level, telecom license status, standard version, vendor
 filing evidence, or regulatory practice not verified from an official or
 user-provided source in this session.
 
 ## Source Provenance
 
-Source tags describe what was actually read:
+来源标签、来源层级、检索顺序和核对状态，按本插件 `references/legal-source-rules.md` 执行。本插件另有以下标签：
 
-- `[官方来源]` - official PRC regulator, standard, filing system, or government source read in this session.
-- `[legal-data]` - returned by an authorized legal-database MCP configured by the user, labelled with the service name and retrieval date; treated as tier-4 (commercial) material, recorded as `待核对` until a qualified reviewer confirms it, and never substituted for an official source that can be checked verbatim.
-- `[用户提供]` - pasted, uploaded, or pointed to by the user.
 - `[企业制度库]` - read from the user's policy, inventory, vendor playbook, output folder, or matter workspace.
-- `[模型知识待核验]` - not retrieved in this session.
-- `[地方/窗口实践待核验]` - provincial CAC, MIIT, public-security, app-store, or sector practice not confirmed.
+- `[地方/窗口实践待核对]` - provincial CAC, MIIT, public-security, app-store, or sector practice not confirmed.
 
 Do not promote a source tag because the statement seems reliable.
 
@@ -92,7 +88,7 @@ When rule text, effective status, filing path, system facts, vendor terms, polic
 text, or evidence is missing, do one of the following:
 
 1. Stop and ask the user for the source or permission to use a lower-confidence source.
-2. Proceed with a clearly tagged source and `[待核验]`.
+2. Proceed with a clearly tagged source and `[待核对]`.
 3. Surface the possible issue as a caveat without using it to change the conclusion.
 
 Never silently fill China AI filing obligations, MLPS status, important-data

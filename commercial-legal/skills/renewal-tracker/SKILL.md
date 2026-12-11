@@ -23,7 +23,7 @@ argument-hint: "<status | add | import | list | update | due | close> [renewal-i
 
 - 调用 `references/china-renewal-deadline-rules.md`。
 - 关注“送达期限”，不是只关注“发送日期”。
-- 中国法定节假日、调休工作日和具体年度安排必须标注 `[待查证]`。
+- 中国法定节假日、调休工作日和具体年度安排必须标注 `[待核对]`。
 - 若通知需盖章、纸质件、EMS、系统确认或对方签收，必须前置缓冲。
 - 本地台账位于 `~/.claude/plugins/config/claude-for-legal/commercial-legal/renewal-register.yaml`；不得写入插件目录。
 - 所有写操作先显示 diff 并取得人工确认；不得自动发送通知或决定续约。

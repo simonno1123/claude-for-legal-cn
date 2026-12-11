@@ -24,7 +24,7 @@ If the student profile does not identify the target exam, exam date or weak subj
 
 - Use China National Unified Legal Professional Qualification Exam scope.
 - Prefer current laws, judicial interpretations, official exam outline, user-provided prep materials and released questions.
-- If relying on model knowledge, tag with `[待核验: model knowledge]`.
+- If relying on model knowledge, tag with `[待核对: model knowledge]`.
 - Do not fabricate official真题, released answers, exam dates or pass standards.
 
 ## Modes

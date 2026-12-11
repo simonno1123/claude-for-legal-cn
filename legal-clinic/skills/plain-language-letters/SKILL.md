@@ -20,7 +20,7 @@ Read case status, client communication preferences, deadlines ledger and review 
 - Include what to bring, where to go, and by when.
 - Do not promise outcomes.
 - Do not include internal risk analysis or strategy.
-- Keep `[待核验]` items visible to supervisor; remove from client version only after approval.
+- Keep `[待核对]` items visible to supervisor; remove from client version only after approval.
 
 ## Review Gate
 

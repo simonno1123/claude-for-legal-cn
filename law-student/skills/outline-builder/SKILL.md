@@ -40,7 +40,7 @@ For民法, prioritize 请求权基础 and抗辩. For刑法, prioritize构成要�
 3. Build a skeleton first.
 4. Mark all unsupported sections:
    - `[待填: 教材]`,
-   - `[待核验: 法条]`,
+   - `[待核对: 法条]`,
    - `[需要案例]`,
    - `[老师重点未知]`.
 5. Ask the student to fill one section or upload materials.

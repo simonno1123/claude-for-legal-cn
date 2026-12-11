@@ -54,7 +54,7 @@ Why it matters:
 Verify:
 ```
 
-Use `[待核验]` on any statute, article number or case rule that is not confirmed from user materials or legal-data.
+Use `[待核对]` on any statute, article number or case rule that is not confirmed from user materials or legal-data.
 
 ## Drill Flow
 

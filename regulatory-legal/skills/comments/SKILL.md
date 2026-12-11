@@ -52,7 +52,7 @@ argument-hint: "[list | decide CMT-ID | draft CMT-ID | submit CMT-ID]"
 
 - 引用征求意见稿条款。
 - 区分企业影响、建议修改、事实依据。
-- 标注待核验事实和数据。
+- 标注待核对事实和数据。
 - 输出“内部审批版”，不是提交版。
 
 ### `submit CMT-ID`

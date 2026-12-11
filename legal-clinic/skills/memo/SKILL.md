@@ -16,7 +16,7 @@ Read case intake, research notes, `deadlines-ledger.yaml`, `client-comms`, relev
 
 This is a scaffold for student analysis. Do not finalize legal advice. Use:
 
-- `[待核验]` for unverified law/facts,
+- `[待核对]` for unverified law/facts,
 - `[学生分析]` where the student must reason,
 - `[导师复核]` for judgment calls.
 
@@ -37,7 +37,7 @@ This is a scaffold for student analysis. Do not finalize legal advice. Use:
 ## 期限台账
 ## 法律援助 / 分流判断
 ## 学生分析区
-## 风险和待核验事项
+## 风险和待核对事项
 ## 导师/律师复核问题
 ```
 

@@ -16,7 +16,7 @@ Read the student profile and course context. If the case text is not provided, a
 - 指导性案例/典型案例全文,
 - 教材节选,
 - 课堂材料,
-- or permission to proceed with a limited `[待核验]` scaffold.
+- or permission to proceed with a limited `[待核对]` scaffold.
 
 Do not invent facts, courts, holdings, docket numbers or裁判理由 from an案号 alone.
 

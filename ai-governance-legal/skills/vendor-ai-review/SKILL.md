@@ -30,7 +30,7 @@ If the playbook is missing or incomplete, offer:
 
 ## Required Review Points
 
-- China generative AI service filing/security assessment, algorithm filing, or deep synthesis compliance evidence `[待核验]`.
+- China generative AI service filing/security assessment, algorithm filing, or deep synthesis compliance evidence `[待核对]`.
 - Whether inputs, outputs, logs, uploaded files, code, customer data, or prompts are used for model training or service improvement.
 - Data storage, support, access, backup, and cross-border transfer.
 - Deletion, isolation, audit log export, data return, and regulatory cooperation.

@@ -43,7 +43,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 - 项目/处理活动名称、产品或系统、业务 Owner、法务/隐私/安全复核人。
 - 处理目的、个人信息类型、敏感个人信息、未满 14 周岁未成年人信息。
 - 数据来源、保存期限、系统清单、第三方、委托处理/共同处理/对外提供关系。
-- 跨境路径和机制状态 `[待查证]`。
+- 跨境路径和机制状态 `[待核对]`。
 - PIPIA、权利请求、安全事件、SDK/隐私政策一致性相关输出索引。
 - 风险等级、整改动作、deadline、审批和复核状态。
 - 保密级别：`standard`、`heightened` 或 `clean_team`。

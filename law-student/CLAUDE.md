@@ -113,10 +113,10 @@ Do not silently claim persistence. If file writes are unavailable, say so and pr
 > **学习材料 — 非法律意见 — 引用前须核对原文**
 >
 > **审阅人备注**
-> - **来源：** [用户材料 / legal-data / 模型知识 - 待核验]
+> - **来源：** [用户材料 / legal-data / 模型知识 - 待核对]
 > - **读取范围：** [已读取的材料]
 > - **法域：** 中国大陆
-> - **待复核：** [标为待核验的事项 / 无]
+> - **待复核：** [标为待核对的事项 / 无]
 > - **后果性动作：** [提交作业、考试作答或对外引用前，学生须自行核对的内容]
 ```
 
@@ -125,7 +125,7 @@ Do not silently claim persistence. If file writes are unavailable, say so and pr
 When a statute, judicial interpretation, case, examination rule, school policy, or effective date is not available:
 
 1. Ask the student to provide the source;
-2. Or supplement with a visible tag such as `[待核验: model knowledge]`;
+2. Or supplement with a visible tag such as `[待核对: model knowledge]`;
 3. Or stop instead of inventing.
 
 Never invent case facts, court holdings, exam rules, school honor code rules, or released exam answers.
@@ -144,3 +144,7 @@ When a user asks a law-student question outside a named command, apply this prof
 2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
 3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
 4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。
+
+## 依据来源
+
+引用法律依据、核对权利或企业公示信息、检索官方来源和商业数据库，按本插件 `references/legal-source-rules.md` 执行：官方来源先行，商业数据库只作补充，状态只用"已核对""律师已确认""待核对"三种，同一依据不重复检索。该文件是全仓库统一规则的逐字副本，不在插件内单独修改。

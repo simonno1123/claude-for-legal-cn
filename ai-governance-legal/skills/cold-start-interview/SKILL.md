@@ -110,7 +110,7 @@ sweeps: []
 # China AI Governance Profile
 
 > **审阅人备注**
-> - **来源：** 用户提供 / 企业制度库 / 官方来源待核验
+> - **来源：** 用户提供 / 企业制度库 / 官方来源 - 待核对
 > - **读取范围：** [seed documents and config sections]
 > - **法域：** 中国大陆 / [涉港澳台或境外因素]
 > - **待复核：** [PENDING items]
