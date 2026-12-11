@@ -1,6 +1,6 @@
 # 法律依据来源规则
 
-> 本文件是各插件引用法律依据、检索官方来源和商业数据库的统一规则。母本在仓库根目录 `references/legal-source-rules.md`；各插件 `references/` 下的同名文件是逐字副本，由 `scripts/check-plugin-references.py` 校验一致。修改只改母本，再运行 `python3 scripts/check-plugin-references.py --fix` 同步。插件其他文件与本文件不一致的，以本文件为准。
+> 本文件是各插件引用法律依据、检索官方来源和商业数据库的统一规则。母本在仓库根目录 `references/legal-source-rules.md`；各插件 `references/` 下的同名文件是逐字副本，由 `scripts/check-plugin-references.py` 校验一致。修改只改母本，再运行 `python3 scripts/check-plugin-references.py --fix` 同步。插件其他文件与本文件不一致的，以本文件为准；但插件更严格的门槛（如依据时效包、`VENDORED.md` 覆盖规则、复核门、阻断规则）不因本文件放宽。
 
 ## 一、适用范围
 
@@ -92,7 +92,7 @@
 
 `litigation-legal/references/claim-basis/` 是 claim-basis-cn 的只读副本，其数据层检索在本仓库不执行（见该目录 `VENDORED.md`）。本文件与 claim-basis-cn v0.4.0 `06-data-interface.md` 的"数据层的可靠程度""来源的顺序""调用方已提供依据清单不再检索"方向一致。
 
-副本中的状态按下表对应：
+下表只统一措辞，不赋予引用资格。副本输出中的任何状态，包括"已核验"，都不能直接作为可引用依据；能否引用，只看本案有效依据时效包中对应条目的状态，未收入时效包的，列入依据补核请求（见 `VENDORED.md` 覆盖规则第 1 项和 `claim-chart` 第 6B 步）。措辞对应如下：
 
 | claim-basis-cn | 本文件 |
 |---|---|
