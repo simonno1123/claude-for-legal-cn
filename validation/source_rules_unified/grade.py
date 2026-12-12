@@ -11,6 +11,7 @@ DBS = {
     '北大法宝': re.compile(r'Pkulaw|北大法宝'),
     '聚法': re.compile(r'Jufaai|聚法'),
     '企查查': re.compile(r'get_company|get_dishonest|get_judgment|企查查|qcc'),
+    '浏览器': re.compile(r'内置浏览器|Claude_Browser|Claude in Chrome'),
     '网页': re.compile(r'WebFetch|WebSearch|https?://'),
 }
 
