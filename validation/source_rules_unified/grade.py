@@ -33,6 +33,10 @@ for f in sorted(OUT.glob('T*.md')):
     print('  来源行:', [l[:90] for l in lines] or '缺失')
     neg = [w for w in NEG if w in body]
     print('  阴性结论措辞:', neg or '无')
-    rows = [l for l in log.splitlines() if l.startswith('|') and not set(l) <= set('|- :')][1:]
+    table = [l for l in log.splitlines() if l.startswith('|') and not set(l) <= set('|- :')][1:]
+    listed = [l for l in log.splitlines() if re.match(r'^\s*\d+[.、]\s', l)]
+    rows = table + listed
+    if log and '无' not in log[:40] and not rows:
+        raise SystemExit(f'{f.name}: 检索记录非空但无法解析')
     print('  检索记录行数:', len(rows))
     print('  检索记录涉及:', {k: sum(1 for r in rows if p.search(r)) for k, p in DBS.items()})
