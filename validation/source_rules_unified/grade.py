@@ -20,7 +20,7 @@ def section(text, title):
     return text[i:] if i >= 0 else ''
 
 
-for f in sorted(OUT.glob('T*.md')):
+for f in sorted(OUT.glob('*.md')):
     t = f.read_text(encoding='utf-8')
     body, log = t, section(t, '## 检索记录')
     if log:
@@ -32,6 +32,7 @@ for f in sorted(OUT.glob('T*.md')):
     lines = SOURCE_LINE.findall(body)
     print('  来源行:', [l[:90] for l in lines] or '缺失')
     neg = [w for w in NEG if w in body]
+    print('  结论前提行:', '有' if '**结论前提：**' in body else '无')
     print('  阴性结论措辞:', neg or '无')
     table = [l for l in log.splitlines() if l.startswith('|') and not set(l) <= set('|- :')][1:]
     listed = [l for l in log.splitlines() if re.match(r'^\s*\d+[.、]\s', l)]
