@@ -31,3 +31,12 @@
 ## 四、请所有者决定
 
 采用哪个方案（A / B / C）。
+
+## 五、补充（2026-12-12）
+
+claim-basis 副本升级到 v0.4.0（PR #280）后复查接入范围，方案 B 不变。另有两处同样涉及请求权基础、此前未写明分流，经所有者决定各补一句：
+
+- `demand-intake` 采集清单：只记录明显的候选和相关事实，完整检索在 `claim-chart` 第 3A 步进行。
+- `brief-section-drafter` 第 3 步：请求权基础取自经律师复核的 `claim-chart` 输出，没有的提示先运行 `claim-chart`。
+
+`enforcement-review` 仍不接入。
