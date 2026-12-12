@@ -6,7 +6,9 @@ TASK_PHASE2_SOURCE_PRIORITY_EDIT
 
 ## 2. Status
 
-READY — `TASK_PHASE2_SOURCE_PRIORITY_DECISION` 已由项目所有者于 2026-12-11 批准，来源层级选项 A。
+DONE（2026-12-12 更新） — `TASK_PHASE2_SOURCE_PRIORITY_DECISION` 已由项目所有者于 2026-12-11 批准，来源层级选项 A。
+
+已由 PR #278 实施（2026-12-11 合并）。其后 PR #279 把各处检索顺序和状态用语合并为一套规则：根目录 `references/legal-source-rules.md` 母本加 12 个插件逐字副本；PR #282 把浏览器读取官方网站列为检索第一步。下文第 5、7 节所列的具体文件位置，已由母本取代，现行规则以母本为准，本交接不再执行。
 
 ## 3. Background
 
