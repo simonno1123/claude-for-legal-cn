@@ -193,6 +193,7 @@ Active maintenance 只包括 schema/命令一致性、回归检查和缺陷修�
 - 诉讼时效规定（法释〔2008〕11号，2020 修正）：最高法官网的修改决定删去原第二、五、二十条并调整条文顺序，原第六条（未约定履行期限合同的起算）修改后即现行第四条，全文共二十一条；与所有者此前确认一致（2026-12-10），移出观察；
 - `litigation-legal/references/china-enforcement-authority-pack-template.md`：执行常用依据时效包样板有效截止 2027-01-19，到期前重新核对效力状态和原文；
 - `litigation-legal/references/china-litigation-authority-pack-template.md`：诉讼常用依据时效包样板有效截止 2027-01-21，与上一项一并重新核对；
+- `litigation-legal/references/china-trial-authority-pack-template.md`：庭审和送达依据时效包样板（81 条，2026-12-23 建）有效截止 2027-01-22，与上两份一并重新核对。
 - `product-legal/references/currency-watch.md`：2026-12-12 两条第 3 层来源改用浏览器在第 1 层补核，经所有者确认，最后人工核验日更新为 2026-12-12，移出观察；下次核验不晚于 2027-03-12（90 天）。
 
 2026-12-21 补充核查：最高人民法院同日公布《关于适用〈中华人民共和国涉外民事关系法律适用法〉若干问题的解释（三）》（法释〔2026〕21号，2027-01-01 施行），已据官网全文把线索写入 `commercial-legal` 争议解决规则、`corporate-legal` 股权转让审查和 `litigation-legal` 核心规则。
