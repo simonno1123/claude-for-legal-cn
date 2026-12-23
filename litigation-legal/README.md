@@ -18,8 +18,8 @@
 | `/litigation-legal:chronology` | 案件事实时间线：按时间、证据编号、争议焦点和证明目的整理大事记；候选法律事实索引未复核的写"人工确认增补" |
 | `/litigation-legal:brief-section-drafter` | 文书段落起草：起诉状、答辩状、代理意见、质证意见、保全或调查令申请等局部段落；"初稿"只写经律师复核的命题；仅缺律师复核、依据已核对且有证据的命题写入单独的"待复核草稿"，供律师审改，不得签署、提交或对外发送；依据未核对、被驳回或金额口径未确认的命题阻断，不写入任何正文 |
 | `/litigation-legal:enforcement-review` | 执行案件审查（C03，由律师启动）：按 13 个维度整理执行卷宗，输出争点矩阵、不利条件、冲突与缺口、依据核查请求，以及"可供律师考虑的"措施与期限、财产调查途径、变更追加当事人情形、异议与救济途径（均为候选，不排先后、不提建议、不下结论、不查找财产） |
-| `/litigation-legal:court-order-triage` | 法院文书、协助执行通知、律师调查令、仲裁程序令、监管函甄别 |
-| `/litigation-legal:witness-trial-prep` | 庭审、当事人陈述、证人出庭、鉴定人/专家辅助人发问准备 |
+| `/litigation-legal:court-order-triage` | 法院传票、通知、裁判文书、法院转来的对方诉讼文书，以及协助执行通知、律师调查令、仲裁程序令、监管函：核验真伪，提取期限，列出立即行动事项；多份文书核对先后和矛盾 |
+| `/litigation-legal:witness-trial-prep` | 庭审准备：核对当事人说法与诉请、书证，准备当事人到庭陈述和可能被问的问题，向对方当事人、证人、鉴定人/专家辅助人发问，并列出不宜当庭提出的问题 |
 | `/litigation-legal:confidential-evidence-review` | 证据保密、商业秘密、个人信息、国家秘密和涉外数据出境审查 |
 | `/litigation-legal:evidence-preservation` | 证据留存、电子数据固化、证据保全申请和内部数据冻结 |
 | `/litigation-legal:subpoena-triage` | 兼容旧命令，已映射到法院文书/调查令甄别 |
@@ -28,7 +28,7 @@
 | `/litigation-legal:legal-hold` | 兼容旧命令，已映射到证据留存/保全 |
 | `/litigation-legal:customize` | 已废弃，画像配置统一使用 `cold-start-interview` |
 | `/litigation-legal:demand-intake` | 律师函/催告函/解除通知/索赔函起草前信息收集 |
-| `/litigation-legal:demand-draft` | 中国法语境下律师函、催告函、索赔函、保全提示函初稿；请求权基础取自经律师复核的 `claim-chart` 输出 |
+| `/litigation-legal:demand-draft` | 中国法语境下律师函、催告函、索赔函、保全提示函初稿；请求权基础取自经律师复核的 `claim-chart` 输出；内部审阅稿与对外正文分开 |
 | `/litigation-legal:demand-received` | 收到律师函/催告函/仲裁通知/起诉材料后的应对分流 |
 | `/litigation-legal:matter-briefing` | 案件汇报：事实、程序、风险、费用、保全、执行、和解窗口 |
 | `/litigation-legal:portfolio-status` | 未决案件组合盘点：金额、阶段、期限、保全、执行、拨备/披露口径 |

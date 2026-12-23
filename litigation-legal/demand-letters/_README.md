@@ -8,14 +8,15 @@
 demand-letters/
 └── [slug]/
     ├── intake.md
-    ├── draft-v1.docx
-    └── checklist.md
+    ├── review-notes.md    # 内部审阅稿：备注、事实和金额核对、发送前清单，不得外发
+    ├── draft-v1.md        # 对外正文，只含准备寄给对方的内容
+    └── draft-v1.docx      # 正文经律师确认后另存的 Word 文件
 ```
 
 ## 工作流
 
 1. `/litigation-legal:demand-intake [title]`：采集事实、证据、金额、送达和时效信息。
-2. `/litigation-legal:demand-draft [slug]`：生成中国法语境下的函件初稿和发送前清单。
+2. `/litigation-legal:demand-draft [slug]`：生成内部审阅稿和对外正文，两份分开保存。
 3. 重大事项转入 `/litigation-legal:matter-intake`。
 
 ## 注意
