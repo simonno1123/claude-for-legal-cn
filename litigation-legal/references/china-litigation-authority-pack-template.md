@@ -4,7 +4,7 @@
 > 核对：2026-12-22，全部取自国家法律法规数据库（flk.npc.gov.cn）发布的官方 docx 或 doc 原文，读取其正文文字层；共 84 条，逐条以校验值与官方原文比对一致。法律记第 1 层；司法解释、行政法规记第 3 层（政府网站收录）。层级见 `references/legal-source-rules.md` 第二节。
 > 有效截止：2027-01-21（核对日后第 30 日）。过期后，复制到案件时效包前须重新核对效力状态和原文。
 > 本样板不是任何案件的时效包，不记载案件事实。复制到案件时效包后，状态、核对日期以该包为准。条文收入本样板，不表示适用于某个案件；适用时点、能否适用，由律师判断。
-> 执行程序的常用条文见 `references/china-enforcement-authority-pack-template.md`；庭审、证人、鉴定、送达和管辖权异议的见 `references/china-trial-authority-pack-template.md`。
+> 执行程序的常用条文见 `references/china-enforcement-authority-pack-template.md`；庭审、证人、鉴定、送达、管辖权异议、二审和上诉费的见 `references/china-trial-authority-pack-template.md`。
 
 ## 一、目录
 
