@@ -192,7 +192,7 @@ Active maintenance 只包括 schema/命令一致性、回归检查和缺陷修�
 - 《网络安全法》（2025 修正，2026-01-01 施行）等级保护制度现行条号为第二十三条（原第二十一条），已据国家网信办官网全文核对并写入 `ai-governance-legal` 法规表（2026-12-10），移出观察；
 - 诉讼时效规定（法释〔2008〕11号，2020 修正）：最高法官网的修改决定删去原第二、五、二十条并调整条文顺序，原第六条（未约定履行期限合同的起算）修改后即现行第四条，全文共二十一条；与所有者此前确认一致（2026-12-10），移出观察；
 - `litigation-legal/references/china-enforcement-authority-pack-template.md`：执行常用依据时效包样板有效截止 2027-01-19，到期前重新核对效力状态和原文；
-- `litigation-legal/references/china-litigation-authority-pack-template.md`：诉讼常用依据时效包样板有效截止 2027-01-21，与上一项一并重新核对；
+- `litigation-legal/references/china-litigation-authority-pack-template.md`：诉讼常用依据时效包样板（105 条，其中付款时间有关的 21 条 2026-12-24 补入）有效截止 2027-01-21，与上一项一并重新核对；
 - `litigation-legal/references/china-trial-authority-pack-template.md`：庭审、送达和二审依据时效包样板（101 条，2026-12-23 建）有效截止 2027-01-22，与上两份一并重新核对。
 - `product-legal/references/currency-watch.md`：2026-12-12 两条第 3 层来源改用浏览器在第 1 层补核，经所有者确认，最后人工核验日更新为 2026-12-12，移出观察；下次核验不晚于 2027-03-12（90 天）。
 
