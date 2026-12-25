@@ -8,9 +8,10 @@
 
 - 不再默认套用 Delaware、Board Consent、Bylaws、Stockholder Consent、LLC 等美国公司法框架。
 - 新公司法下公司治理先识别公司类型、章程、股东会、董事会/董事、经理层、监事会/监事或审计委员会。
-- 对职工人数三百人以上公司的职工董事/职工监事设置进行强制审查。
-- 对有限责任公司五年出资期、出资加速到期和未届期股权转让责任进行强制审查。
-- 对股权转让的书面通知、优先购买权、送达留痕，以及股权质押市场监管出质登记进行强制审查。
+- 职工三百人以上的，先看监事会有没有职工代表，没有的再看董事会（公司法第68条）；不直接答“必须设职工董事”。
+- 出资责任：五年期和存量过渡、加速到期、抽逃出资、转让后的责任、逐人上限、追加还是起诉、催缴失权和减资。
+- 股权转让：内部和对外分开；通知内容、行使期间（先章程、再通知、兜底三十日）、继承人、章程另有规定、已出质股权、没有缴的出资、付款节点。
+- 章程条款分“必须改、可以留、可改可不改”，法律允许自定的不写成违法。
 
 ## 首次运行
 
@@ -30,8 +31,8 @@
 |---|---|
 | `/corporate-legal:cold-start-interview` | 建立中国公司画像：公司类型、注册地、章程、治理结构、股东出资、股权登记、国资/外资/上市等特殊监管 |
 | `/corporate-legal:articles-of-association-audit` | 新公司法章程旧转新全量审计，输出章程修改对照表建议稿 |
-| `/corporate-legal:governance-audit` | 新公司法“三会一层”治理审计：三百人职工董事红线、审计委员会平替、影子董事责任、董监高义务 |
-| `/corporate-legal:capital-contribution-audit` | 股东出资期限、五年出资期、出资加速到期、未届期股权转让责任审计 |
+| `/corporate-legal:governance-audit` | “三会一层”治理审计：三百人以上职工代表、审计委员会代替监事会、控股股东和实际控制人责任、董监高义务 |
+| `/corporate-legal:capital-contribution-audit` | 股东出资责任：债权人追股东（加速到期、抽逃、追加还是起诉）、公司催缴失权减资、转让双方、董事 |
 | `/corporate-legal:equity-transfer-pledge-review` | 股权转让、优先购买权通知、股权质押和市场监管出质登记审查 |
 | `/corporate-legal:board-minutes` | 股东会、董事会、监事会或审计委员会会议记录/纪要草案 |
 | `/corporate-legal:written-consent` | 中国公司书面决议/传签决议审查与草案，先判断章程和事项是否允许书面决议 |
@@ -56,11 +57,12 @@
 - `cold-start-interview` 已改成中国公司画像访谈。
 - `entity-compliance` 已改成市场监管、年报、章程、登记事项合规台账。
 - 新增 `articles-of-association-audit` 章程旧转新全量审计。
-- 重写 `governance-audit` 为新公司法“三会一层”内部治理审计，强制覆盖三百人职工董事红线、审计委员会平替机制和影子董事连带责任。
+- 重写 `governance-audit` 为新公司法“三会一层”内部治理审计。
 - 重写 `capital-contribution-audit`，强制覆盖五年出资期、出资加速到期、第88条责任分流和董事催缴责任。
 - 新增 `equity-transfer-pledge-review`。
 - 新增 `references/test-cases-cn.md` 作为公司法 Prompt 回归测试靶场。
-- 新增 `references/articles-old-to-new.md` 作为章程旧法残留到新公司法口径的强制替换表。
+- 新增 `references/articles-old-to-new.md` 章程条款对照表（2026-12-25 改为三类）。
+- 2026-12-25 新增 `references/china-company-authority-template.md` 公司法条文样板，改写出资责任、股权转让、章程、书面决议等技能，并用虚构材料试运行（`validation/company_law_review/`）。
 
 ## 并购与投融资交易
 
