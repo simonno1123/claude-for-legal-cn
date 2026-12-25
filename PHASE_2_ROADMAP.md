@@ -196,7 +196,7 @@ Active maintenance 只包括 schema/命令一致性、回归检查和缺陷修�
 - `litigation-legal/references/china-trial-authority-pack-template.md`：庭审、送达和二审依据时效包样板（101 条，2026-12-23 建）有效截止 2027-01-22，与上两份一并重新核对；
 - `commercial-legal/references/china-contract-authority-template.md`：合同审查常用条文样板（164 条和两件批复，2026-12-24 建）有效截止 2027-01-23，一并重新核对。过期后，合同审查的依据状态须改写"待核对"。
 - `employment-legal/references/china-employment-authority-template.md`：劳动用工常用条文样板（280 条和指导性案例裁判要点 13 件，2026-12-24 建）有效截止 2027-01-23，一并重新核对；下次一并查有没有超龄劳动者、新就业形态的新规定；
-- `corporate-legal/references/china-company-authority-template.md`：公司法常用条文样板（286 条、指导性案例裁判要点 5 件、法答网答问 2 题，2026-12-25 建）有效截止 2027-01-24，一并重新核对。过期以后引用的，写"待核对"；
+- `corporate-legal/references/china-company-authority-template.md`：公司法常用条文样板（288 条、指导性案例裁判要点 5 件、法答网答问 2 题，2026-12-25 建）有效截止 2027-01-24，一并重新核对。过期以后引用的，写"待核对"；
 - 《住房公积金管理条例》已于 2026-08-10 修订，2026-09-20 施行，条号有变动（如罚则改为第三十九、四十条），据国家法律法规数据库核对，写入劳动用工条文样板；
 - `product-legal/references/currency-watch.md`：2026-12-12 两条第 3 层来源改用浏览器在第 1 层补核，经所有者确认，最后人工核验日更新为 2026-12-12，移出观察；下次核验不晚于 2027-03-12（90 天）。
 
