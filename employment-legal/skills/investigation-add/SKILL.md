@@ -1,29 +1,11 @@
 ---
 name: investigation-add
 description: >
-  Add data to an open investigation — documents, interview notes, or
-  observations. Processes batches against the documented pull criteria,
-  surfaces significant items, and logs everything reviewed for coverage
-  verification. Use when new evidence, interview notes, or document
-  productions come in for an open investigation.
-argument-hint: "[matter name or slug, then paste or attach data]"
+  把新材料登记进内部调查台账：单据、聊天记录、监控、谈话笔录、第三方答复等。逐件写清来源、怎样取得、能证明什么、能不能用、还缺什么，并复算数字、列出互相矛盾的地方。
+argument-hint: "[事项名称，然后粘贴或者附上材料]"
 ---
-<!-- CHINA_LOCALIZATION_START -->
-## 中国法域与引用规则（强制）
-
-- 默认法域为中华人民共和国大陆地区法律；不得默认套用美国法、州法、普通法或欧盟法框架。
-- 引述中国法律法规时，必须标注法律全称/缩略 + 条文序号（条/款/项）；无法确认时写 `[法条待核对]`，并停止编造式引用。
-- 区分法律、行政法规、部门规章、司法解释、地方性法规、规范性文件、指导案例/典型案例的效力层级。
-- 涉及地方差异（最低工资、社保、公积金、产假、监管口径、法院管辖等）时，必须标注适用省/市及 `[地方规定 — 待核对]`。
-- 输出均为中文法律工作初稿，供执业律师或企业法务审阅；涉及发送、签署、备案、申报、起诉、仲裁、解除劳动合同等后果性动作前，必须设置人工确认门。
-<!-- CHINA_LOCALIZATION_END -->
-
 
 # /investigation-add
-
-Adds data to an open investigation log. Processes document batches using
-documented pull criteria, surfaces significant items, logs everything
-reviewed for coverage verification.
 
 ## 事项预检
 
@@ -37,25 +19,41 @@ reviewed for coverage verification.
 
 输出开头写明本次读取范围：执业层面，或当前事项的 slug。
 
-## Instructions
+## 怎样做
 
-1. Load `~/.claude/plugins/config/claude-for-legal/employment-legal/CLAUDE.md`.
-2. Load the `internal-investigation` reference skill and run Mode 2 (Add data).
-3. After processing, show the surface ratio and list of surfaced items.
-4. Prompt to update the sources checklist if the data covers a checklist item.
+1. 加载 `internal-investigation`，按第二节登记。还没有开案的，照样登记，并提示用 `/employment-legal:investigation-open` 补建。
+2. **一件一个编号，** 接着上次往下排。收到的每一件都登记，看过没有用的也登记，写“看过，与本事项无关”。
+3. 每件都问：谁、什么时候、用什么方法取得；是原件还是截图；**原始程度**和**能不能用**分开写。
+4. 停用封存的，只写是什么、怎样取得、为什么停用；家属、就医、感情的内容不摘录。
+5. 数字复算；比较的口径核对；对照手册门槛列表。
+6. 最后更新：说法之间的矛盾、还缺什么、哪些缺口已经补上。
+7. 开头写一句：收到几件、看过几件、重点几件。**重点**指影响能不能处理，或者今天就要办的。大批材料先写明按什么条件挑（人、时间、关键词），没有看完的写明看到哪里。
 
-## Examples
+## 输出格式
 
+```markdown
+# 调查台账：[事项简称]
+
+> [页眉和审阅人备注，合成两三行]
+
+收到 [N] 件，看过 [N] 件，重点 [N] 件：[编号和一句理由]
+
+## 一、登记表
+| 编号 | 材料、形成日期 | 来源和取得方式 | 原始程度 | 能证明什么 | 不能证明什么、要补什么 | 能不能用 |
+|---|---|---|---|---|---|---|
+
+## 二、复算和逐项看
+[有金额、天数、次数的才写；对照手册门槛]
+
+## 三、互相矛盾的地方
+| 问题 | 说法一 | 说法二 | 怎样查 |
+|---|---|---|---|
+
+## 四、还缺什么
+| 缺什么 | 向谁要 | 哪天前 | 不补会怎样 |
+|---|---|---|---|
+
+## 五、代号对照（只留在本台账）
 ```
-/employment-legal:investigation-add [matter name]
-[paste interview notes]
-```
 
-```
-/employment-legal:investigation-add [matter name]
-[attach email export]
-```
-
-> Detailed needle-finding process, log entry format, surface-ratio rules, and
-> sources-checklist tracking live in the `internal-investigation` reference
-> skill — load it before doing substantive work.
+启用了事项空间、使用人确认写入的，按 `references/local-workflow-contract.md` 保存；否则提示使用人自己保存这份台账，下次贴回来接着用。

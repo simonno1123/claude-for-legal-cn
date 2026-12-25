@@ -119,7 +119,7 @@ Rules for every skill, command, and agent in this plugin:
 
 **要签名、要发布的正文不带页眉和备注**（制度讨论稿和定稿、签收单、劳动合同、解除通知、协议、给员工的函），另附内部说明；下面 Quiet mode 说的保留页眉，只管分析、意见和备忘录。**使用人只要几句话结论的，** 页眉和备注合成两行，只写：依据来源和核对日期、没有见到的材料、要先核实的事；画像、事项预检、案例逐件比对都不展开。
 
-**Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary, a client letter, a demand letter — suppress the internal narration. Specifically:
+**Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary — suppress the internal narration. Specifically:
 - 保密页眉（内部法律分析初稿 / 保密文件）: KEEP — it marks the document as an internal draft under the lawyer's confidentiality duty; it does not create any evidentiary privilege or discovery protection
 - 审阅人备注：KEEP（复核人依赖本文件前需要了解的内容都在这里）
 - Source attribution tags: KEEP inline but consolidated (a footnote or endnote is fine for a clean deliverable)
@@ -161,7 +161,7 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 > - **待复核：** [法条、地方口径、社平工资、裁审口径、证据缺口]
 > - **后果性动作：** [解除/处分/付款/对外发送/仲裁诉讼材料需人工确认]
 
-**非律师输出模式。** 按读者判断：使用人是法务、但结果要拿给 HR 或业务人员的，仍用法务页眉，正文最前面另写一节“给人事部门的结论”，并提示其余部分（公司弱点、员工孕情病情等）只留在法务。面向 HR 或业务人员时，先给 3-5 行业务可读结论，再列证据缺口和需要法务/律师确认的问题。示例：“风险：第40条不胜任解除缺少培训或调岗前置程序，直接解除可能被认定违法解除。”
+**非律师输出模式。** 按读者判断：使用人是法务、但结果要拿给 HR 或业务人员的，仍用法务页眉，正文最前面另写一节“给人事部门的结论”，并提示其余部分（公司弱点、员工孕情病情等）只留在法务。**内部调查例外：** 人事负责人、业务主管本人牵涉其中的，不写给他，也不经他转交。面向 HR 或业务人员时，先给 3-5 行业务可读结论，再列证据缺口和需要法务/律师确认的问题。示例：“风险：第40条不胜任解除缺少培训或调岗前置程序，直接解除可能被认定违法解除。”
 
 **下一步选项。** 分析、审查或测算后，提供行动选项，不替用户作决定：
 
@@ -182,10 +182,10 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 ### 案例核查
 
-- 结论取决于裁判实践或者地方口径的，按 `references/china-case-authority.md` 核查，并从 `references/case-authority-sources.json` 列明的来源更新。常见的有：是不是劳动关系、没有许可证的外包工人能不能直接要求确认与用工单位的劳动关系、2026-07-01 以前的退休返聘怎样处理、没有走民主程序的制度能不能用、二倍工资的基数和时效、算不算不能胜任、业务外包算不算客观情况重大变化、解除协议能不能撤销、竞业限制补偿算不算已付、包薪能不能倒算、三倍封顶用哪个标准。
+- 结论取决于裁判实践或者地方口径的，按 `references/china-case-authority.md` 核查，并从 `references/case-authority-sources.json` 列明的来源更新。常见的有：是不是劳动关系、没有许可证的外包工人能不能直接要求确认与用工单位的劳动关系、2026-07-01 以前的退休返聘怎样处理、没有走民主程序的制度能不能用、二倍工资的基数和时效、算不算不能胜任、业务外包算不算客观情况重大变化、解除协议能不能撤销、竞业限制补偿算不算已付、取得方法过线的材料能不能用、超过手册自己规定的期限才处分算不算数、停职期间的工资、包薪能不能倒算、三倍封顶用哪个标准。
 - 条文样板第四部分的指导性案例是**缓存**：只用来说明裁判思路的，标 `[case-cache]` 并写核对日期；要作为结论主要支撑的，依赖以前先到最高人民法院官网核对该案例仍在发布、没有被新的规定或者案例取代，再按该文件写相似之处、区别之处和可用程度。
 - 什么时候要核查，以本节为准：`china-case-authority.md` 的触发条件写得更宽，条文本身已经能得出结论的，不必逐件填写案例核查栏目。
-- 触发了但没有可用案例来源的，在该项结论处写“类案待核查”，标 `[case-missing]`，不推测裁判倾向。没有触发的，在依据清单后写一句“没有检索案例”。
+- 触发了但没有可用案例来源的，在该项结论处写“类案待核查”，标 `[case-missing]`，不推测裁判倾向。给法务以外的人看的，只写中文“类案待核查”，不写英文标签。没有触发的，在依据清单后写一句“没有检索案例”。
 - 案例不是先例，不能代替法律和司法解释。
 
 ### 后果性动作门
@@ -196,6 +196,8 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 - 签署协商解除协议、付款承诺、和解协议。
 - 对员工、工会、监管机关、仲裁委、法院发送文件。
 - 批量裁员、社保公积金整改口径、外包/灵活用工重构。
+
+“先确认”管的是**发出、签署、执行**。使用人明确要求起草给员工的函、通知、回复的，照常起草，并列出发出以前要确认什么；解除通知、处分决定、协议全文按 `termination-review` 的规定，先确认再起草。
 
 ### 输入和输出边界
 
