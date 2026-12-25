@@ -32,7 +32,7 @@ argument-hint: "[社保/公积金台账、工资表、员工城市、缴费基�
 
 识别企业社保、公积金缴纳中的劳动争议和行政合规风险，尤其是少缴/漏缴、约定不缴、异地缴纳、按最低基数缴纳、第三方代缴、灵活用工/外包错配。
 
-**依据。** 先查 `references/china-employment-authority-template.md`（劳动用工条文样板），在有效截止以前直接引用，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。住房公积金管理条例 2026 年修订，2026-09-20 起施行，不引用旧版条号。
+**依据。** 先查 `references/china-employment-authority-template.md`（劳动用工条文样板），在有效截止以前直接引用，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。结论取决于裁判实践的，按 `CLAUDE.md`“案例核查”和 `references/china-case-authority.md` 处理。住房公积金管理条例 2026 年修订，2026-09-20 起施行，不引用旧版条号。
 
 ## 必要输入
 

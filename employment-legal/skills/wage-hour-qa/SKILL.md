@@ -34,7 +34,7 @@ argument-hint: "[工时/加班/工资/休假/社保公积金问题]"
 
 不得使用 FLSA、exempt/non-exempt、state wage order 等美国工资工时框架。中国版应先识别工作地和适用地方口径。
 
-**依据。** 先查 `references/china-employment-authority-template.md`（劳动用工条文样板），在有效截止以前直接引用，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。
+**依据。** 先查 `references/china-employment-authority-template.md`（劳动用工条文样板），在有效截止以前直接引用，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。结论取决于裁判实践的，按 `CLAUDE.md`“案例核查”和 `references/china-case-authority.md` 处理。
 
 ## 先问清楚
 
