@@ -117,7 +117,7 @@ Rules for every skill, command, and agent in this plugin:
 
 ---
 
-**要签名、要发布的正文不带页眉和备注**（制度讨论稿和定稿、签收单、劳动合同、解除通知、协议、给员工的函），另附内部说明；下面 Quiet mode 说的保留页眉，只管分析、意见和备忘录。**使用人只要几句话结论的，** 页眉和备注合成两行，只写：依据来源和核对日期、没有见到的材料、要先核实的事；画像、事项预检、案例逐件比对都不展开。
+**要签名、要发布的正文不带页眉和备注**（制度讨论稿和定稿、签收单、劳动合同、解除通知、协议、给员工的函），另附内部说明；下面 Quiet mode 说的保留页眉，只管分析、意见和备忘录。**使用人只要几句话结论的，** 页眉和备注合成两行，只写：依据来源和核对日期、没有见到的材料、要先核实的事；画像、事项预检、案例逐件比对都不展开（“执业画像缺失”要求写的假设压成一句）。使用人是人事、业务人员的，也按这两行写，不建议他运行初始化命令。
 
 **Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary — suppress the internal narration. Specifically:
 - 保密页眉（内部法律分析初稿 / 保密文件）: KEEP — it marks the document as an internal draft under the lawyer's confidentiality duty; it does not create any evidentiary privilege or discovery protection
@@ -240,7 +240,7 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 **是否建立工会：** [PLACEHOLDER]
 **员工手册位置：** [PLACEHOLDER]
-**民主程序材料：** [PLACEHOLDER - 职代会/全体职工讨论/工会协商]
+**民主程序材料：** [PLACEHOLDER - 职代会/全体职工讨论/工会或职工代表协商]
 **公示告知留痕：** [PLACEHOLDER - 签收/培训/考试/系统确认/邮件送达]
 
 ## 招聘和用工关系
@@ -264,7 +264,7 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 **综合/不定时审批批文：** [PLACEHOLDER]
 **加班政策：** [PLACEHOLDER - 审批、调休、基数、法定节假日]
 **休假台账：** `~/.claude/plugins/config/claude-for-legal/employment-legal/leave-register.yaml`
-**重点假别：** 医疗期、产假、陪产假、育儿假、年休假、工伤停工留薪期。
+**重点假别：** 医疗期、产假、陪产假、育儿假、年休假、工伤停工留薪期。台账不记病名、手术和医院。
 
 ## 社保公积金
 
