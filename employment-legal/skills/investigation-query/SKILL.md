@@ -1,28 +1,11 @@
 ---
 name: investigation-query
 description: >
-  Ask questions against an open investigation log — what witnesses said, where
-  accounts conflict, what gaps exist, what the strongest evidence is on each
-  issue. Use when the attorney needs to query the investigation record without
-  re-reading every entry.
-argument-hint: "[matter name] [question]"
+  针对内部调查台账提问：谁说过什么、说法哪里矛盾、某份材料能不能用、现在最缺什么、够不够处理。直接回答并引用条目编号。
+argument-hint: "[事项名称] [问题]"
 ---
-<!-- CHINA_LOCALIZATION_START -->
-## 中国法域与引用规则（强制）
-
-- 默认法域为中华人民共和国大陆地区法律；不得默认套用美国法、州法、普通法或欧盟法框架。
-- 引述中国法律法规时，必须标注法律全称/缩略 + 条文序号（条/款/项）；无法确认时写 `[法条待核对]`，并停止编造式引用。
-- 区分法律、行政法规、部门规章、司法解释、地方性法规、规范性文件、指导案例/典型案例的效力层级。
-- 涉及地方差异（最低工资、社保、公积金、产假、监管口径、法院管辖等）时，必须标注适用省/市及 `[地方规定 — 待核对]`。
-- 输出均为中文法律工作初稿，供执业律师或企业法务审阅；涉及发送、签署、备案、申报、起诉、仲裁、解除劳动合同等后果性动作前，必须设置人工确认门。
-<!-- CHINA_LOCALIZATION_END -->
-
 
 # /investigation-query
-
-Answers questions against the investigation log — what witnesses said,
-where accounts conflict, what gaps exist, what the strongest evidence is
-on each issue.
 
 ## 事项预检
 
@@ -36,31 +19,18 @@ on each issue.
 
 输出开头写明本次读取范围：执业层面，或当前事项的 slug。
 
-## Instructions
+## 怎样做
 
-1. Load the `internal-investigation` reference skill and run Mode 3 (Query).
-2. Always cite log entry IDs in the answer.
-3. If the log contains nothing relevant to the question, say so explicitly —
-   "I have not seen any information on [topic] in this investigation log
-   ([N] entries reviewed)" — and offer to flag it as a gap.
+1. 加载 `internal-investigation`。问具体事项的，只根据台账回答，每个结论后面写条目编号。问一般做法、还没有台账的（能不能停职、能不能录音、证人要保证书怎么办），直接按框架和条文样板答，每题几句话，写依据和替代做法。
+2. **第一句就是答案。** 理由不超过五条；台账已经写过的不重抄。
+3. 问“多少钱、几次、是不是真的”：先写现在能认定到什么程度，再按来源列各种说法，说明为什么不能直接用、能不能相加。停用封存的材料只写“有一份，已停用”，不写里面的数字；使用人就是问这份材料的除外。
+4. 问“某份材料能不能用”：写能不能用、为什么、换什么办法取得。
+5. 问“还缺什么”：按先后排，写向谁要、哪天前、不补会怎样；也写哪些不必再找。
+6. 台账里没有的，写“台账里没有这方面的记录（看过 N 条）”，并问要不要列为缺口。不推测。
+7. 答案会改变处理决定的，提示更新台账或者纪要。
 
-## Examples
+## 常见问法
 
-```
-/employment-legal:investigation-query [matter name]
-What did the respondent say about the December team dinner?
-```
-
-```
-/employment-legal:investigation-query [matter name]
-Where do the complainant's and respondent's accounts conflict?
-```
-
-```
-/employment-legal:investigation-query [matter name]
-What do we still need?
-```
-
-> Detailed log-query process, citation rules, and gap-flagging templates live
-> in the `internal-investigation` reference skill — load it before doing
-> substantive work.
+- 他对这笔钱怎样解释？和对方说的哪里不一样？
+- 检讨书能不能用？
+- 现在够不够处理？最缺哪一样？

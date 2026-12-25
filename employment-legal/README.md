@@ -51,11 +51,11 @@
 | `/employment-legal:wage-hour-qa [question]` | 工时、加班、休假、最低工资、社保公积金等劳动用工问答初稿 |
 | `/employment-legal:worker-classification` | 判断劳务、外包、平台接单、实习、非全日制、退休返聘、转包等实际上是什么关系，算二倍工资，列先后和日期 |
 | `/employment-legal:social-insurance-audit` | 审计社保公积金缴纳基数、第38条被迫解除、异地/第三方代缴和假外包风险 |
-| `/employment-legal:investigation-open` | 开启内部调查事项 |
-| `/employment-legal:investigation-add` | 向调查事项加入材料、访谈记录或观察 |
-| `/employment-legal:investigation-query` | 针对调查日志提问 |
-| `/employment-legal:investigation-memo` | 起草或更新内部合规调查纪要，梳理违纪事实、员工申辩、证据清单和第39条证据链 |
-| `/employment-legal:investigation-summary` | 按不同受众生成调查摘要初稿 |
+| `/employment-legal:investigation-open` | 内部调查开案：今天先做什么、哪天到期、谁来查、谁要回避、怎样谈话 |
+| `/employment-legal:investigation-add` | 登记调查材料：怎样取得、能证明什么、能不能用、还缺什么，复算数字 |
+| `/employment-legal:investigation-query` | 根据调查台账回答问题，引用条目编号 |
+| `/employment-legal:investigation-memo` | 调查纪要：能认定的、还不能认定的、本人怎样说、可以怎样处理 |
+| `/employment-legal:investigation-summary` | 按看的人写摘要；给总经理的一页纸先写今天签什么 |
 | `/employment-legal:leave-tracker` | 跟踪病假、医疗期、产假、育儿假、工伤等休假事项 |
 | `/employment-legal:log-leave` | 添加新的休假记录 |
 | `/employment-legal:matter-workspace` | 管理员工、调查、解除、社保或制度事项的 opt-in 本地 YAML 生命周期 |
@@ -77,7 +77,7 @@
 
 ## 法律依据
 
-常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2026-12-24 核对，2026-12-25 补收退休返聘、规章制度、确立劳动关系等依据，有效截止 2027-01-23）。地方口径没有收入，用到时另行核对。
+常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2026-12-24 核对，2026-12-25 补收退休返聘、规章制度、确立劳动关系、内部调查等依据，有效截止 2027-01-23）。地方口径没有收入，用到时另行核对。
 
 ## 不做什么
 
