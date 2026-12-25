@@ -86,10 +86,10 @@
 每份输出必须包含：
 
 - 审阅人备注：材料范围、版本、来源、法域、待核对事项。
-- 风险等级：Critical / High / Medium / Low。
+- 等级：必须改 / 争取改 / 提示（定义见通用审查框架"审查意见的写法"）。
 - 条款定位：章节、标题、页码或用户材料引用。
-- 中国法卡点：法条或监管依据无法确认时标注 `[法条待核对]`。
-- 修改建议：业务可读、可交给律师或法务二次修改。
+- 中国法卡点：法条或监管依据先查合同条文样板；没有核对的标注 `[法条 - 待核对]`。
+- 修改文本：可以直接替换的条款文字；让步表写先提、可以退到、不能再退。
 - 审批建议：谁需要确认，是否能签，是否能用印，签后谁负责履约。
 
 ## 人工确认门
@@ -105,6 +105,7 @@
 ## 参考规则
 
 - `references/china-commercial-contract-playbook.md`
+- `references/china-contract-authority-template.md`
 - `references/china-nda-playbook.md`
 - `references/china-saas-data-playbook.md`
 - `references/china-dispute-resolution.md`

@@ -5,9 +5,17 @@ escalation_triggers:
     - 境外法律/境外仲裁/境外法院
     - 数据出境、重要数据、敏感个人信息
     - AI 训练客户数据
-    - 知识产权转让、独家、排他
+    - 知识产权转让、独家、排他、竞业、不招揽
     - 自动续期超过阈值或自动涨价
     - 国企、政府客户、上市公司、金融、医疗、教育、平台
+default_approvers:  # 没有执业画像时按下列对应；有画像的以画像中的 Escalation Matrix 为准
+  无限责任或高额赔偿: [legal, business]
+  境外法律、境外仲裁、境外法院: [legal, management]
+  数据出境、重要数据、敏感个人信息、AI 训练: [security, legal]
+  知识产权转让、独家、排他、竞业、不招揽: [legal, business]
+  自动续期、自动涨价: [business, finance]
+  收款方与签约方不一致、发票异常: [finance, legal]
+  授权或者用印缺口: [seal, legal]
 approval_roles:
   legal: 法务负责人
   business: 业务负责人
