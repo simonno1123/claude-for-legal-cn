@@ -101,7 +101,7 @@
 - 新增 `references/china-company-authority-template.md`：条文取自国家法律法规数据库和国家规章库的官方正文，逐条以校验值比对一致；另收指导性案例裁判要点 5 件、法答网精选答问 2 题。有效截止 2027-01-24。附新旧公司法条号对照和“不要引用的”（征求意见稿、不再参照的指导案例9号）。
 - 重写 `capital-contribution-audit`、`equity-transfer-pledge-review`；`articles-old-to-new.md` 改为“必须改、可以自定、说法旧、缺的条款”四张表。
 - `articles-of-association-audit` 按三类给结论；`governance-audit` 改正职工代表和审计委员会的规则；`written-consent` 写明不开会要全体股东书面一致同意；`board-minutes`、`entity-compliance`、`CLAUDE.md`、`README.md` 同步。
-- 随包加入 `china-case-authority.md` 和 `case-authority-sources.json`；回归用例增加 Case 10—48，改正 Case 1、2、5。
+- 随包加入 `china-case-authority.md` 和 `case-authority-sources.json`；回归用例增加 Case 10—49，改正 Case 1、2、5。
 
 执行中能不能追加没有到期的股东，2026-12-25 用北大法宝检索了 2025 年以来的裁定和判决（两次检索，支持和不支持各一次）：执行异议阶段多见驳回，执行异议之诉多见支持，也有法院裁定驳回起诉、要求另诉。样板只写“做法不一”，没有把案例写成规则。
 
@@ -234,7 +234,9 @@ PR 复核（Codex）第一次指出两处，已改：书面决议的正文和签
 
 子代理列出 13 条规则问题，影响结果的都已改，主要是：两处“无关联董事不足三人”漏了“出席”；补收近亲属的范围，拿不准的关联关系按两种算法各算一遍；签名的正文只写关联事实，争议写进说明；增资通过与认缴安排缺约定要分开写；要签名的正文不带页眉，简短问答的页眉缩成两行。
 
-**以上 13 条修改以后没有再次运行。**
+PR #308 复核（Codex）指出两处，已改：增资的多数通过只适用于开了会的情形，不开会的书面决定少一人签名就整份不成立；公司收购本公司股份的概括漏了第161条异议股东请求收购。写成 Case 48、49。
+
+**以上修改以后没有再次运行。**
 
 ## 没有测试的
 
