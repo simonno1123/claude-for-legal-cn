@@ -47,7 +47,7 @@
 | `/employment-legal:severance-calculator` | 测算 N、N+1、2N 的适用路径、工作年限折算、平均工资和三倍封顶，以及年休假、奖金等一并结清的项目 |
 | `/employment-legal:policy-drafting [topic]` | 起草单项制度，或者只改写几条；正文与内部说明分开，附流转排期表和签收单 |
 | `/employment-legal:handbook-audit` | 员工手册审查：哪些条款必须改、哪些可以留，现在能不能用来处分解除，怎样补程序 |
-| `/employment-legal:handbook-updates` | 对员工手册或规章制度变更做 diff 审查，识别加重责任、剥夺权利和重新民主程序要求 |
+| `/employment-legal:handbook-updates` | 比较手册新旧两版：查出漏报的变化、哪些不能改、最早哪天能施行，附改好的条文和给职工代表的对照表 |
 | `/employment-legal:wage-hour-qa [question]` | 工时、加班、休假、最低工资、社保公积金等劳动用工问答初稿 |
 | `/employment-legal:worker-classification` | 判断劳务、外包、平台接单、实习、非全日制、退休返聘、转包等实际上是什么关系，算二倍工资，列先后和日期 |
 | `/employment-legal:social-insurance-audit` | 审计社保公积金缴纳基数、第38条被迫解除、异地/第三方代缴和假外包风险 |
@@ -56,8 +56,8 @@
 | `/employment-legal:investigation-query` | 根据调查台账回答问题，引用条目编号 |
 | `/employment-legal:investigation-memo` | 调查纪要：能认定的、还不能认定的、本人怎样说、可以怎样处理 |
 | `/employment-legal:investigation-summary` | 按看的人写摘要；给总经理的一页纸先写今天签什么 |
-| `/employment-legal:leave-tracker` | 跟踪病假、医疗期、产假、育儿假、工伤等休假事项 |
-| `/employment-legal:log-leave` | 添加新的休假记录 |
+| `/employment-legal:leave-tracker` | 检查休假台账：这两周要办什么，人事部的打算能不能办，医疗期哪天满、要付多少钱 |
+| `/employment-legal:log-leave` | 登记一条休假记录，缺的一次问完，不记病情 |
 | `/employment-legal:matter-workspace` | 管理员工、调查、解除、社保或制度事项的 opt-in 本地 YAML 生命周期 |
 
 ## Phase 1.5 本地事项工作区
@@ -77,7 +77,7 @@
 
 ## 法律依据
 
-常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2026-12-24 核对，2026-12-25 补收退休返聘、规章制度、确立劳动关系、内部调查等依据，有效截止 2027-01-23）。地方口径没有收入，用到时另行核对。
+常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2026-12-24 核对，2026-12-25 补收退休返聘、规章制度、确立劳动关系、内部调查、休假和生育津贴等依据，有效截止 2027-01-23）。地方口径没有收入，用到时另行核对。
 
 ## 不做什么
 
