@@ -240,7 +240,7 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 **是否建立工会：** [PLACEHOLDER]
 **员工手册位置：** [PLACEHOLDER]
-**民主程序材料：** [PLACEHOLDER - 职代会/全体职工讨论/工会协商]
+**民主程序材料：** [PLACEHOLDER - 职代会/全体职工讨论/工会或职工代表协商]
 **公示告知留痕：** [PLACEHOLDER - 签收/培训/考试/系统确认/邮件送达]
 
 ## 招聘和用工关系
