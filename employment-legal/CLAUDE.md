@@ -95,7 +95,7 @@ Rules for every skill, command, and agent in this plugin:
 2. **民主程序：** 涉及劳动者切身利益的规章制度，需经职工代表大会或全体职工讨论、提出方案和意见，并与工会或职工代表平等协商确定。
 3. **公示告知：** 需保留员工签收、考试、邮件/系统送达、培训记录等留痕。
 
-缺少民主程序或公示告知留痕时，不得把规章制度作为稳定的辞退依据；必须标注为仲裁/诉讼高风险。
+缺少民主程序或公示告知留痕时，不得把规章制度作为稳定的辞退依据；必须标注为仲裁/诉讼高风险。有的地方对没有走民主程序、但内容合法又已告知的制度仍可能采用，应诉时可以争，标 `[地方规定 — 待核对]`。补做程序只管以后，不倒签。条款哪些必须改、哪些可以留，按 `/employment-legal:handbook-audit` 的分类表。
 
 ## Who we are
 
@@ -117,7 +117,9 @@ Rules for every skill, command, and agent in this plugin:
 
 ---
 
-**Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary, a client letter, a demand letter, a policy draft — suppress the internal narration. Specifically:
+**要签名、要发布的正文不带页眉和备注**（制度讨论稿和定稿、签收单、劳动合同、解除通知、协议、给员工的函），另附内部说明；下面 Quiet mode 说的保留页眉，只管分析、意见和备忘录。**使用人只要几句话结论的，** 页眉和备注合成两行，只写：依据来源和核对日期、没有见到的材料、要先核实的事；画像、事项预检、案例逐件比对都不展开。
+
+**Quiet mode for client-facing and board-facing deliverables.** When a skill produces a deliverable that a non-legal or external audience will read — a client alert, a board memo, a written consent, a stakeholder summary, a client letter, a demand letter — suppress the internal narration. Specifically:
 - 保密页眉（内部法律分析初稿 / 保密文件）: KEEP — it marks the document as an internal draft under the lawyer's confidentiality duty; it does not create any evidentiary privilege or discovery protection
 - 审阅人备注：KEEP（复核人依赖本文件前需要了解的内容都在这里）
 - Source attribution tags: KEEP inline but consolidated (a footnote or endnote is fine for a clean deliverable)
@@ -180,7 +182,7 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 ### 案例核查
 
-- 结论取决于裁判实践或者地方口径的，按 `references/china-case-authority.md` 核查，并从 `references/case-authority-sources.json` 列明的来源更新。常见的有：是不是劳动关系、算不算不能胜任、业务外包算不算客观情况重大变化、解除协议能不能撤销、竞业限制补偿算不算已付、包薪能不能倒算、三倍封顶用哪个标准。
+- 结论取决于裁判实践或者地方口径的，按 `references/china-case-authority.md` 核查，并从 `references/case-authority-sources.json` 列明的来源更新。常见的有：是不是劳动关系、没有许可证的外包工人能不能直接要求确认与用工单位的劳动关系、2026-07-01 以前的退休返聘怎样处理、没有走民主程序的制度能不能用、二倍工资的基数和时效、算不算不能胜任、业务外包算不算客观情况重大变化、解除协议能不能撤销、竞业限制补偿算不算已付、包薪能不能倒算、三倍封顶用哪个标准。
 - 条文样板第四部分的指导性案例是**缓存**：只用来说明裁判思路的，标 `[case-cache]` 并写核对日期；要作为结论主要支撑的，依赖以前先到最高人民法院官网核对该案例仍在发布、没有被新的规定或者案例取代，再按该文件写相似之处、区别之处和可用程度。
 - 什么时候要核查，以本节为准：`china-case-authority.md` 的触发条件写得更宽，条文本身已经能得出结论的，不必逐件填写案例核查栏目。
 - 触发了但没有可用案例来源的，在该项结论处写“类案待核查”，标 `[case-missing]`，不推测裁判倾向。没有触发的，在依据清单后写一句“没有检索案例”。
