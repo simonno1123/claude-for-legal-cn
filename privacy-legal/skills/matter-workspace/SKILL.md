@@ -41,7 +41,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 ## `new` 必采字段
 
 - 项目/处理活动名称、产品或系统、业务 Owner、法务/隐私/安全复核人。
-- 处理目的、个人信息类型、敏感个人信息、未满 14 周岁未成年人信息。
+- 处理目的、个人信息类型、敏感个人信息、不满十四周岁未成年人信息、处理人数。
 - 数据来源、保存期限、系统清单、第三方、委托处理/共同处理/对外提供关系。
 - 跨境路径和机制状态 `[待核对]`。
 - PIPIA、权利请求、安全事件、SDK/隐私政策一致性相关输出索引。
@@ -60,7 +60,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 
 ## 实质技能联动
 
-`use-case-triage`、`pia-generation`、`dpa-review`、`pi-rights-request`、`reg-gap-analysis` 和 `policy-monitor` 开始前读取画像与索引。已启用但没有 active matter 时，询问继续 practice-level 还是切换；存在 active matter 时只读取该事项授权材料。输出落盘须经确认，并将路径与摘要写入历史。
+`use-case-triage`、`pia-generation`、`dpa-review`、`pi-rights-request`、`pi-incident-response`、`reg-gap-analysis` 和 `policy-monitor` 开始前读取画像与索引。已启用但没有 active matter 时，询问继续 practice-level 还是切换；存在 active matter 时只读取该事项授权材料。输出落盘须经确认，并将路径与摘要写入历史。
 
 ## 状态输出
 
