@@ -17,7 +17,7 @@ argument-hint: "<status | add | import | list | update | queue | close> [launch-
 4. 有当前事项的，只读取该事项的 `matter.yaml` 和本次获准的材料。默认不跨事项读取；`heightened`、`clean_team` 事项不得隐式跨读。
 5. 生成的文件须经用户确认写入并实际写入成功后，才记入该事项的 `history.yaml`。
 
-输出开头写明本次读取范围：执业层面，或当前事项的 slug。
+给法务、律师的，输出开头写明本次读取范围：执业层面，或当前事项的 slug；给业务的，并入文末备注，用白话写。
 
 ## 定位
 
@@ -58,6 +58,8 @@ entries:
     notes: []
 ```
 
+`launch_id` 里的日期用上线日；改期以后编号不变，只改 `launch_date`。`legal_review.status` 只用 `not_started`、`in_progress`、`done`。
+
 允许的 entry status：`planned`、`needs_review`、`in_review`、`conditional_go`、`blocked`、`cleared`、`launched`、`closed`。`cleared` 仅表示台账记录了人工复核结论，不代表本技能作出批准。
 
 ## 子命令
@@ -77,16 +79,22 @@ entries:
 - 每次成功写入向 `launch-tracker-history.yaml` 追加唯一事件：`event_id`、时间、action、launch_id、before、after、actor: human-confirmed。
 - 写前解析旧 YAML，写后验证 schema 和唯一性；失败时保留旧文件或 `.bak`，并提供待恢复片段。
 
-## Review Queue
+## 审查队列
 
-队列必须包括：
+**窗口内的**（从今天到第 N 天，或者已经过了上线日还没有做完法务复核），`legal_review.status` 为 `not_started`、`in_progress` 的都进队列。
 
-1. 已逾期且未完成法务复核；
-2. 未来窗口内上线且 `legal_review.status` 为 `not_started`/`in_progress`；
-3. 含未成年人、敏感个人信息、数据出境、自动化决策、算法推荐、深度合成、生成式 AI、自动续费、特殊广告、平台治理、CCC/质量/召回等风险标签；
-4. 缺少 PRD、界面、营销、价格、协议/隐私政策、数据流或检测材料的条目。
+**窗口外的不进队列，但一个都不能漏。** 有下面情形的，另列一组"要提前准备的"，写明为什么现在就要问：备案、登记、认证、许可还没有办；面向孩子；用人脸、人声、生成式 AI；上线日落在长假里；七天以内就要进窗口的（写明哪天进）。其余的用一行列出项目和上线日。
 
-输出按 `overdue`、`0-7 days`、`8-14 days`、`15-N days` 分组，并为每项给出 `/product-legal:launch-review` 的建议输入。不得自动运行完整审查。
+**先后怎样排，分成两件事说：**
+
+1. **先审哪个：** 按上线日由近到远；同一周的，会直接收用户的钱、伤到人、涉及孩子的排前面；只改颜色排版的，在同一周里放后面，写"看一眼就行"。
+2. **今天先催什么：** 没有就不能上、又要等别人给的材料（3C 证书、许可、备案、监护人同意方案、供应商资质），不管上线日在哪一天，都今天催。
+
+- 缺材料只列**和这个项目有关的**，不要每项都列全套。电器、儿童用品、充电类等可能在强制认证目录里、又没有给证书的，写"在目录里的话，没有证书不能上架、不能预售；先请负责人到国家认监委网站查"；明显不在目录里的（书、文具）不要求 3C。
+- `review_deadline` 表里没有的，按上线日往前推给建议值，标明"建议，待确认"；已经不够时间的，写"建议跟负责人谈改期"。
+- 可以附一段能直接转发给产品部的催材料消息，按人分开写。
+- 只要求预览、还没有写入的，可以按预览内容排队列，写明"没有写入"。
+- 给法务的，每一项给出 `/product-legal:launch-review` 的建议输入；给业务的，放在台账预览后面，写成"材料到齐以后怎样开始审"。不得自动运行完整审查。
 
 ## 与 Matter Workspace 联动
 
@@ -98,17 +106,29 @@ entries:
 
 ## 输出
 
+标题、表头用中文；编号和 YAML 字段名照原样。
+
 ```markdown
-# Product Launch Review Queue
+# 上线审查队列（到 [日期]）
 
-| Priority | Launch ID | Product/feature | Launch date | Review status | Risk tags | Missing materials | Owner |
-|---|---|---|---|---|---|---|---|
+> [页眉]
 
-## Suggested next action
-- `/product-legal:launch-review` [launch-id and material scope]
+## 先审哪个
+[一两句：第一个是谁、为什么；今天先催什么]
 
-## Boundaries
-- Local/manual source only
-- No external polling or notification
-- No automatic launch decision
+| 先后 | 时间段 | 项目和编号 | 上线日 | 要看的问题 | 还缺的材料 | 负责人 |
+|---|---|---|---|---|---|---|
+[时间段按 已逾期、0—7 天、8—14 天、15—N 天]
+
+## 要提前准备的（窗口外）
+
+## 请您选
+[重复的条目：合并还是保留；日期、负责人不清楚的]
+
+## 台账预览（没有写入）
+
+## 说明
+[依据和备注；只用本地手工录入的数据；没有轮询、通知；没有替您决定能不能上线]
 ```
+
+修改本技能后，用 `references/test-cases-cn.md` 的 Case 33、34、45 核对。
