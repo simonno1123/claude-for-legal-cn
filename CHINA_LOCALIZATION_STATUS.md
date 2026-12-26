@@ -9,7 +9,7 @@
 - Marketplace 改为 `claude-for-legal-cn`，默认插件清单移除仅面向境外法研究的第三方插件。
 - 12 个一线插件的 `plugin.json` 和 marketplace 展示名/描述改为中国法律实务语境。
 - 12 个一线插件的 `CLAUDE.md` 注入“中国法律本地化规则”，默认法域为中华人民共和国大陆地区法律。
-- 当前 12 个根模块共有 168 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 175（2026-12-26 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）、`regulatory-legal/enforcement-response`（2026-12-25）、`ai-governance-legal/ai-incident-response`（2026-12-26）。
+- 当前 12 个根模块共有 170 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 177（2026-12-26 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）、`regulatory-legal/enforcement-response`（2026-12-25）、`ai-governance-legal/ai-incident-response`（2026-12-26）。
 - 保留并接入 `references/china-legal-standards.md` 作为全局中国法引用、来源、审阅和争议解决规范。
 - 12 个第一方插件均位于根目录并进入默认 Marketplace；不存在 10+2 或教育/公益模块降权。
 - 12 个根模块 `.mcp.json` 不声明任何连接器（2026-12-09，测试报告 S2）；法律数据库由使用者本机接入授权 MCP（CONNECTORS.md 第七节），仓库内 `legal-data` 为可选自部署样例。
@@ -95,8 +95,9 @@
 - 已重写 `fto-triage` 为中国专利自由实施风险初筛，覆盖发明、实用新型、外观设计、全面覆盖原则、专利权评价报告、现有技术/现有设计抗辩、无效宣告和设计绕开。
 - 已重写 `takedown` 与 `cease-desist`，切换为《民法典》第1195-1197条、《电子商务法》第41-45条下的通知删除、反通知、15天等待期、平台投诉、行政投诉、律师函和诉讼/保全路径。
 - 已重写 `cold-start-interview`、`infringement-triage`、`portfolio`、`ip-renewal-watcher`、`invention-intake`、`ip-clause-review`、`oss-review` 和 `matter-workspace`，补齐 CPCC 软著、商业秘密、海关知识产权保护、开源合规和中国权利组合期限管理；本地 matter lifecycle 后于 Phase 1.5 完成状态化。
-- 新增 `ip-legal/references/china-ip-core-rules.md` 与 `ip-legal/references/test-cases-cn.md`，建立 10 个中国知识产权高压回归用例。
+- 新增 `ip-legal/references/china-ip-core-rules.md`（2026-12-26 已由 `china-ip-playbook.md` 和 `china-ip-authority-template.md` 代替）与 `ip-legal/references/test-cases-cn.md`，建立 10 个中国知识产权高压回归用例。
 - `ip-legal` 收口修正：重写 `customize` 为中国知识产权画像局部更新器，并将 `.mcp.json` 的知识产权连接器说明改为仓库根目录 references 路径和国内 IP 数据源语义。
+- 2026-12-26：十二份虚构材料两轮测试以后整体改写：新增条文样板和判断要点，新增技能 `software-copyright`、`trade-secret`，全部技能改为中文白话、先写结论；结果见 `validation/ip_core/README.md`。没有经过执业律师复核。
 
 ## 2026-06-26 ai-governance-legal 更新
 

@@ -26,7 +26,7 @@
 | `litigation-legal` | 民商事诉讼/仲裁、保全、举证期限、庭审质证、执行 | `/litigation-legal:matter-intake`；执行案件用 `/litigation-legal:enforcement-review` |
 | `product-legal` | 产品上线、广告营销、消费者权益、电商平台、质量召回 | `/product-legal:launch-review` |
 | `privacy-legal` | 个人信息保护、PIPIA、数据出境、委托处理、个人权利请求 | `/privacy-legal:use-case-triage` |
-| `ip-legal` | 商标、专利、著作权、平台维权、开源合规、商业秘密 | `/ip-legal:clearance` |
+| `ip-legal` | 名字能不能用、专利申请和侵权、软著和开源、员工带走资料、平台投诉、发函、合同条款、续展年费 | `/ip-legal:infringement-triage`（不知道用哪个的）；名字用 `/ip-legal:clearance` |
 | `ai-governance-legal` | AI 功能能不能上线、备案登记、标识、采购 AI 工具、员工使用规定、数字人和仿声投诉、AI 出错和泄露 | `/ai-governance-legal:use-case-triage` |
 | `regulatory-legal` | 监管动态、政策差异、征求意见稿、整改台账、制度修订；行政检查、责令改正、处罚告知 | `/regulatory-legal:reg-feed-watcher`；收到机关文书用 `/regulatory-legal:enforcement-response` |
 | `legal-builder-hub` | 法律技能 QA、静态来源审查、变更计划、MCP 安全边界 | `/legal-builder-hub:skills-qa` |

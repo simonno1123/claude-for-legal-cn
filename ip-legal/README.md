@@ -1,63 +1,55 @@
-# IP Legal（中国大陆知识产权版）
+# 知识产权（中国大陆）
 
-`ip-legal` 面向中国企业知识产权法务、商标/专利代理团队、品牌保护、研发合规和开源治理，用于商标清除、专利自由实施分析、平台侵权投诉、停止侵权函、软著登记准备、商业秘密保护、海关知识产权保护和权利组合续费管理。
+给企业法务、律师、品牌、电商、研发和行政人员用：名字能不能用，技术能不能申请专利，会不会撞上别人的权利，软件和开源组件，员工带走资料，平台投诉，发函，合同条款，续展和年费。
 
-> 本模块输出均为内部法律分析初稿 / 保密文件 / 合规工作底稿。中国大陆法下不承认可对抗法院、行政机关或仲裁机构调取的普通法证据特权。涉及发送、投诉、备案、起诉、无效、撤三、续展或权利放弃的动作，必须经中国执业律师、企业法务或合格代理机构复核。
+输出是内部初稿。发函、投诉、申请、放弃权利、公开源代码以前，要由法务、中国执业律师或者有资格的代理机构看过。
 
-## Phase 1 核心技能
+## 从哪里开始
 
-| 命令 | 定位 |
+| 手里有什么 | 用哪个 |
 |---|---|
-| `/ip-legal:cold-start-interview` | 中国知识产权画像访谈 |
-| `/ip-legal:clearance` | 中国商标注册/使用清除初筛 |
-| `/ip-legal:fto-triage` | 中国专利自由实施风险初筛 |
-| `/ip-legal:takedown` | 中国电商/网络平台知识产权投诉与反通知 |
-| `/ip-legal:cease-desist` | 停止侵权函/律师函草稿与来函分诊 |
-| `/ip-legal:infringement-triage` | 商标、著作权、专利、商业秘密侵权初筛 |
-| `/ip-legal:portfolio` | 商标、专利、软著续费和权利组合管理 |
-| `/ip-legal:oss-review` | 开源许可证合规审查 |
-| `/ip-legal:ip-clause-review` | 合同中的知识产权条款审查 |
-| `/ip-legal:matter-workspace` | 管理权利组合、FTO、商业秘密、平台投诉或维权事项的 opt-in 本地 YAML 生命周期 |
+| 一个想用的名字、标志，准备印包装、上线 | `/ip-legal:clearance` |
+| 一项新技术、新外观，想申请专利 | `/ip-legal:invention-intake` |
+| 产品要上市，怕撞上别人的专利 | `/ip-legal:fto-triage` |
+| 软件要登记软著、外包写的代码归谁 | `/ip-legal:software-copyright` |
+| 组件清单、许可证，准备交付或者上架 | `/ip-legal:oss-review` |
+| 员工离职带走图纸、源代码、客户名单；新招的人把老东家的东西带来了；想查保密做得够不够 | `/ip-legal:trade-secret` |
+| 链接被投诉下架，或者要投诉别人 | `/ip-legal:takedown` |
+| 收到律师函、要发警告函 | `/ip-legal:cease-desist` |
+| 有人抄我们，不知道走哪条路 | `/ip-legal:infringement-triage` |
+| 合同里的知识产权条款 | `/ip-legal:ip-clause-review` |
+| 海关来通知，说扣到仿冒我们的货 | `/ip-legal:infringement-triage` |
+| 商标、专利、海关备案的台账，到期和欠费；商标被人申请撤销；想拦住别人很像的商标 | `/ip-legal:portfolio` |
+| 一个案子要单独建档 | `/ip-legal:matter-workspace` |
+| 第一次用，或者情况变了 | `/ip-legal:cold-start-interview`、`/ip-legal:customize` |
 
-专利权利要求撰写、境外诉讼和跨境平台完整策略暂列 Phase 2。
+没有做过 `cold-start-interview` 也能用，会按一般情况写，并说明假设。
 
-Phase 1.5 的 matter workspace 默认关闭，可人工启用 `status/new/list/switch/update/close/reopen/none`。状态和历史位于用户配置目录；默认不跨事项读取，FTO/商业秘密可采用 `heightened` 或 `clean_team`。它不执行官方监控、申请、投诉、续展或缴费。
+## 依据
 
-## 中国法核心路径
+- `references/china-ip-authority-template.md`：条文样板，官方原文，2026-12-26 核对，2027-01-25 以后要重新核对。收了商标法两版（2019 年修正本、2027-01-01 施行的 2026 年修订本）、专利法和实施细则、著作权法、软件条例、反不正当竞争法、电子商务法、民法典、海关条例和实施办法、布图设计条例等法律法规，以及惩罚性赔偿、著作权（2026 修正）、商业秘密、专利、商标、行为保全、证据、管辖、刑事等司法解释中用得到的条文。
+- `references/china-ip-playbook.md`：怎样判断。
+- `references/currency-watch.md`：近两年的新规、没有公布的草案、每次核对看哪里。
+- `references/legal-source-rules.md`：来源层级和核对状态。
+- `references/china-case-authority.md`、`references/case-authority-sources.json`：案例怎样用、从哪里更新。
+- `references/local-workflow-contract.md`：事项工作台的规则。
+- `references/test-cases-cn.md`：回归用例。
 
-- 商标：绝对禁用条款、显著性、近似商标、类似商品/服务、异议、无效、撤三、侵权和赔偿。
-- 专利：发明、实用新型、外观设计；全面覆盖原则；专利权评价报告；现有技术/现有设计抗辩；无效宣告。
-- 著作权/软著：作品权属、软件著作权登记、CPCC 材料、App/游戏/软件上架材料。
-- 平台投诉：民法典网络侵权通知删除、电商法反通知和 15 天等待期。
-- 商业秘密：非公开性、商业价值、保密措施、接触加实质相似、举证责任转移。
-- 海关保护：海关知识产权备案、依职权扣留、依申请扣留和担保。
+没有收的：商标审查审理指南，专利审查指南的大部分（只摘了十几段），类似商品和服务区分表、各平台规则、开源许可证原文、植物新品种和地理标志的专门规定、境外法律。
 
-## 默认连接器
+## 提醒
 
-默认不声明连接器（`.mcp.json` 的 `mcpServers` 为空）。法条、案例检索由使用者本机接入的授权法律数据库 MCP 提供，检索顺序和核对状态见本插件 `references/legal-source-rules.md`；未接入时引用一律标注待核对。
+- `agents/ip-renewal-watcher.md`：读台账，列出快到期和在补救期里的权利。只提醒，不缴费、不提交。
+- 默认不带连接器（`.mcp.json` 为空）。有授权的法律数据库、专利检索库的，按 `references/legal-source-rules.md` 的顺序用。
 
-商业数据库如智慧芽、企查查、天眼查、威科、法信、人民法院案例库等，由使用者按授权自行接入。
+## 和其他插件
 
-## 快速开始
+AI 生成内容、训练数据：`ai-governance-legal`；广告、直播：`product-legal`；员工合同、竞业限制：`employment-legal`；合同其他条款：`commercial-legal`；诉讼：`litigation-legal`。
 
-```bash
-/ip-legal:cold-start-interview
+## 例子
+
+```text
+/ip-legal:clearance 新茶饮想叫"山雾里"，后天印瓶标
+/ip-legal:takedown 我们的边几被投诉外观侵权，链接已经下架，年货节要恢复
+/ip-legal:portfolio 接手了一份台账，帮我看哪些快到期
 ```
-
-示例：
-
-```bash
-/ip-legal:clearance "云图，用于第9类 SaaS 软件"
-/ip-legal:fto-triage "智能门锁结构，国内上市"
-/ip-legal:takedown --send "淘宝店铺盗用我方美术作品主图"
-```
-
-## 输出要求
-
-所有技能必须：
-
-- 明确法域默认为中国大陆。
-- 标注资料范围和未核验事项。
-- 不承诺“可注册”“可使用”“不侵权”“可自由实施”等最终结论。
-- 需要官方状态时标注 `[官方状态待核对]`。
-- 对平台投诉、反通知、律师函、行政投诉、海关扣留、无效、撤三和诉讼设置人工确认门。
