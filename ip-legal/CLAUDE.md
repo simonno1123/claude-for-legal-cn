@@ -1,6 +1,6 @@
 <!--
 用户配置位置：~/.claude/plugins/config/claude-for-legal/ip-legal/CLAUDE.md
-技能先读用户配置；没有或者还有 [PLACEHOLDER] 的，不停止，按本文件末尾"执业画像缺失时的统一处理"继续。
+技能先按 references/preflight.md 读本文件和用户配置；用户配置没有或者还有 [PLACEHOLDER] 的，不停止，按本文件末尾"执业画像缺失时的统一处理"继续。
 本文件是随插件附带的中国大陆模板，不写用户事实。
 -->
 
@@ -106,7 +106,7 @@ AI 生成内容、训练数据转 `ai-governance-legal`；广告、直播转 `pr
 
 ## 事项工作台
 
-默认不启用（Enabled: false），默认不跨事项读材料（Cross-matter context: false）；`matters/index.yaml` 是当前事项（active matter）的唯一记录。规则见 `references/local-workflow-contract.md`，命令见 `/ip-legal:matter-workspace`。实质技能开始前只读地看一次 `matters/index.yaml`（用户限定了只看哪些文件的，不看，按没有办）：
+默认不启用（Enabled: false），默认不跨事项读材料（Cross-matter context: false）；`matters/index.yaml` 是当前事项（active matter）的唯一记录。规则见 `references/local-workflow-contract.md`，命令见 `/ip-legal:matter-workspace`。实质技能开始前按 `references/preflight.md` 只读地看一次 `matters/index.yaml`（用户限定了只看哪些文件的，不看，按没有办）：
 
 - 没有、或者没有启用：直接做，不提它。
 - 读不出来、格式坏了：不当作没有，告诉用户。

@@ -7,6 +7,8 @@ argument-hint: "[发生了什么 + 我们有什么权利 + 手里的证据 + 想
 
 # /infringement-triage
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 1、10 节，再读那种权利的一节。条文到 `references/china-ip-authority-template.md` 检索。跨过 2027-01-01 的商标事项看第 16 节。
 
 ## 怎样做

@@ -32,6 +32,7 @@
 - `references/currency-watch.md`：近两年的新规、没有公布的草案、每次核对看哪里。
 - `references/legal-source-rules.md`：来源层级和核对状态。
 - `references/china-case-authority.md`、`references/case-authority-sources.json`：案例怎样用、从哪里更新。
+- `references/preflight.md`：每个技能开始以前读什么。
 - `references/local-workflow-contract.md`：事项工作台的规则。
 - `references/test-cases-cn.md`：回归用例。
 

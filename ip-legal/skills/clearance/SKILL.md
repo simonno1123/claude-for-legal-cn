@@ -7,6 +7,8 @@ argument-hint: "[名字或标志 + 用在什么商品、服务 + 哪天要用 + 
 
 # /clearance
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 2 节；跨过 2027-01-01 的加第 16 节，图案、字体加第 5 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 ## 要知道什么

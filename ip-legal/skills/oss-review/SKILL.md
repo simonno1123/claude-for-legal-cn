@@ -7,6 +7,8 @@ argument-hint: "[组件清单或扫描结果 + 怎样交付 + 改过没有]"
 
 # /oss-review
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 6 节；要登记软著的用 `/ip-legal:software-copyright`。案例线索在 `references/china-ip-authority-template.md` 第四节。
 
 ## 要知道什么

@@ -7,6 +7,8 @@ argument-hint: "[--due 看到期 | --update 更新 | --add 新增 | --summary �
 
 # /portfolio
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 13 节；海关加第 11 节，商标使用加第 2.4 节，被申请撤销加第 2.5 节，提异议加第 2.6 节，跨过 2027-01-01 加第 16 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 ## 怎样做

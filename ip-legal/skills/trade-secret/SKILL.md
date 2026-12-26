@@ -7,6 +7,8 @@ argument-hint: "[经过、日志、合同和制度 | --received 东西到了我�
 
 # /trade-secret
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 7 节；要发函的加第 9 节，算赔偿加第 10 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 **先分清哪一方：** 我们的东西被带走，用"已经出事"；别人的东西到了我们这里，用"东西到了我们这里"。

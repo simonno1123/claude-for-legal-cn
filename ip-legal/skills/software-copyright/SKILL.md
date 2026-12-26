@@ -7,6 +7,8 @@ argument-hint: "[软件名称和版本 + 谁写的 + 要证书做什么、哪天
 
 # /software-copyright
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 5 节；有开源组件的加第 6 节。条文到 `references/china-ip-authority-template.md` 检索，第五节有一条还没有核对到官方原文的。
 
 ## 要知道什么

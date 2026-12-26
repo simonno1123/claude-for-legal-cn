@@ -7,6 +7,8 @@ argument-hint: "[技术说明、研发和公开的经过、谁参加、合同]"
 
 # /invention-intake
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 3 节；归谁不清楚的加第 5、12 节，去国外加第 14 节，算法和参数加第 7 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 ## 第一步：公开过没有

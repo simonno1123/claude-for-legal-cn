@@ -7,6 +7,8 @@ argument-hint: "[合同或条款 + 我们是哪一方 + 要拿成果做什么]"
 
 # /ip-clause-review
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 12 节；设计和软件加第 5 节，开源加第 6 节，保密加第 7 节，境外对方加第 14 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 ## 要知道什么

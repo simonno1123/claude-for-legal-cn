@@ -7,6 +7,8 @@ argument-hint: "<--respond 被投诉 | --send 去投诉> [平台通知、链接�
 
 # /takedown
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 8 节；专利的加第 4 节，图片的加第 5 节，要起诉、保全的加第 10 节。条文到 `references/china-ip-authority-template.md` 检索。
 
 **先分清是哪一套规则：** 电商平台、其他网络平台、存储空间和搜索里的作品，恢复的时间不一样；内容平台上被搬走的图和文章，后两套都沾边，按 playbook 第 8.1 节把两边要的都写齐。平台自己的规则以平台页面为准，写"平台规则，待核对"。

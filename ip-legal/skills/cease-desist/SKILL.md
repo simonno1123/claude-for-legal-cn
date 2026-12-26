@@ -7,6 +7,8 @@ argument-hint: "<--send 发函 | --receive 收函> [事实、权利证明、来�
 
 # /cease-desist
 
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和当前事项；只读）。
+
 先读 `references/china-ip-playbook.md` 第 9 节，再读那种权利的一节（商标第 2 节、专利第 4 节、著作权第 5 节、商业秘密第 7 节、平台第 8 节）。条文到 `references/china-ip-authority-template.md` 检索。
 
 **收到函、要发函的，以这个技能为主；** 专利的比对表借 `/ip-legal:fto-triage`，商业秘密的先看 `/ip-legal:trade-secret`。
