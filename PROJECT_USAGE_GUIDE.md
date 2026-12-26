@@ -27,7 +27,7 @@
 | `product-legal` | 产品上线、广告营销、消费者权益、电商平台、质量召回 | `/product-legal:launch-review` |
 | `privacy-legal` | 个人信息保护、PIPIA、数据出境、委托处理、个人权利请求 | `/privacy-legal:use-case-triage` |
 | `ip-legal` | 商标、专利、著作权、平台维权、开源合规、商业秘密 | `/ip-legal:clearance` |
-| `ai-governance-legal` | 生成式 AI、算法推荐、深度合成、AI 备案、安全评估 | `/ai-governance-legal:use-case-triage` |
+| `ai-governance-legal` | AI 功能能不能上线、备案登记、标识、采购 AI 工具、员工使用规定、数字人和仿声投诉、AI 出错和泄露 | `/ai-governance-legal:use-case-triage` |
 | `regulatory-legal` | 监管动态、政策差异、征求意见稿、整改台账、制度修订；行政检查、责令改正、处罚告知 | `/regulatory-legal:reg-feed-watcher`；收到机关文书用 `/regulatory-legal:enforcement-response` |
 | `legal-builder-hub` | 法律技能 QA、静态来源审查、变更计划、MCP 安全边界 | `/legal-builder-hub:skills-qa` |
 

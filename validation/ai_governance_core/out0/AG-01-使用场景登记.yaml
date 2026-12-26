@@ -1,0 +1,38 @@
+# 禾苗科技 AI 使用场景登记（建议稿，供法务手工保存；虚构材料）
+# 使用人不是律师，法务或律师确认前不记 approved 或 rejected。
+use_cases:
+  - id: uc-001
+    name: "问问禾苗（育儿问答）"
+    classification: "SPECIAL REVIEW"
+    status: conditional
+    conditions:
+      - "省网信办答复或律师书面判断：是否需要登记、安全评估、算法备案"
+      - "核对甲公司模型备案的主体、名称、编号"
+      - "页面标识、模型名称和备案号公示完成"
+      - "个人信息保护影响评估、隐私政策、儿童规则完成"
+      - "医疗边界、内容测试、处置流程、投诉入口、日志完成"
+    red_lines: []
+    related_systems: []
+    owner: "产品部 小周"
+    decided_by: ""
+    last_reviewed: "2026-12-28"
+    next_review: "2027-01-07"
+  - id: uc-002
+    name: "宝宝长大照（人像生成）"
+    classification: "STOP"
+    status: conditional
+    conditions:
+      - "律师或法务确认是否停止"
+      - "乙公司书面说明模型来源和备案情况，或更换供应商"
+      - "删除合同第 9 条的图片优化用途和 24 个月保存期"
+      - "监护人单独同意、儿童规则、影响评估、人脸生成安全评估完成"
+      - "图片显式标识和文件隐式标识完成"
+    red_lines:
+      - "供应商可用儿童照片优化模型"
+      - "隐私政策未提照片，未见监护人单独同意流程"
+      - "没有个人信息保护影响评估"
+    related_systems: []
+    owner: "产品部 小周"
+    decided_by: ""
+    last_reviewed: "2026-12-28"
+    next_review: "收到乙公司书面答复后；最迟 2027-01-15"

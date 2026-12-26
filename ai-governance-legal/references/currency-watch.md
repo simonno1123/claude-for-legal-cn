@@ -1,44 +1,45 @@
-# China AI Governance Currency Watch
+# 中国 AI 治理动态清单
 
-Use this checklist for `reg-gap-analysis`, `policy-monitor`, `use-case-triage`, and `security-assessment`. AI rules, filing practice, telecom/app launch practice, MLPS requirements, standards, and provincial CAC guidance change quickly. Mark only genuinely unverified regulator practice as `[to verify]`.
+状态截至 2026-12-26，来自国家网信办、中国政府网、最高人民法院网站和国家法律法规数据库；标"待核对"的除外。过了 2027-01-25 重新核对。条文见 `china-ai-authority-template.md`。
 
-## Highest Priority Sources
+## 近两年开始施行的
 
-- Cyberspace Administration of China and provincial cyberspace administrations.
-- Ministry of Industry and Information Technology (MIIT): ICP filing, App filing, value-added telecom license, app/SDK governance.
-- Ministry of Public Security (MPS): MLPS 2.0, cybersecurity incident handling, AI fraud/deepfake fraud enforcement.
-- National Information Security Standardization Technical Committee (TC260): TC260-PG-20241A and synthetic-content marking standards.
-- State Administration for Market Regulation, NRTA, Ministry of Education, Ministry of Science and Technology, sector regulators.
-- National standards full-text disclosure system and official standard-release channels.
+| 文件 | 施行 | 主要影响 |
+|---|---|---|
+| 网络数据安全管理条例 | 2025-01-01 | 生成式服务的训练数据安全；缺陷、漏洞要立即补救并报告；涉及危害国家安全、公共利益的 24 小时内 |
+| 互联网信息服务管理办法（2024 修订） | 2025-01-20 | 条文小改；新一轮修订还在征求意见 |
+| 人脸识别技术应用安全管理办法 | 2025-06-01 | 见 `privacy-legal` |
+| 人工智能生成合成内容标识办法、GB 45438—2025 | 2025-09-01 | 隐式标识都要；可能让公众误认的服务还要显式标识，下载文件里也要有 |
+| 国家网络安全事件报告管理办法 | 2025-11-01 | 较大以上事件：一般单位最迟 4 小时报省级网信部门；关键信息基础设施 1 小时报保护工作部门和公安机关 |
+| GB/T 45654—2025 生成式人工智能服务安全基本要求 | 2025-11-01 | 推荐性标准；以前常用的是技术文件 TC260-003 |
+| 网络安全法（2025 修正） | 2026-01-01 | 条号变了：等级保护第23条、实名第26条；新增第20条人工智能；罚则加重 |
+| 直播电商监督管理办法 | 2026-02-01 | 直播间用 AI 人物要持续提示 |
+| 可能影响未成年人身心健康的网络信息分类办法 | 2026-03-01 | 给未成年人的内容要对照 |
+| 人工智能科技伦理审查与服务办法（试行） | 2026-03-20 | 研究、开发活动的伦理审查和专家复核清单 |
+| **人工智能拟人化互动服务管理暂行办法** | **2026-07-15** | 陪伴类服务：未成年人、紧急联系人、2 小时提醒、安全评估、算法备案 |
+| 律师法（2026 修正） | 2026-09-01 | 条号变了：保密由第38条变为第41条，罚则第52至54条 |
+| 最高人民法院关于依法审理涉人工智能纠纷案件的意见 | 2026-09-07 发布 | 换脸仿声、训练数据、通知后处理、开源；**交法院的材料用了 AI 要说明** |
+| 互联网新技术新应用信息服务备案系统 | 2026-11-09 上线 | 生成式、算法、深度合成、区块链统一在 beian.cac.gov.cn 办，原算法备案系统停用 |
 
-## FINAL: 2024 CAC Cross-Border Data Flow Rules
+## 政策文件、标准化技术文件（不是法律，只说明方向）
 
-Apply the March 22, 2024 CAC `促进和规范数据跨境流动规定` as an effective rule baseline.
+智能体规范应用与创新发展实施意见（2026-05-08）；人工智能安全治理框架3.0（2026-09-14，标准化技术文件）；国务院关于深入实施"人工智能+"行动的意见（2025-08-26）；国务院办公厅关于适应人工智能技术发展助力构建就业友好型发展方式的意见（2026-10-23）。
 
-Core routing:
+## 还没有公布的，不当现行规定
 
-- If a non-CIIO exports personal information of fewer than 100,000 individuals since January 1 of the current year, excluding sensitive personal information, it is exempt from data export security assessment, personal information export standard contract filing, and personal information protection certification.
-- If a non-CIIO exports personal information of 100,000 or more but fewer than 1,000,000 individuals since January 1 of the current year, or sensitive personal information of fewer than 10,000 individuals, route to personal information export standard contract or personal information protection certification.
-- If a non-CIIO exports personal information of 1,000,000 or more individuals since January 1 of the current year, or sensitive personal information of 10,000 or more individuals, route to CAC data export security assessment.
-- If important data is involved, do not use the personal-information exemption path. Route to important data identification, sector rules, localization/export control, and CAC/security assessment review.
-- Even when exempt, PIPIA, notice/consent or lawful basis, contract controls, minimization, retention, security measures, and audit evidence still apply.
+| 文件 | 状态 |
+|---|---|
+| 人工智能法 | 没有公布 |
+| 互联网信息服务管理办法（修订草案） | 2026-07-03 再次征求意见，2026-08-02 截止 |
+| 数字虚拟人信息服务管理办法 | 征求意见稿 `[有没有公布 - 待核对]` |
+| 国务院关于保障未成年人健康安全使用网络的规定 | 2026-09-18 征求意见 |
 
-## Must-Watch Topics
+## 每次核对看哪里
 
-- Generative AI service filing, security assessment, content safety, training data compliance, and public-service filing lists.
-- Algorithm recommendation filing, personalized recommendation off-switch, public opinion/social mobilization capability, and minor protection.
-- Deep synthesis visible marking, implicit watermark/metadata, real-name authentication, anti-tampering, and complaint handling.
-- TC260-PG-20241A `生成式人工智能服务安全基本要求` and later versions or replacement standards.
-- ICP filing and App filing requirements for websites, apps, mini-programs, and app-store distribution.
-- Value-added telecom business licensing, including B25 ICP License where paid information service or API/SaaS charging is triggered.
-- MLPS 2.0 filing and assessment expectations, especially Level 3/Level 2 practice for public-facing AI systems.
-- Important data catalogues and sector data rules for automotive, industrial, financial, medical, mapping/geolocation, government, and critical-sector data.
-- Personal information, sensitive personal information, automated decision-making, PIPIA, SDK/API use, public-facing AI privacy notices.
-- AI-generated content IP, training data source legality, trade secrets, open-source model licenses, and software/code generation.
-- Enterprise internal AI use, employee input of confidential materials, customer data training, vendor retention, and model training clauses.
-
-## Output Requirements
-
-- Distinguish current effective rules, draft rules, national standards, recommended standards, filing practice, regulatory Q&A, testing guides, and enforcement cases.
-- Identify impacted systems, data, vendors, product features, policy files, approval workflows, privacy notices, user agreements, MLPS materials, MIIT filings, and incident response procedures.
-- For each change, list whether it affects algorithm filing, generative AI filing/security assessment, deep synthesis marking, real-name authentication, ICP/App filing, ICP License, MLPS, content safety reporting, important data, data export, or PIPIA.
+1. 国家网信办网站"政策法规"的部门规章、规范性文件；"网信发布"里的备案公告（大约两个月一次）和系统通告。
+2. 中国政府网：工业和信息化部、科技部的伦理审查文件和复核清单有没有更新。
+3. 最高人民法院网站：人工智能案件的意见、典型案例。
+4. 全国标准信息公共服务平台、网安标委：GB/T 45654、GB 45438 有没有修改单，配套实践指南。
+5. 国家法律法规数据库：网络安全法、数据安全法、个人信息保护法、著作权法。
+6. 属地省级网信办：备案、登记的材料清单和窗口。
+7. 行业主管部门：医疗、金融、教育、新闻出版、汽车。

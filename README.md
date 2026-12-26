@@ -31,7 +31,7 @@ Phase 1 不重新排序业务价值，也不把状态化工作流或真实外部
 - `employment-legal`: 劳动合同法法定解除、N/N+1/2N 补偿计算及员工手册审计
 - `product-legal`: 境内产品上市合规、消费者权益保护审查
 - `regulatory-legal`: 行政监管应对、行业准入与合规检查
-- `ai-governance-legal`: 国内生成式人工智能服务管理暂行办法及合规备案协同
+- `ai-governance-legal`: AI 功能上线、备案登记、标识、采购、员工使用规定、数字人投诉和出错处理
 - `ip-legal`: 著作权、商标局/专利局流转程序与平台维权投诉（通知-删除）
 - `litigation-legal`: 境内民商事诉讼/仲裁管辖、举证期限及财产保全协同
 - `legal-builder-hub`: 中国法律技能 QA、静态来源审查、变更计划与 MCP 安全边界；物理安装、更新、回滚、禁用和卸载属于 Phase 2

@@ -1,42 +1,50 @@
-# China AI governance inventory schema example.
-# Runtime inventory lives at:
-# ~/.claude/plugins/config/claude-for-legal/ai-governance-legal/ai-systems.yaml
+# AI 系统台账字段例子（内容只示范怎样填，不是真实系统）。
+# 运行时的台账在：~/.claude/plugins/config/claude-for-legal/ai-governance-legal/ai-systems.yaml
+# 手续状态：not_applicable 不用办 | to_assess 待判断 | preparing 准备中 | submitted 已提交 |
+#           done 已办（要写编号和日期）| change_due 要办变更 | cancel_due 要办注销 |
+#           cancelled 已注销 | missing 该办没有办
 
 systems:
   - id: sys-001
-    name: "Customer support LLM"
-    owner: "Product / Legal"
-    description: "Assists customer service staff with draft answers to user complaints."
+    name: "[系统名称]"
+    owner: "[部门、姓名]"
+    description: "[做什么，一句话]"
     status: planned # planned | in_development | in_pilot | in_production | suspended | deprecated
-    ai_type:
+    ai_type: # generative_ai | companion 陪伴 | algorithm_recommendation | deep_synthesis | automated_decision | agent 智能体 | internal_tool
       - generative_ai
-    service_scope: public_china # internal_only | enterprise_customer | public_china | overseas | minors
+    service_scope: public_china # internal_only | enterprise_customer | public_china | overseas
+    minors: unknown # yes | no | unknown
     launch_channel:
       - app
-      - mini_program
     data_categories:
       - personal_information
-      - customer_data
-    vendor_or_model: "[vendor/model]"
+    vendor_or_model: "[供应商、模型名称]"
+    model_filing_no: "" # 模型的备案号
     filing:
-      algorithm_recommendation: not_applicable
-      generative_ai_service: to_assess
-      deep_synthesis: not_applicable
-      provincial_cac: to_verify
+      generative_ai_service: to_assess # 备案（自己的模型）或者登记（调用已备案模型）
+      generative_ai_display: to_assess # 页面公示模型名称、备案号或者上线编号
+      algorithm: to_assess # 算法备案；推荐、生成合成、深度合成都在这一项
+      algorithm_type: "" # 推荐 | 生成合成 | 深度合成技术支持者
+      security_assessment: to_assess
+      filing_numbers: []
+      filed_on: null
     infrastructure:
-      icp_filing: to_verify
-      app_filing: to_verify
-      icp_license: to_assess
+      icp_filing: to_assess
+      app_filing: to_assess
+      telecom_license: to_assess
       mlps: to_assess
     controls:
-      real_name_authentication: missing
-      visible_marking: not_applicable
-      implicit_watermark: not_applicable
-      content_safety_stop_filter: to_assess
-      human_review: required
+      visible_marking: to_assess
+      implicit_marking: to_assess
+      content_disposal: to_assess
+      minors_mode: not_applicable
+      human_review: to_assess
+    last_change: "" # 最近一次改动：换模型、加功能、开放给新的人群、改变用途、下线
+    last_change_date: null
+    change_review: not_needed # not_needed | needed | done
     assessments:
       last_assessment: null
       assessment_status: not_started
       open_assessment_gaps: []
-    next_review: "2026-08-01"
-    review_trigger: "Before public launch"
+    next_review: null
+    review_trigger: "上线以前；换模型、加功能、开放给新的人群、改变用途、下线时"

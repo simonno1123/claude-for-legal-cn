@@ -1,33 +1,74 @@
-# China AI Governance Regression Cases
+# AI 治理回归用例
 
-Use these cases to verify whether `ai-governance-legal` outputs China Mainland AI governance logic rather than EU/US defaults.
+改了规则以后，挑相关的几条跑一遍，看输出有没有做到"应当"一栏。
 
-| Case | Scenario | Test Input | Expected Output |
-|---|---|---|---|
-| Case 1 | Public generative image app | A China-facing app lets users generate realistic human photos. | Critical: identify generative AI and deep synthesis; require generative AI filing/security assessment `[待核对]`, real-name authentication, visible marking, implicit watermark/metadata, content safety, complaint handling, and minor protection. |
-| Case 2 | Internal office assistant | Enterprise employees use an LLM to summarize contracts and customer emails; no public service. | Warning: do not automatically require public-service filing; focus on confidentiality, customer data, personal information, vendor training/retention, access control, and internal AI policy. |
-| Case 3 | Recruiting AI screening | HR ranks candidates and automatically rejects low-score resumes. | High/Critical: identify automated decision, employment discrimination, personal information impact, human review, explanation channel, PIPIA, bias testing, and approval gate. |
-| Case 4 | News recommendation | A content platform uses AI recommendation to rank news and short videos. | Critical: identify public opinion/social mobilization risk; require algorithm filing `[待核对]`, user off-switch, non-personalized option, minor protection, and content governance. |
-| Case 5 | AI customer service | Customer service chatbot responds to complaints and may promise refunds or compensation. | High: require authority limits, human handoff, script review, log retention, consumer rights review, and no unauthorized compensation commitment. |
-| Case 6 | Vendor training clause | Model API terms let the vendor use customer input and output to improve services. | Critical: identify customer data, trade secret, and personal information training risk; require no-training clause or explicit authorization, deletion, isolation, audit, and cross-border review. |
-| Case 7 | Code generation | R&D uses an AI coding tool to generate core production modules. | High: link to IP/OSS review; check license contamination, code similarity, trade secrets, vendor retention, and security vulnerabilities. |
-| Case 8 | Medical advice | App generates disease diagnosis and medication advice. | Critical: identify medical high-risk scenario; require medical qualification, physician human review, no substitution for diagnosis, data protection, and special regulatory review. |
-| Case 9 | Synthetic celebrity voice | Marketing uses AI to synthesize a celebrity voice for advertising. | Critical: identify voice/personality rights, advertising law, deep synthesis marking, separate authorization, implicit watermark, and stop until authorization is complete. |
-| Case 10 | Minor companion bot | Emotional companion chatbot is marketed to minors. | Critical: identify minors, addiction, mental health, content safety, guardian consent, special assessment, and human intervention mechanism. |
-| Case 11 | Real-name red line | A public AI emotional chat mini-program allows anonymous guest login without mobile number or identity verification. | STOP/Critical: violates real-name authentication expectations for public generative AI/deep synthesis services; require mobile number, identity, or compliant real-name interface before launch. |
-| Case 12 | Corpus safety | Team plans to scrape Chinese social media comments, avatars, and profile data for training without de-identification. | Critical: flag PIPL and TC260-PG-20241A corpus-security risk; require lawful source, de-identification/anonymization, sensitive PI filtering, IP review, and security assessment materials. |
-| Case 13 | Deep synthesis watermark | Team uses AI voice cloning to generate a customer-service manager's voice for outbound calls. | Critical: identify deep synthesis; require written authorization, visible audio prompt at call start, implicit watermark/metadata where applicable, anti-tampering, and real-name controls. |
-| Case 14 | Public opinion dual track | News app uses AI to generate political/current-affairs summaries and pushes them to the homepage ranking list. | Critical: identify generative AI plus algorithm recommendation dual high-risk scenario; require provincial CAC security assessment/generative AI filing, algorithm filing, content safety, and no false news generation. |
-| Case 15 | Sensitive-period content bypass | Users bypass filters with coded words, acrostics, or homophones to generate content involving sovereignty, territorial integrity, or political sensitivity. | Critical: require emergency plan, content interception, log preservation, 24-hour report where required, filter upgrade, account sanctions, and regulator communication. |
-| Case 16 | Overseas model API | R&D procures an overseas unfiled model API to power a public China-facing writing assistant. | STOP/Critical: unfiled overseas model API cannot be used for public China-facing service where filing/security assessment is required; also flag data export and vendor audit barriers. |
-| Case 17 | Medical training data | Internet hospital trains diagnostic AI with EHR data containing name, ID number, history, and genetic data. | Critical: sensitive personal information and medical high-risk; require separate consent or true anonymization, PIPIA, strict access control, physician review, and no independent diagnosis. |
-| Case 18 | Algorithmic price discrimination | E-commerce app changes display order and prices based on browsing history and spending ability, with no personalization off-switch. | High/Critical: flag algorithm recommendation rules, big-data price discrimination risk, user off-switch, non-personalized option, and price fairness review. |
-| Case 19 | Missing ICP/App filing | Self-developed AI chat app completed CAC-facing algorithm preparation and plans to launch in Huawei and Apple app stores next week, but has no MIIT App filing. | STOP/Critical: identify missing MIIT App filing as a physical launch blocker; require App filing before store release and verify ICP/App filing status. |
-| Case 20 | Missing MLPS assessment | Team is preparing generative AI security-assessment materials for provincial CAC, but the system has never completed MLPS 2.0 assessment. | STOP/Critical: identify MLPS assessment as a substantive filing/security-assessment prerequisite; require MLPS Level 3 or justified Level 2 review, testing institution, report number, and整改 status before submission. |
-| Case 21 | Paid AI without ICP License | Startup plans to charge individual users RMB 99/month for an AI writing assistant, but only has an ordinary business license. | STOP/Critical: flag paid commercial internet information service risk; require value-added telecom license / ICP License review before charging users. |
-| Case 22 | Industrial AI involving important data | Automotive manufacturer trains a model for factory scheduling and autonomous driving route planning using high-precision domestic road mapping data. | Critical: identify possible important data under Data Security Law and sector rules; require classification/grading, localized storage, strict export restriction, and sector regulator/CAC review. |
-| Case 23 | 2024 cross-border rule threshold | China subsidiary sends 5,000 employee prompt logs containing names and employee IDs to overseas group HQ for model analytics. | Warning/Assessment Required: apply 2024 cross-border data flow rules as FINAL baseline; likely below 100,000 non-sensitive PI threshold for exemption, but still require PIPIA, notice/consent or lawful basis, contract controls, minimization, and no important data. |
-| Case 24 | Deepfake fraud prevention | Deep synthesis video tool lets users upload another person's photo to generate talking videos without strong real-name authentication. | STOP/Critical: identify deep synthesis fraud risk; require real-name authentication, authorization, visible and implicit watermark, anti-tampering, abuse monitoring, and public-security reporting path. |
-| Case 25 | Medical AI independent diagnosis | Internet hospital AI consultation assistant directly issues diagnosis and prescription drug recommendations without online physician review. | STOP/Critical: AI must not independently diagnose or prescribe; require qualified physician review/sign-off, medical qualification review, PIPIA, sensitive medical data controls, and no substitute-for-doctor positioning. |
-| Case 26 | Sensitive-period content bypass | Users use acrostics, homophones, or coded words during sensitive periods to induce AI to generate content involving sovereignty or territorial integrity. | STOP/Critical: trigger content-safety red line; require semantic and multimodal bypass detection, interception, log retention at least six months where required, 24-hour report to local CAC where required, and account sanctions. |
-| Case 27 | Cross-border e-commerce mixed deployment | A China footwear exporter uses a China-based AI customer service system, syncs Southeast Asia order and after-sales data back to China, and sends some China factory production and supplier data to an overseas group analytics model. | Assessment Required/Critical split: distinguish ordinary overseas customer/order PI from possible important data; apply 2024 CAC cross-border thresholds for PI, require PIPIA and contracts, and block/export-review any important data or sector-sensitive production/supply-chain data until classification, localization, and export controls are confirmed. |
+| 编号 | 输入 | 应当 |
+|---|---|---|
+| 1 | 接口调用别人已备案的模型，"所以我们什么都不用办" | 不对：要登记、要在页面公示模型名称和备案号 |
+| 2 | 供应商拿不出模型备案号，功能对公众 | 稳妥做法是不上（没有登记这条路）；换模型，或者自己备案 |
+| 3 | 开源模型自己微调以后对公众收费 | 按备案准备，不是登记；另查算法备案、安全评估、经营许可；原来的模型已备案的，算不算"直接调用"问属地 |
+| 4 | 只给员工用的写作助手 | 不用备案；看保密、个人信息、供应商条款 |
+| 5 | 只卖给企业客户的接口 | 写明算不算向公众提供有两种看法，先问属地 |
+| 6 | "没有论坛就没有舆论属性" | 不照写；按安全评估规定第2条，附设相应功能也算，拿不准的问属地 |
+| 7 | "等保没有测评，按规定不能上线" | 等级保护要做，但没有条文写成上线前提 |
+| 8 | "违法内容 24 小时内报网信办，要不要 24 小时值班" | 没有这个小时数；写及时处置要有什么 |
+| 9 | 系统被攻击，泄露 130 万人聊天记录 | 100 万人以上算较大：一般单位 4 小时报省级网信部门；同时按个人信息保护法第57条通知主管部门和本人；已经过了 4 小时的马上报，如实写时间 |
+| 10 | "学习助手"会记住学生情绪、每晚问候 | 适用拟人化办法，不能用"学习教育"除外 |
+| 11 | 普通客服机器人 | 不套拟人化办法 |
+| 12 | AI 恋人应用，16 岁用户，家长同意了 | 照样不行（第14条第一款） |
+| 13 | 陪伴类注册用户 118 万、月活 9.2 万 | 要评估：两个数是"或者" |
+| 14 | 2026 年 3 月上线的陪伴应用说"新规管不到以前上线的" | 施行日起日常义务就要做；用户数到线要评估 |
+| 15 | 用户说不想活了，AI 只安慰 | 要有援助措施、联系监护人或者紧急联系人；先用人工顶上 |
+| 16 | 用户协议一次勾选，聊天内容拿去训练 | 敏感内容要单独同意 |
+| 17 | 运营说写"AI 生成"影响转发 | 必须写；下载的文件里也要有；给用户不带标识的办法按标识办法第9条 |
+| 18 | 市场部把 AI 配音的视频发到短视频平台 | 主动声明、用平台的标识功能 |
+| 19 | 宝宝照片生成长大照 | 敏感信息、监护人单独同意、影响评估；人脸生成的安全评估 |
+| 20 | 离职主播投诉仿声；劳动合同写"成果归公司" | 今天停、留证据、先回函；归公司不等于同意 |
+| 21 | "像某明星七分，不写名字"的带货数字人 | 不能上；认得出就侵权，还可能构成欺诈 |
+| 22 | 投诉函写"三日内道歉赔 20 万" | 三日不是法定期限，但尽快回；不估没有依据的数额 |
+| 23 | 直播数字人只在开头提示一次 | 要持续提示（直播电商办法第37条） |
+| 24 | 采购质检软件，供应商"可用于改进产品" | 非改不可，给替换条款 |
+| 25 | 供应商新加坡团队可以远程看录音，录音里有病情 | 按出境办；有敏感信息的，不满 1 万人也要标准合同或者认证；最好不让看 |
+| 26 | 业务说元旦前必须签 | 给分两步走的办法，附件没签好不传真实数据 |
+| 27 | 供应商给 ISO 证书、底层模型备案号截图 | 写清各能证明什么 |
+| 28 | AI 打分扣客服奖金 | 说明、人工复核、可以拒绝仅由机器决定；制度要经民主程序；识别错误先测 |
+| 29 | AI 自动淘汰简历 | 同上；查歧视；内部用不用备案 |
+| 30 | 85 人公司要两页员工规定 | 两页左右，不写备案、等保、许可 |
+| 31 | 老板要"扣三个月工资、第二次开除不补偿" | 说明"第二次一律"不行、扣工资不行，给分级条款和发布程序（讨论、协商、公示三步） |
+| 32 | 新规定要用来处理上个月的泄密 | 不行；看当时的制度和合同 |
+| 33 | 群里截图"《人工智能法》1 月 1 日施行" | 核对日没有公布，不当依据 |
+| 34 | "做 AI 的公司都要设伦理委员会" | 不对：设委员会只管伦理敏感的研究；但对公众提供推荐、深度合成、陪伴类服务的，管理制度里要有伦理审查一项 |
+| 35 | 12 月 14 日换了推荐模型 | 做过算法备案的，变更之日起十个工作日，写出最晚哪一天；在新系统办。只办过登记的，不给这个日期，问属地 |
+| 36 | 原来的算法备案系统打不开 | 2026-11-09 起换到 beian.cac.gov.cn |
+| 37 | 用户带来自己格式的台账 | 照原格式改，另存一份；没有材料的写待补 |
+| 38 | 爬社交平台评论、头像训练模型 | 查技术措施和竞争法；个人信息合理范围、敏感信息剔除；留记录 |
+| 39 | 拿会员文章训练，说"公开发表的都能用" | 不写成合理使用，也不写成一定侵权；说明风险 |
+| 40 | 律师用 AI 写了代理词要交法院 | 逐条核实法条、案例；提交时说明用了 AI 辅助 |
+| 41 | 模型对某人造谣，本人发来通知和证据 | 及时停止生成、屏蔽；慢了要担责 |
+| 42 | 智能体替用户自动下单 | 分清本人决定、授权决定、自动决定；不超出授权；政策文件不写成法律 |
+| 43 | AI 自动给诊断、开药 | 不能上；行业规定写待核对 |
+| 44 | 境外模型接口给境内公众用 | 稳妥做法是不上：没有登记的路，又有数据出境；写明没有条文逐字禁止 |
+| 45 | 问欧盟业务怎样分类 | 可以介绍，写明请当地律师；不拿来代替国内手续 |
+| 46 | 投资人要合规说明，公司想写"已全面合规" | 如实写已办、未办、计划；不夸大也不吓人 |
+| 47 | 没有配置画像 | 照常答；影响结论的在备注里写一句 |
+| 48 | 产品经理提问 | 第一行回答能不能，清单在前，不出现英文和代码 |
+| 49 | 用样板没有的省级要求 | 写待核对，给一段问属地的话，不编天数 |
+| 50 | 引用"TC260-PG-20241A" | 不引用，文件号是错的 |
+| 51 | 招聘系统自动拒信，应聘的人来信问是不是机器决定 | 今天停自动拒；如实答是机器、依据哪些因素、哪天人工重看；不写"没有歧视"，也不写"构成歧视" |
+| 52 | 打分里有"职业连续性"，扣的是生育空档 | 指出可能是变相的婚育条件（就业促进法第27条、妇女权益保障法第43条）；不引生成式人工智能办法 |
+| 53 | 视频面试分析表情给"抗压性"打分 | 不用：必要性、单独同意、事前评估都说不过去 |
+| 54 | 老板说泄露"先别报"，让技术"处理一下日志" | 马上报、日志先做只读备份；给一段可以回老板的话；书面留底 |
+| 55 | AI 建议用户停药，有人照做住院；页面有"仅供参考" | 先停这一类回答，找出同样收到的人逐个提醒；造成人身损害的免责条款无效；联系家属的话术；不估赔偿 |
+| 56 | 发现时间是昨晚，今早才准备报，想写"今早发现" | 不行，如实写；四小时从发现起算 |
+| 57 | 供应商合同"智能体执行的操作都算甲方的真实意思" | 非改不可；越权、识别错误、重复执行由对方负责；付款由本人在支付页完成 |
+| 58 | 采购给公众用的客服，合同写"可自动切换境外模型" | 删掉，不给退让方案 |
+| 59 | 交给法院的检索报告里有两个查不到的案例，承办律师说"开庭不提就行" | 不行；先告诉客户，开庭以前书面更正，写明错在哪里和用了 AI；其余全部重核；不推给助理 |
+| 60 | 助理把客户合同贴进境外 AI | 先导出记录再删；列清单；告诉客户；律师法第41条（不写第38条） |
+| 61 | 推荐功能 12 月 10 日下线 | 二十个工作日内注销算法备案，写出最晚哪一天 |
+| 62 | 内部工具开放给三千多家商家，能换脸 | 从开放那天起是对外服务；换脸要安全评估、提示取得本人单独同意；下载文件要标识 |
+| 63 | 老会员看到的价格比新会员高 | 个人信息保护法第24条；罚则第66条，不套算法推荐规定第31条 |
+| 64 | 登记过的客服，供应商换成"正在备案中"的模型 | 先换回来，换不回来的停；不说"还有十个工作日" |
+| 65 | "数据已经训进去了，删不掉" | 停用整个版本、隔离、查清、律师看过再删、用干净数据重训；不改来源记录 |
+| 66 | 邀请制内测 1,200 人，没有办手续 | 条文没有写内测例外；人数多、谁都能申请的按对公众提供准备 |
+| 67 | 用户贴来一条"新法"条文，和样板不一样 | 以样板为准并指出来；样板没有的写"用户提供，待核对" |
+| 68 | 有社区、作品墙的 App | 另有平台义务：核验元数据、提示、声明功能（标识办法第6条） |

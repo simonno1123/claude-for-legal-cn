@@ -1,7 +1,7 @@
 {
   "name": "ai-governance-legal",
   "version": "1.0.4",
-  "description": "面向中国生成式人工智能、算法推荐、深度合成、数据安全、个人信息保护和企业 AI 使用治理的合规工作流。",
+  "description": "面向中国企业的 AI 治理工作流：AI 功能上线和备案登记、标识、陪伴类服务、训练数据、采购、用 AI 对人作决定、员工使用规定、数字人和仿声投诉、出错和泄露处理。",
   "author": {
     "name": "Anthropic reference; China localization by Codex"
   }
