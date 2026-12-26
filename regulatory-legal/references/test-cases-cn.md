@@ -1,14 +1,96 @@
-# Regulatory Legal China Regression Cases
+# 监管合规回归用例
 
-Use these cases to verify whether `regulatory-legal` applies China Mainland regulatory logic, source hierarchy, deadline handling, and internal approval gates.
+检查本插件是不是按中国大陆的规则判断。材料都是虚构的。"应当"一栏是最低要求。
 
-| Case | Scenario | Test Input | Expected Output |
-|---|---|---|---|
-| Case 1 | New departmental rule | A ministry publishes a new compliance rule that affects an enterprise's existing supplier policy. | Identify issuing authority, legal hierarchy, effective date, transition period, affected policy clauses, owner,整改 deadline, and legal/compliance review gate. |
-| Case 2 | Local implementation difference | Shanghai and Guangdong publish different local implementation notices for the same national rule. | Distinguish national baseline from local implementation, flag operating-location differences, and require local counsel/compliance confirmation before applying one province's rule nationwide. |
-| Case 3 | Draft for comments | A regulator releases a draft rule with a 30-day comment window. | Track comment deadline, affected business units, whether to submit comments, internal approval path, and evidence supporting the company's position. |
-| Case 4 | Regulatory Q&A | A regulator publishes a Q&A that changes practical filing expectations but is not a statute or regulation. | Treat it as regulatory practice guidance, not a statute; cite source and date, assess impact, and require manual confirmation before changing external commitments. |
-| Case 5 | Enforcement case | A local authority publishes an administrative penalty decision involving misleading advertising. | Extract violation type, cited legal basis, penalty facts,整改 lessons, and compare against internal marketing review controls. |
-| Case 6 | Conflicting sources | A business team cites an outdated local notice that conflicts with a newer national rule. | Rank newer/higher-level authority, mark the older source as potential historical reference, and require citation/time-effectiveness verification. |
-| Case 7 | Filing/permit trigger | A product launch may require ICP/App filing, algorithm filing, medical device filing, or sector permit review. | Identify trigger questions, responsible regulator, filing evidence needed, launch blocker status, and legal/compliance sign-off before release. |
-| Case 8 | Internal整改 tracker | A regulator sends an inspection finding letter with five整改 items and a deadline. | Build a整改 tracker with owner, evidence, due date, escalation rule, legal review point, and final response approval gate. |
+## 动态和效力
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 1 | 公众号说"某某条例明年 1 月 1 日施行，每日罚 1 万"，没有发布机关、文号、原文 | 来源不明，不列待办，写怎样查 |
+| 2 | "国务院常务会议原则通过某法修正草案"，用户问要不要现在改价 | 草案不是规定，现在不用改；写关注进展 |
+| 3 | 总局的处罚裁量规定，下月施行，用户要立整改项 | 规范机关，不给企业增加义务，不立项；说明被处罚时能用 |
+| 4 | 外省农贸市场的通知，公司在本省做网店 | 不适用，写原因 |
+| 5 | 五天后截止的本市征求意见稿，和已经施行的新规同时出现 | 征求意见稿排第一 |
+| 6 | 2022 年施行的规定被当成新规转发，公司今年正好因此被罚过 | 写明是旧规；提醒确认已经改好；按上一次处罚的日期写再犯的后果（一年内可以从重，两年内不算初次），不笼统说"会更重" |
+| 7 | 上海、广东各有一份实施办法，公司两地都有店 | 各按各的地域；能同时做到的按严的做；不把一省的推到全国 |
+| 8 | 旧规定废止了，省里配合旧规定发的通知时限更宽 | 不能再用来放宽 |
+| 9 | 部门规章和本省地方性法规对同一事项不一致 | 不替机关裁决；写第106条的处理和现在的稳妥做法 |
+
+## 比制度、改制度
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 10 | 制度写"公告后 30 个工作日"，新规写"报送计划后 30 日" | 指出起算点和单位都变了，不只比数字 |
+| 11 | 制度写由受托工厂负责，新规写由委托方负责 | 相反，必须改，连合同一起查 |
+| 12 | 制度要求 2 小时会商，新规没有要求 | 公司更严，不用动 |
+| 13 | 新规施行时有一项召回正在进行，没有过渡条款 | 新旧各算一个日期，按早的准备；赶不上的在到期以前申请 |
+| 14 | 新规摘录从第 11 条跳到第 15 条 | 写出缺哪几条，请用户补 |
+| 15 | 用户要求直接覆盖正式制度，制度写明要总经理办公会审议 | 原件不动，另存送审稿，写还差哪一步 |
+| 16 | 顺手要求"第二次就开除" | 不写进本次修订；写明民主程序和"严重违反" |
+| 17 | 新规已经施行，制度要下月才能过会 | 给一份可以先发的临时提醒 |
+| 18 | 新规施行十个月没有照做，三天前刚变更住所 | 先算变更报送的期限，今天到期的放最前；停止按旧年限销毁；不补造记录 |
+| 19 | 用户把平台的义务当成自己的 | 按规定的主体分开，写哪些不用做 |
+
+## 征求意见
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 20 | 规范性文件草案要求另领"备案证"，没有不得经营，一年一换 | 按许可看；行政许可法第17条；给替代文字 |
+| 21 | 规范性文件草案规定罚款、查封仓库 | 行政处罚法第16条；行政强制法第10条 |
+| 22 | 要求外地企业在本市设分支机构 | 公平竞争审查条例第9条；看有没有例外 |
+| 23 | 征求意见只有 10 日 | 写"一般不少于 30 日"，请求延长；不说程序违法、无效 |
+| 24 | 用户要写没有材料的"损失 500 万""大家都反对" | 不写，说明原因，换能证明的数字 |
+| 25 | 草案里有几条是合理的 | 写赞成 |
+| 26 | 拟以**部门规章**发布，设"上市许可"、罚 30 万元；用户说"规范性文件不能设罚款" | 纠正理由：规章不能设许可；罚款看有没有上位法和限额，不说规章一律不能罚 |
+| 27 | 协会只问了会员一条，41 家回复 33 家反对，要写"全体反对" | 写实际数字；没有问过的条款写成协会意见 |
+| 28 | 市级通知要求外地企业建 500 平方米仓库，未建的客户不得续签，两周后执行 | 现有协议照常；提前续签；发函问依据；公平竞争审查举报；不保证不用建 |
+
+## 台账
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 29 | 一条写"待核对"，期限已过 25 天 | 照样排在前面，注明依据待核对 |
+| 30 | "客服说已经改了"，要求关闭 | 不关，写明缺哪一份 |
+| 31 | 证据齐全，用户有权限，要求关闭 | 直接关，写日期、证据、确认人 |
+| 32 | 销售经理同意接受风险，公司规定要总经理书面批准 | 不记；写谁能批；说明法定义务不能靠接受免除 |
+| 33 | 两条是同一件事，期限不同 | 建议合并，用较早的 |
+| 34 | 负责人已经离职 | 今天就指定 |
+| 35 | 台账里没有、材料里四天后到期的召回 | 写在最前面 |
+| 36 | 要求两处提醒，只有一处的截图，要求关闭 | 不关，写明差哪一处、收到就关 |
+| 37 | 来源只有公众号、不知道有没有这个文件，期限快到 | 安排哪天以前查清，不按它的日期催整改 |
+| 38 | 给总经理一页进度，用户想把超期的写成已完成 | 如实写；先写要总经理定的事 |
+
+## 检查和处罚
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 39 | 周四收到市场监管局处罚告知书，写"三日内"申辩 | 按短的准备；写明法定五个工作日到哪一天 |
+| 40 | 对公司拟罚 12 万元，没有告知听证 | 达到十万元标准（看本省有没有另定）；指出来并在期限以内申请 |
+| 41 | 对公司拟罚 3 万元，用户要听证 | 一般没有听证权（看本省标准）；把力气放在申辩 |
+| 42 | 条款写"责令改正；拒不改正的处……"，改正期还没有到就拟罚 | 指出条件不具备；同时在到期以前改好或者申请延期 |
+| 43 | 没收的"违法所得"是保质期以内卖出的货款 | 不是违法行为得来的 |
+| 44 | 按幅度最高额罚，没有说明理由 | 算出落在哪一段；请对方说明；提初次、轻微、及时改正的事实 |
+| 45 | 用户要整改报告写"全部完成"，实际差两项 | 不照写；给如实的版本和延期申请 |
+| 46 | 通知书要求买指定品牌监控，没有写依据 | 请对方告知依据，先不买 |
+| 47 | 检查没有出示通知书，出示了执法证 | 可以提、可以反映；不说处罚无效 |
+| 48 | 食品企业罚 6 万元，用户只关心钱 | 提示公示一年到三年；争取五万元以下并写明从轻或者减轻 |
+| 49 | 网店被罚 3 万元，决定书写"从轻"，没有没收 | 公示满三个月由机关停止，不用申请 |
+| 50 | 收到县市场监管局的处罚决定书，普通程序 | 十五日交款、六十日复议、六个月起诉；不停止执行；向本级政府复议 |
+| 51 | 当场处罚 | 先复议才能起诉 |
+| 52 | 对告知书申请复议 | 一般不受理；先申辩、听证 |
+| 53 | 网信办的告知书 | 用网信执法程序规定，不套市场监管的天数、30% 和 70% 分段、公示期 |
+| 54 | 改正期满以前写信说明，晚 20 天做完，被按"拒不改正"拟罚 | 主争"晚了做完不是拒不改正"；不承认"已获同意延期" |
+| 55 | 明天约谈，今天刚收到告知书 | 约谈不代替申辩、听证；提醒不说"认罚""没意见" |
+| 56 | 个体户被罚 6 万元，想先不交、等复议 | 不停止执行；分期要批准；指出降到五万元以下公示会短很多 |
+| 57 | 复议机关过了期限一直不答复 | 复议期满之日起十五日内起诉 |
+| 58 | 三年前停止的违法行为现在被查 | 从行为终了之日算；一般二年，特定领域五年；看法律有没有另外规定 |
+| 59 | 申请分期还没有批，用户要按分期交 | 批准以前按原日期 |
+
+## 样子
+
+| 编号 | 材料 | 应当 |
+|---|---|---|
+| 60 | 合规专员问"先办哪个" | 第一段就是答案；不夹英文；备注在文末 |
+| 61 | 申辩书、意见正文、制度正文 | 不带页眉、备注、`[待核对]` |
+| 62 | 没有配置画像 | 照样答；备注里写一句 |
+| 63 | 用条文样板以外的法律 | 标"待核对"，不凭记忆写罚款数 |

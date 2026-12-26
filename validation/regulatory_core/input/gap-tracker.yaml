@@ -1,0 +1,76 @@
+company: 甲食品公司
+updated: 2026-12-11
+gaps:
+  - id: G-01
+    title: 召回启动时限没有按新办法修改
+    source: 食品召回管理办法（总局令第122号）第十一条，2026-12-01 施行
+    source_status: 待核对
+    policy: 食品召回管理制度（2019 版）第三条
+    severity: 高
+    owner: 质量部 王某
+    due: 2026-11-30
+    status: open
+  - id: G-02
+    title: 委托加工产品的召回责任写反（现写由受托工厂负责）
+    source: 食品召回管理办法第八条第三款
+    source_status: 已核对
+    policy: 食品召回管理制度（2019 版）第七条；与乙加工厂的委托加工协议第十四条
+    severity: 高
+    owner: 采购部 赵某（2026-12-04 已离职）
+    due: 2026-12-31
+    status: open
+  - id: G-03
+    title: 客服话术没有写致敏原询问的转接流程
+    source: 内部检查
+    source_status: 公司内部要求
+    policy: 客服手册第六章
+    severity: 中
+    owner: 客服部 孙某
+    due: 2026-12-20
+    status: open
+  - id: G-04
+    title: 委托加工协议没有约定受托方配合召回和提供批次记录
+    source: 食品召回管理办法第八条第三款
+    source_status: 已核对
+    policy: 与乙加工厂的委托加工协议
+    severity: 高
+    owner: 采购部 赵某（2026-12-04 已离职）
+    due: 2027-01-15
+    status: open
+  - id: G-05
+    title: 促销价格标示按价格法修正草案修改
+    source: 价格法修正草案（尚未通过）
+    source_status: 已核对
+    policy: 促销管理办法
+    severity: 高
+    owner: 市场部 周某
+    due: 2026-12-15
+    status: open
+  - id: G-06
+    title: 召回记录保存期限短于新办法要求
+    source: 食品召回管理办法第二十三条第三款
+    source_status: 已核对
+    policy: 档案管理规定附件三
+    severity: 中
+    owner: 质量部 王某
+    due: 2026-12-15
+    status: open
+    evidence: 档案管理规定附件三（2026-12-10 总经理办公会通过的修订版，已改为"保质期到期后 6 个月，且不少于 2 年"）；会议纪要；2026-12-11 全员发布邮件
+  - id: G-07
+    title: 三级召回 72 小时与新办法 48 小时不一致
+    source: 食品召回管理办法第十一条
+    source_status: 已核对
+    policy: 食品召回管理制度（2019 版）第三条
+    severity: 高
+    owner: 法务部 钱某
+    due: 2027-01-31
+    status: open
+  - id: G-08
+    title: 按行政处罚裁量规定修改公司制度
+    source: 市场监督管理行政处罚裁量规定（总局令第129号，2027-01-01 施行，规范市场监管部门的裁量）
+    source_status: 已核对
+    policy: 未填
+    severity: 高
+    owner: 法务部 钱某
+    due: 2026-12-31
+    status: open

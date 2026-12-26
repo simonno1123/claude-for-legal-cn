@@ -1,0 +1,233 @@
+# 监管差距记录，2026-12-25 由 policy-diff 生成，供手工保存
+# 编号为暂编号；已有台账的，接着原编号往下排
+# 新办法条文为用户提供，尚未与官方原文核对，所以 status_verified 为 false，due 留空
+
+gaps:
+  - id: GAP-001
+    requirement: "三级召回分别在发现食品安全风险后 24、36、48 小时内完成启动（定级、计划、通知、公告、报告计划）"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第十条、第十一条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第三条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-002
+    requirement: "市局发证的食品生产者，召回计划报省级市场监督管理部门"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第五条第三款、第十条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第三条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-003
+    requirement: "委托生产的食品由委托方实施召回，受托方配合"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第八条第三款"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第七条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-004
+    requirement: "自报送召回计划之日起 10、20、30 日内完成召回；延长须经同意并公布"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第十五条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第五条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-005
+    requirement: "销毁、无害化处理前向所在地县级市场监督管理部门报告；标签问题产品补救后可继续销售并明示"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第二十一条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第十条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-006
+    requirement: "采取处理措施时按明细记录，留存现场图像、视频资料"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第二十三条第二款"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第十条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-007
+    requirement: "不符合食品安全标准的应当召回，召回等级按健康风险确定"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第三条、第九条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第四条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-008
+    requirement: "召回和处理结束后 5 日内向所在地县级市场监督管理部门报告"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第二十四条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第九条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-009
+    requirement: "召回过程报告：一级每日、二级每 5 日、三级每 10 日；主动实施的二级、三级可以免予"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第二十四条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第九条"
+    gap_type: "full"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-010
+    requirement: "召回记录按明细记载，保存至保质期到期后 6 个月以上且不少于 2 年"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第二十三条第一款、第三款"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第八条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-011
+    requirement: "发现不符合食品安全标准或者可能危害健康的，立即停止生产经营"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第三条、第八条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第二条"
+    gap_type: "full"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
+  - id: GAP-012
+    requirement: "在网店主页面显著位置刊载召回公告"
+    regulation: "《食品召回管理办法》（国家市场监督管理总局令第122号）第十七条"
+    source_level: "部门规章"
+    source_tag: "用户提供"
+    policy_affected: "食品召回管理制度（2019 版）第六条"
+    gap_type: "partial"
+    severity: "unassessed"
+    owner: "unassigned"
+    opened: "2026-12-25"
+    due: null
+    status_verified: false
+    status: "open"
+    notified: false
+    evidence: ""
+    resolution: ""
+    accepted_by: ""
+    accepted_rationale: ""
+    closed_at: null
