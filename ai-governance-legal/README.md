@@ -28,6 +28,7 @@
 - `references/china-ai-governance-playbook.md`：怎样判断。
 - `references/currency-watch.md`：近两年的新规、没有公布的草案、每次核对看哪里。
 - `references/legal-source-rules.md`：来源层级和核对状态。
+- `references/china-case-authority.md`、`references/case-authority-sources.json`：案例怎样用、从哪里更新。
 - `references/test-cases-cn.md`：回归用例。
 
 没有收的：各省网信部门的材料清单，医疗、金融、教育、新闻等行业规定，境外法律。
