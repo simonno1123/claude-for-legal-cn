@@ -61,7 +61,7 @@ argument-hint: "[--redo] [--check-integrations]"
 ### 6. 质量、安全和行业监管
 
 - 是否涉及实物商品、硬件、食品、化妆品、药品、医疗器械、儿童用品、电器、交通出行等？
-- 是否需要强制性国家标准、CCC、检测报告、警示说明或召回机制？
+- 是否需要强制性国家标准、CCC、检测报告、警示说明或召回机制？产品出事故时，谁有权当天决定停售和向市场监管部门报告？所在省局的联系方式有没有？
 - 主要主管部门：市监局、网信办、工信部门、文旅、药监、金融监管、教育主管部门或其他？
 
 ### 7. 本地事项与上线 tracker
@@ -102,6 +102,7 @@ argument-hint: "[--redo] [--check-integrations]"
 1. `/product-legal:launch-review` 审查一个 PRD
 2. `/product-legal:marketing-claims-review` 审查一段营销文案
 3. `/product-legal:is-this-a-problem` 做快速合规判断
+4. 产品出事故时用 `/product-legal:product-incident-response`
 ```
 
 若用户明确启用 matter workspace，在预览并确认后创建 `matters/index.yaml`，初始值为 `version: 1`、`enabled: true`、`active_matter: null`、`cross_matter_context: false`、`matters: []`。若启用 launch tracker，在预览并确认后创建 `launch-tracker.yaml`，初始值为 `version: 1`、`entries: []`；两个功能均默认不创建。写入失败必须披露。
