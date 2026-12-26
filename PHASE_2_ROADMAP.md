@@ -195,7 +195,7 @@ Active maintenance 只包括 schema/命令一致性、回归检查和缺陷修�
 - `litigation-legal/references/china-litigation-authority-pack-template.md`：诉讼常用依据时效包样板（108 条，其中 24 条 2026-12-24 补入）有效截止 2027-01-21，与上一项一并重新核对；
 - `litigation-legal/references/china-trial-authority-pack-template.md`：庭审、送达和二审依据时效包样板（101 条，2026-12-23 建）有效截止 2027-01-22，与上两份一并重新核对；
 - `commercial-legal/references/china-contract-authority-template.md`：合同审查常用条文样板（164 条和两件批复，2026-12-24 建）有效截止 2027-01-23，一并重新核对。过期后，合同审查的依据状态须改写"待核对"。
-- `employment-legal/references/china-employment-authority-template.md`：劳动用工常用条文样板（368 条、四件部门文件、指导性案例裁判要点 13 件，2026-12-24 建，2026-12-25 补）有效截止 2027-01-23，一并重新核对；下次一并查两件：《新就业形态劳动者权益保障办法》（2026-10-08 征求意见）有没有正式公布，超龄劳动者的工伤保障办法有没有出台；另查《职工带薪年休假条例》的修订有没有公布，2027-01-01 施行的《医疗保障法》有没有配套办法；
+- `employment-legal/references/china-employment-authority-template.md`：劳动用工常用条文样板（368 条、五件部门文件、指导性案例裁判要点 13 件，2026-12-24 建，2026-12-25 补）有效截止 2027-01-23，一并重新核对；下次一并查两件：《新就业形态劳动者权益保障办法》（2026-10-08 征求意见）有没有正式公布，超龄劳动者的工伤保障办法有没有出台；另查《职工带薪年休假条例》的修订有没有公布，2027-01-01 施行的《医疗保障法》有没有配套办法；
 - `corporate-legal/references/china-company-authority-template.md`：公司法常用条文样板（288 条、指导性案例裁判要点 5 件、法答网答问 2 题，2026-12-25 建）有效截止 2027-01-24，一并重新核对。过期以后引用的，写"待核对"；
 - `privacy-legal/references/china-privacy-authority-template.md`：个人信息保护常用条文样板（135 条、App认定方法全文等，2026-12-25 建）有效截止 2027-01-24，一并重新核对；同时查三件征求意见稿有没有正式公布：《互联网应用程序个人信息收集使用规定》《大型个人信息处理者个人信息保护规定》、GB/T 35273 修订；
 - 《住房公积金管理条例》已于 2026-08-10 修订，2026-09-20 施行，条号有变动（如罚则改为第三十九、四十条），据国家法律法规数据库核对，写入劳动用工条文样板；
