@@ -1,65 +1,29 @@
 ---
 name: customize
 description: >
-  Update the single China AI governance profile created by cold-start-interview. Does not create a second profile; syncs changes to inventory, registry, playbook, sweep, and matter state when needed.
-argument-hint: "[configuration update request]"
+  局部更新 AI 治理画像：负责人、审批、手续状态、采购底线、允许的用法、输出设置，并列出受影响、要重新看的台账条目。
+argument-hint: "[要更新的内容]"
 ---
 
 # /customize
 
-## Compatibility Notice
-
-This command is not a standalone second profile. It updates the same persistent
-profile and state files used by `/ai-governance-legal:cold-start-interview`.
-
-Profile path:
+改的是 `cold-start-interview` 建的那一份画像，不另建：
 
 `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`
 
-## Updateable Areas
+还没有画像的，建议先用 `/ai-governance-legal:cold-start-interview`；用户只想记一两项的，建一份只含这几项的。
 
-- AI system inventory defaults.
-- Launch gates and China AI red lines.
-- Use-case registry categories: approved, conditional, rejected/watch.
-- Algorithm recommendation filing status.
-- Generative AI service filing/security assessment status.
-- ICP filing, App filing, ICP License, MLPS status.
-- Important data or data export settings.
-- Vendor API, training, retention, deletion, audit, liability, and redline positions.
-- Content safety and deep synthesis marking controls.
-- Owners, approval paths, and non-lawyer gates.
-- Outputs folder and policy sweep settings.
-- Matter workspace settings.
+1. 读画像和有关的台账。
+2. 列出：哪一项、原来、改成什么、影响哪些条目。
+3. 用户确认以后写入。
+4. 受影响的系统、场景、供应商标成要重新看，**不直接改它们的结论。**
 
-## Workflow
+| 改了什么 | 接着看什么 |
+|---|---|
+| 不允许的用法、上线条件 | `use-case-registry.yaml` 里相关的条目 |
+| 采购底线 | 已经审过的合同 |
+| 备案号、许可证、等级保护状态 | `ai-systems.yaml` 里相关的系统 |
+| 换了模型、加了功能、下线 | 做过算法备案的，变更十个工作日、注销二十个工作日；只办过登记的，问属地。用 `/ai-governance-legal:ai-inventory` 记下来 |
+| 自查设置 | 不改上一次自查日期 |
 
-1. Read current profile and relevant state files.
-2. Identify requested changes and affected records.
-3. Preview a change table.
-4. Ask for confirmation before writing.
-5. Write profile updates.
-6. If the update affects existing systems/use cases/vendors/matters, mark them for re-review rather than silently changing their final status.
-
-Affected state examples:
-
-- New launch gate -> update `use-case-registry.yaml` entries to `review_needed`.
-- Vendor redline change -> flag vendor review outputs for re-check.
-- MLPS/ICP status update -> update linked systems in `ai-systems.yaml`.
-- Policy sweep config change -> do not rewrite `Last policy sweep`; run `policy-monitor sweep`.
-
-## Output Format
-
-```markdown
-# AI Governance Profile Update
-
-> **审阅人备注**
-> - **来源：** current profile / user instruction / state files
-> - **读取范围：** [profile and affected state files]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [records requiring re-review]
-> - **时效性：** [filing/status changes needing verification]
-> - **后果性动作：** confirm before writing profile or state changes
-
-| Field | Old value | New value | Affected files | Follow-up |
-|---|---|---|---|---|
-```
+输出：标题、页眉（按 `CLAUDE.md`）；改动表；要重新看的条目；备注放文末。

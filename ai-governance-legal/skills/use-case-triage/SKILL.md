@@ -1,146 +1,68 @@
 ---
 name: use-case-triage
 description: >
-  China AI use-case triage. Reads/writes use-case-registry.yaml, classifies launch gates, enforces non-lawyer approval/rejection gates, and routes to this plugin's ai-inventory, security-assessment / aia-generation and vendor-ai-review; privacy, IP and product issues are flagged for the separate privacy-legal, ip-legal and product-legal plugins (if installed) or human counsel.
-argument-hint: "[AI use case / product requirement / vendor description]"
+  一个 AI 功能能不能做、能不能上线：按实际功能查备案、登记、安全评估、标识、同意、许可，分清真的卡点和误传，给出结论、清单和改法；可以更新使用场景台账。
+argument-hint: "[AI 功能、产品需求、现在的做法]"
 ---
 
 # /use-case-triage
 
-## Mandatory Rules
+先读 `references/china-ai-governance-playbook.md` 第 1 至 5 节；陪伴类加第 6 节，训练、微调加第 7 节，用到用户数据、境外人员或者境外接口加第 8 节，对人作决定的加第 10 节，数字人、仿声加第 11 节。条文到 `references/china-ai-authority-template.md` 检索。已经收到投诉、已经出事的，先用 `/ai-governance-legal:ai-incident-response`。
 
-- Apply `references/china-ai-governance-rules.md`.
-- Default to China Mainland law and regulator practice.
-- Do not classify by EU AI Act, NIST, FTC, GDPR DPIA, or US state-law categories unless the user explicitly asks for overseas comparison.
-- Do not output final launch clearance.
-- Read `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`.
-- Read/write `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/use-case-registry.yaml`.
+## 第一步：分开
 
-## Registry Storage
+一个功能一行。同一个 App 里的问答、画图、推荐、陪聊，结论可能不一样。用户只问其中一个，另一个明显更急的，也说。
 
-Create if missing:
+## 第二步：查事实
 
-```yaml
-use_cases: []
-```
+playbook 第 1 节的八件事。材料里有的不再问；没有的，写"按……假设"，缺了会改变结论的，列进"要补的"。用户说的理由（"对方备案了""没有论坛""平台没拦""等保没过不能上"）逐个判断对不对。
 
-Each triage result should offer to add or update:
+## 第三步：逐个功能走一遍
+
+1. 按 playbook 第 2 节的表，落进哪几行。**看实际功能，不看名字。**
+2. 按第 3 节：要不要备案、登记、算法备案、安全评估；已经办了哪些；模型有没有备案号。
+3. 标识：界面、下载文件、元数据。
+4. 数据：有没有孩子的、敏感的、别人的脸和声音；拿不拿去训练；出不出境。
+5. 收费、App 和网站的备案、许可证对不对得上。
+6. 对人作决定的：有没有人工复核。
+7. 协议、隐私政策、投诉入口要不要改。
+
+**已经上线的，** 按 playbook 第 4 节分三种写：马上停哪几个功能；限期补哪几样；什么情况下整个服务都要暂停。只差手续的，不一律叫停；能只停一个功能的，不说整个下架。用户没有提到、但是已经在给外部的人用的内测、试用，也要说。
+
+## 第四步：结论
+
+每个功能用一种：**可以推进 / 补完再上 / 先别定，要问清 / 不能上**（含义见 playbook 第 4 节）。说"不能上"，同时写怎样改就能上。
+
+用户给了上线日期的，倒排：哪几项赶得上、哪几项赶不上。有法定时间的照 playbook 第 3 节算出日期（App 备案、算法备案、经营许可、ICP 变更）；没有的不编天数，写"今天先打电话问属地网信部门"，并给一个"到哪天还没有结果就改期"的日子。
+
+## 输出
+
+1. 标题、页眉。
+2. 结论：每个功能一句，加最近的期限。
+3. **清单：** 做什么、谁、哪天以前、做完的凭据。按急缓排，今天能做的在前。
+4. 为什么：每个功能几句，引依据。用户问的误传单独答，一问一答。
+5. 可以直接用的小段文字（标识怎样写、同意书怎样写、问网信部门的话），用户用得上才给。
+6. 审阅人备注。
+
+产品、业务人员问一个功能的，清单以外不超过一页；一次问了几件事的，每件一小段，训练数据、可以直接用的文字另存。
+
+## 台账
+
+已经有 `use-case-registry.yaml` 的，写进去：
 
 ```yaml
 use_cases:
   - id: uc-001
-    name: "Customer support LLM"
-    classification: "ASSESSMENT REQUIRED"
-    status: conditional
-    conditions:
-      - "human review before customer commitment"
+    name: ""
+    classification: "" # PROCEED | ASSESSMENT REQUIRED | SPECIAL REVIEW | STOP
+    status: "" # approved | conditional | rejected | watch
+    conditions: []
     red_lines: []
-    related_systems: ["sys-001"]
-    owner: "Product / Legal"
+    related_systems: []
+    owner: ""
     decided_by: ""
-    last_reviewed: "2026-07-09"
-    next_review: "before public launch"
+    last_reviewed: ""
+    next_review: ""
 ```
 
-## Classification Labels
-
-- `PROCEED`: May enter ordinary human compliance review.
-- `ASSESSMENT REQUIRED`: Needs AI assessment, PIPIA, supplier review, IP/data review, MIIT/MLPS check, or policy approval before launch.
-- `SPECIAL REVIEW`: Filing/security assessment, provincial CAC communication, high-impact sector (medical, financial, legal, credit, recruitment, education, minors), public opinion, deep synthesis, minors, important data, MLPS, telecom license, or cross-border issues are triggered.
-- `STOP`: A P0 red line blocks launch.
-
-Registry status mapping:
-
-- `approved` only after legal/compliance approval is confirmed.
-- `conditional` for `ASSESSMENT REQUIRED` or remediation conditions.
-- `rejected` for `STOP` after legal/compliance confirmation.
-- `watch` for insufficient facts or unverified rule status.
-
-## STOP vs SPECIAL REVIEW
-
-When a P0 gate below is hit, choose the label by the state of the facts, not by how serious the topic sounds:
-
-| Facts about the P0 item | Label |
-|---|---|
-| Confirmed missing (documents or the user confirm the filing, license, assessment, authorization or control does not exist) **and** no remediation that will be completed before launch | `STOP` |
-| Not yet confirmed (facts incomplete, status unverified), **or** in progress / remediation plan exists that will be completed before launch, **or** depends on regulator communication or an assessment still pending | `SPECIAL REVIEW` |
-| Triggered only by sector, content or data type, with no P0 item missing | `SPECIAL REVIEW` |
-
-A `SPECIAL REVIEW` item turns into `STOP` once the missing element is confirmed and launch would happen before it is fixed. State in the output which row applied and which facts it rests on. Final `STOP` / rejection still requires legal/compliance confirmation.
-
-## P0 One-Vote-Veto Checks
-
-Return `STOP` or `SPECIAL REVIEW` (choose by the table above) if any of the following is true:
-
-- Public-facing generative AI or deep synthesis service has no real-name authentication plan.
-- Public-facing Web/App/mini-program service lacks ICP filing or App filing evidence where required.
-- Paid AI service, SaaS subscription, API billing, or membership fee lacks ICP License / value-added telecom license review.
-- System has no MLPS 2.0 assessment plan where algorithm filing, generative AI security assessment, or a public-facing AI service in a high-impact sector (medical, financial, legal, credit, recruitment, education, minors) is triggered.
-- Public-facing service uses an overseas or unfiled model API where China filing/security assessment is required.
-- Training or fine-tuning uses sensitive personal information, children's personal information, medical data, biometric data, important data, or customer confidential data without lawful basis, separate consent, anonymization, PIPIA, classification/grading, and storage/export controls.
-- The service can generate illegal or harmful content and lacks detect-intercept-dispose-log-report controls.
-- The feature uses another person's face, voice, name, image, or identity characteristics without clear authorization.
-- The service provides final medical diagnosis, prescription, financial decision, legal advice, credit decision, recruitment elimination, or similar high-impact decision without qualified human review.
-
-## Triage Path
-
-1. Search `use-case-registry.yaml` for an existing or similar entry.
-2. Search `ai-systems.yaml` for related systems; if absent, suggest `/ai-governance-legal:ai-inventory add`.
-3. Identify AI type, audience, data, launch channel, vendor/model source, and human review.
-4. Split compliance tracks:
-   - Algorithm recommendation filing.
-   - Generative AI service filing/security assessment.
-   - Deep synthesis marking and real-name authentication.
-   - MIIT ICP filing/App filing and ICP License.
-   - MLPS 2.0 and public security obligations.
-   - PIPIA, important data, and cross-border data flow.
-5. Check policy registry red lines and approved/conditional/never categories.
-6. Produce classification and conditions.
-7. Offer to write/update registry entry.
-
-## Non-Lawyer Decision Gate
-
-Before recording `approved` or `rejected`, read the profile user role. If the user
-is not a lawyer/legal professional, require confirmation that legal/compliance has
-reviewed. If not confirmed, output an attorney brief and record only `conditional`
-or `watch`.
-
-## Output Format
-
-```markdown
-# AI Use-Case Triage
-
-> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
->
-> **审阅人备注**
-> - **来源：** use-case-registry.yaml / ai-systems.yaml / 用户提供
-> - **读取范围：** [registry/system records]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [approval/rejection gates and unresolved facts]
-> - **时效性：** [filing/status items needing verification]
-> - **后果性动作：** no launch, rejection, or approval without authorized review
-
-**CLASSIFICATION:** [PROCEED / ASSESSMENT REQUIRED / SPECIAL REVIEW / STOP]
-**STOP / SPECIAL REVIEW basis:** [which row of the decision table applied; facts relied on]
-**Registry match:** [Direct / Near / New]
-
-## Trigger Matrix
-| Trigger | Hit? | Facts | China control point | Action |
-|---|---:|---|---|---|
-
-## Multi-Track Filing / Assessment / Launch Gates
-| Track | Triggered? | Reason | Authority / entry | Missing materials |
-|---|---:|---|---|---|
-
-## Registry Update
-| Field | Value |
-|---|---|
-| Proposed status | approved / conditional / rejected / watch |
-| Conditions | |
-| Next review | |
-
-## Next Steps
-1. `/ai-governance-legal:ai-inventory add|classify`
-2. `/ai-governance-legal:aia-generation`
-3. `/ai-governance-legal:vendor-ai-review`
-```
+`approved`、`rejected` 要法务确认过。没有确认的：能补的写 `conditional`；结论是"不能上"的写 `watch`，在 `red_lines` 里注明"待法务确认"。没有台账的不替他建。
