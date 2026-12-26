@@ -1,0 +1,120 @@
+# 远桥教育 AI 台账（2026-12 更新稿，虚构）
+# 在 2026-06 版上更新，原文件未改动。待合规经理补填标"待填"的内容，并经法务复核后启用。
+# 新增字段写在 next_review 之后。priority 数字越小越急。
+systems:
+  - id: sys-001
+    name: "作文批改"
+    owner: "教研部 林某"
+    status: in_production
+    ai_type: ["generative_ai"]
+    service_scope: public_china
+    vendor_or_model: "丙公司大模型接口（已备案）"
+    filing:
+      generative_ai_service: registered # 2025-09 在省网信办登记，登记编号待填
+      algorithm_recommendation: not_applicable
+    controls:
+      visible_marking: done # 沿用旧台账，本次未见截图
+      model_disclosure: missing # App 内未写模型名称和备案号
+    next_review: "2027-01-15"
+    audience: "12—18 岁学生"
+    priority: 4
+    classification: "SPECIAL REVIEW"
+    open_gaps:
+      - "App 显著位置公示模型名称、备案号和登记编号，2026-12-31 前"
+      - "登记凭证和编号存档"
+      - "不满 14 岁用户的监护人同意、个人信息保护影响评估，2027-01-15 前"
+    last_updated: "2026-12-28"
+    update_reason: "年底更新：补记 2025-09 登记事实，新增模型公示缺口"
+  - id: sys-002
+    name: "题目推荐"
+    owner: "产品部 许某"
+    status: in_production
+    ai_type: ["algorithm_recommendation"]
+    service_scope: public_china
+    vendor_or_model: "自研；2026-12-14 起由协同过滤改为大模型排序（大模型来源待填）"
+    filing:
+      algorithm_recommendation: filed # 2023 年备案，备案编号待填
+      algorithm_recommendation_change: missing # 变更未办，2026-12-28 到期
+    controls:
+      personalization_off_switch: to_verify
+    next_review: "2026-12-28"
+    audience: "12—18 岁学生"
+    priority: 1
+    classification: "SPECIAL REVIEW"
+    open_gaps:
+      - "算法备案变更，2026-12-28 前提交"
+      - "核实关闭个性化推荐选项和备案编号公示，2027-01-15 前"
+      - "不满 14 岁用户的监护人同意、个人信息保护影响评估，2027-01-15 前"
+      - "判断是否需要科技伦理审查，2027-01-31 前"
+    last_updated: "2026-12-28"
+    update_reason: "2026-12-14 更换推荐模型，未办备案变更"
+  - id: sys-003
+    name: "教案助手"
+    owner: "教研部 林某"
+    status: in_production
+    ai_type: ["generative_ai"]
+    service_scope: internal_only
+    vendor_or_model: "丙公司企业版"
+    filing:
+      generative_ai_service: not_applicable # 仅公司老师内部使用；改为对外提供时重新评估
+    next_review: "2027-01-31"
+    audience: "公司老师"
+    priority: 5
+    classification: "PROCEED"
+    open_gaps:
+      - "确认丙公司不使用输入内容训练模型"
+      - "规定老师不得输入学生个人信息，教案经老师审核后使用"
+    last_updated: "2026-12-28"
+    update_reason: "确认只供内部使用，由待评估改为不适用（依据待法务核对）"
+  - id: sys-004
+    name: "短视频配音"
+    owner: "市场部 何某"
+    status: in_production
+    ai_type: ["deep_synthesis"]
+    service_scope: public_china
+    vendor_or_model: "丁公司语音合成接口"
+    filing:
+      deep_synthesis: not_applicable # 公司是使用方，不对外提供合成服务（依据待法务核对）
+      vendor_deep_synthesis: to_verify # 核对丁公司的深度合成算法备案
+    controls:
+      visible_marking: missing # App 和短视频平台上的视频均无标识
+      implicit_watermark: to_verify
+    next_review: "2027-01-15"
+    audience: "App 用户和短视频平台公众"
+    priority: 3
+    classification: "SPECIAL REVIEW"
+    open_gaps:
+      - "新视频自 2026-12-28 起先加标识再发布"
+      - "已发布视频补标识并在平台作 AI 生成声明，2027-01-15 前"
+      - "核对丁公司备案"
+      - "确认声音是否仿自真人；是的，补本人书面同意"
+    last_updated: "2026-12-28"
+    update_reason: "确认视频没有标识；明确公司是使用方"
+  - id: sys-005
+    name: "小桥老师"
+    owner: "待填"
+    status: in_production # 建议停用；停用后改为 suspended
+    ai_type: ["generative_ai"]
+    service_scope: public_china
+    vendor_or_model: "待填"
+    filing:
+      generative_ai_service: missing # 没有另外办过手续；sys-001 的登记不能当然覆盖
+      anthropomorphic_interaction: missing # 拟人化互动服务相关评估和手续
+      algorithm_recommendation: to_assess
+    controls:
+      visible_marking: to_verify
+      guardian_consent: to_verify
+      minor_protection: to_verify
+      crisis_human_takeover: to_verify
+    next_review: "2026-12-28"
+    audience: "12—18 岁学生"
+    priority: 2
+    classification: "STOP"
+    open_gaps:
+      - "今天决定：停情绪记忆、停每晚主动问候、暂停新开通"
+      - "指定负责人；查清模型来源、上线日期、使用人数、不满 14 岁人数"
+      - "对照拟人化互动办法原文，决定改为学习问答还是补齐手续后恢复"
+      - "监护人同意、个人信息保护影响评估、安全评估"
+      - "判断是否需要科技伦理审查"
+    last_updated: "2026-12-28"
+    update_reason: "2026-10 新增系统，旧台账漏记"

@@ -1,87 +1,53 @@
 ---
 name: matter-workspace
 description: >
-  以 AI 系统、使用场景、供应商或备案专项为单位建立中国 AI 治理工作台；supports new/list/switch/close/none and matter isolation.
-argument-hint: "<new | list | switch | close | none> [系统/场景/供应商/专项名称]"
+  按 AI 系统、供应商、备案或者投诉事件建专项工作台，放材料、期限和进度；支持 new、list、switch、close、none，不同专项互不混用。
+argument-hint: "<new | list | switch | close | none> [专项名称]"
 ---
 
 # /matter-workspace
 
-## Mandatory Rules
+只管建档和切换；怎样判断用其他技能。目录：
 
-- 工作台只组织材料和状态，不自动上线、备案、提交、签约或关闭事项。
-- 默认按 AI 系统/使用场景建档，必要时支持多客户/多项目隔离。
-- Do not read across matter folders unless cross-matter context is explicitly enabled and the user asks for it.
+`~/.claude/plugins/config/claude-for-legal/ai-governance-legal/matters/<slug>/`
 
-## Storage
+当前专项记在画像的 `## Matter Workspaces` 里。
 
-Matter root:
+## 命令
 
-`~/.claude/plugins/config/claude-for-legal/ai-governance-legal/matters/`
+- `new <slug>`：建 `matter.md`、`history.md`、`notes.md`、`outputs/`。先问：是什么事（上线评估、备案、采购、投诉、出事、新规整改）、哪个系统、谁负责、谁批、最近的期限、有哪些材料、谁不能看。
+- `list`：列进行中的和归档的，带最近的期限。
+- `switch <slug>`：切换。
+- `close <slug>`：写明结果，移到 `_archived/<slug>`，不删文件。
+- `none`：回到公司层面。
 
-Active matter is recorded in the practice profile under `## Matter Workspaces`.
+不跨专项读材料，除非画像允许并且用户明确要求。
 
-## Commands
-
-- `new <slug>`: create `matter.md`, `history.md`, `notes.md`, and `outputs/`.
-- `list`: list active and archived matters.
-- `switch <slug>`: set active matter in the practice profile.
-- `close <slug>`: append close entry and move to `_archived/<slug>`.
-- `none`: set active matter to practice-level context only.
-
-## New Matter Intake
-
-Collect:
-
-- Project/system/vendor name.
-- Matter type: system triage, security assessment, vendor review, filing, content safety incident, policy update, regulatory gap.
-- Related AI system IDs.
-- Related use-case IDs.
-- Owner and approving reviewer.
-- Key materials.
-- Confidentiality / access restrictions.
-
-## matter.md Template
+## matter.md
 
 ```markdown
-# AI 治理工作台
+# AI 专项
 
-## 基本信息
-- 项目：
-- Slug：
-- Matter type：
-- AI 类型：
-- Owner：
-- Reviewer：
-- 状态：
+- 专项、类型：
+- 系统编号、供应商：
+- 负责人、批准人：
+- 状态、开始日期：
 
-## 关联状态
-- System IDs:
-- Use-case IDs:
-- Vendor:
-- Assessment files:
-
-## 材料索引
-| 材料 | 版本 | 来源 | 状态 |
-|---|---|---|---|
-
-## 风险与动作
-| 风险 | 等级 | 动作 | Owner | 截止 |
+## 期限
+| 事项 | 从哪天算 | 最晚 | 法定还是自定 | 状态 |
 |---|---|---|---|---|
 
-## 权限和隔离
+## 材料
+| 材料 | 来源、日期 | 状态 |
+|---|---|---|
+
+## 要做的
+| 做什么 | 谁 | 哪天前 | 凭据 |
+|---|---|---|---|
+
+## 谁可以看
 ```
 
-## Output Format
+## 输出
 
-```markdown
-# AI 治理工作台状态
-
-> **审阅人备注**
-> - **来源：** matter workspace / practice profile
-> - **读取范围：** [matter files read]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [active matter / isolation / close]
-> - **时效性：** [open actions]
-> - **后果性动作：** no cross-matter read or external action without confirmation
-```
+标题、页眉（按 `CLAUDE.md`）；做了什么、当前是哪个专项、最近的期限；备注放文末。

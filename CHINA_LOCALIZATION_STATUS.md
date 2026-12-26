@@ -9,7 +9,7 @@
 - Marketplace 改为 `claude-for-legal-cn`，默认插件清单移除仅面向境外法研究的第三方插件。
 - 12 个一线插件的 `plugin.json` 和 marketplace 展示名/描述改为中国法律实务语境。
 - 12 个一线插件的 `CLAUDE.md` 注入“中国法律本地化规则”，默认法域为中华人民共和国大陆地区法律。
-- 当前 12 个根模块共有 167 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 174（2026-12-25 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）、`regulatory-legal/enforcement-response`（2026-12-25）。
+- 当前 12 个根模块共有 168 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 175（2026-12-26 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）、`regulatory-legal/enforcement-response`（2026-12-25）、`ai-governance-legal/ai-incident-response`（2026-12-26）。
 - 保留并接入 `references/china-legal-standards.md` 作为全局中国法引用、来源、审阅和争议解决规范。
 - 12 个第一方插件均位于根目录并进入默认 Marketplace；不存在 10+2 或教育/公益模块降权。
 - 12 个根模块 `.mcp.json` 不声明任何连接器（2026-12-09，测试报告 S2）；法律数据库由使用者本机接入授权 MCP（CONNECTORS.md 第七节），仓库内 `legal-data` 为可选自部署样例。
@@ -44,7 +44,7 @@
 | `litigation-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国民商事诉讼/仲裁下管辖、时效、证据交换、调查令、财产/证据/行为保全、举证期限、庭审质证、律师函、案件汇报、执行和外部律师协作主线改造 | 已完成 |
 | `ip-legal` | **PHASE 1 + 1.5 VALID**：中国知识产权主线及权利组合/FTO/商业秘密/维权事项的本地隔离 lifecycle 已完成 | 已完成/Active |
 | `product-legal` | **PHASE 1 + 1.5 VALID**：中国产品审查、本地 matter lifecycle、launch tracker 和人工 review queue 已完成；外部自动监控仍为 Phase 2 | 已完成/Active |
-| `ai-governance-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国 AI 治理主线改造，覆盖生成式 AI、算法推荐、深度合成、公众服务、备案/安全评估触发、内容安全、训练数据合法性、个人信息/PIPIA、供应商禁训/留存/跨境、企业 AI 使用制度和 AI 系统台账 | 已完成 |
+| `ai-governance-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国 AI 治理主线改造，覆盖生成式 AI、算法推荐、深度合成、公众服务、备案/安全评估触发、内容安全、训练数据合法性、个人信息/PIPIA、供应商禁训/留存/跨境、企业 AI 使用制度和 AI 系统台账；2026-12-26 两轮测试后重写，规则改为 `china-ai-governance-playbook.md` 和条文样板，新增 `ai-incident-response` | 已完成 |
 | `commercial-legal` | **PHASE 1 + 1.5 VALID**：中国商事合同主线、本地 matter lifecycle、deviation log、proposal threshold、renewal history 和去重已完成；外部系统连接器仍为 Phase 2 | 已完成/Active |
 | `regulatory-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国监管合规主线改造，覆盖国家法律法规数据库、中国人大、国务院、部委、地方政府、规范性文件、监管问答、征求意见稿、执法案例、政策差异分析、整改台账和制度修订；2026-12-25 加行政检查、责令改正、处罚应对和通用条文样板 | 已完成 |
 | `law-student` | **PHASE 1 BASELINE COMPLETE**：根级法考、请求权基础、法条体系、案例研习和法律写作训练 | 已完成 |
@@ -100,7 +100,7 @@
 
 ## 2026-06-26 ai-governance-legal 更新
 
-- `ai-governance-legal` Phase 1 深改完成：重写插件级 `CLAUDE.md`、`README.md`、`currency-watch.md`，新增 `references/china-ai-governance-rules.md` 与 `references/test-cases-cn.md`。
+- `ai-governance-legal` Phase 1 深改完成：重写插件级 `CLAUDE.md`、`README.md`、`currency-watch.md`，新增 `references/china-ai-governance-rules.md`（2026-12-26 已由 `china-ai-governance-playbook.md` 和 `china-ai-authority-template.md` 取代）与 `references/test-cases-cn.md`。
 - 已重写 `cold-start-interview`、`ai-inventory`、`use-case-triage`、`aia-generation`、`vendor-ai-review`、`policy-starter`、`reg-gap-analysis`、`policy-monitor`、`matter-workspace`、`customize`。
 - 默认框架已从境外 AI 治理框架和美国州法切换为中国生成式 AI、算法推荐、深度合成、PIPL/DSL/CSL、备案/安全评估、内容安全、供应商禁训/留存/跨境和企业 AI 使用制度。
 - 残留扫描已清除核心美国法/普通法污染词，JSON 与技能 frontmatter 验证通过。

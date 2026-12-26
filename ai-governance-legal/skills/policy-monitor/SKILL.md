@@ -1,95 +1,39 @@
 ---
 name: policy-monitor
 description: >
-  Stateful AI policy drift monitor. Sweeps output folders, inventory, registry, vendor reviews, and policy commitments; records Last policy sweep and gaps_found only after human acknowledgment.
-argument-hint: "[sweep | acknowledge | direct-query | policy/台账/日志/供应商协议/新使用场景]"
+  AI 制度和实际做法的定期自查：对照公司规定、系统台账、使用场景、供应商合同和现行规定，列出走样的地方；用户确认看过以后才更新自查日期。
+argument-hint: "[sweep | acknowledge | 一个具体做法或者问题]"
 ---
 
 # /policy-monitor
 
-## Goal
+先读 `references/china-ai-governance-playbook.md` 第 2、3、14、16 节；查出哪一类问题，再读对应的一节（标识第 5 节，员工贴信息、泄露第 12 节，定价、打分第 10 节，供应商第 9 节）。
 
-Detect drift between:
+读：画像、`ai-systems.yaml`、`use-case-registry.yaml`、`vendor-ai-playbook.yaml`、`policy-sweep-log.yaml`、设定的输出文件夹、公司的 AI 使用规定。缺哪一样写明，用有的做。
 
-- AI use policy and actual AI use.
-- Use-case registry and new triage/assessment outputs.
-- AI system inventory and launch/filling evidence.
-- Vendor playbook and accepted vendor terms.
-- New China AI regulatory requirements and internal controls.
+## 三种用法
 
-## State
+- `sweep`：上一次确认以后新增的评估、合同、场景、系统改动，和规定、台账逐项比。
+- 问一个具体做法：只比这一件，不改自查日期。
+- `acknowledge`：用户说看过了，才写 `Last policy sweep`、`gaps_found`，并在 `policy-sweep-log.yaml` 加一条。
 
-Read:
+## 重点看
 
-- `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`
-- outputs folder path
-- `ai-systems.yaml`
-- `use-case-registry.yaml`
-- `vendor-ai-playbook.yaml`
-- `policy-sweep-log.yaml`
+1. **悄悄变了的：** 换模型、加功能、开放给新的人群、供应商改条款，没有重新评估；原来内部用、现在给外部的人用；改用来定价、打分；**下线的**有没有注销。算法备案的变更、注销期限过了没有，写出最晚哪一天。
+2. 规定写了没有做：审批单、签收、标识、人工复核、删除证明。
+3. 实际在用、台账没有的工具（员工自己注册的）。
+4. 供应商：约定不训练、境内存放，现在的条款还是不是这样。
+5. 规定没有跟上新规（对照 `references/currency-watch.md`）。
 
-Update `Last policy sweep` and `gaps_found` only after the user confirms results were reviewed/acknowledged.
+## 分四类
 
-## Modes
+- **改做法：** 实际做法违反法律、公司规定或者合同。
+- **改规定：** 规定写了，但是做不到、太晚、和现行规定不合。
+- **补规定：** 规定没有写到。
+- **待查：** 事实不清。
 
-### `sweep`
+用户问"改制度还是照着做"的，答：**先照现行规定做，同时改；** 不用改规定盖过已经发生的事，不补签以前的审查记录，新条文只管以后。
 
-1. Read last acknowledged sweep date.
-2. Scan configured outputs folder for new triage, assessment, vendor review, policy, and matter outputs.
-3. Extract approved/conditional/rejected use cases, open remediation, accepted vendor deviations, and new public-service launch facts.
-4. Compare against AI policy commitments, registry, inventory, and vendor playbook.
-5. Output REQUIRED / ADVISABLE / WATCH gaps.
-6. Do not update profile until acknowledgment.
+## 输出
 
-### `direct-query`
-
-If outputs folder is not configured, compare the provided practice or policy issue against profile, registry, and inventory. Do not update `Last policy sweep`.
-
-### `acknowledge`
-
-After user says results are reviewed, update:
-
-- `Last policy sweep: [date]`
-- `gaps_found: [N REQUIRED + ADVISABLE]`
-- append an entry to `policy-sweep-log.yaml`
-
-## Gap Types
-
-- `REQUIRED`: actual practice conflicts with policy, registry, China launch gate, or vendor standard.
-- `ADVISABLE`: policy is silent or should be clarified.
-- `WATCH`: facts/rule status are unverified or future-triggered.
-
-## Output Format
-
-```markdown
-# AI 治理一致性监控
-
-> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
->
-> **审阅人备注**
-> - **来源：** outputs folder / profile / inventory / registry / vendor playbook
-> - **读取范围：** [files and state records]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [required/advisable/watch]
-> - **时效性：** [rules and filings needing verification]
-> - **后果性动作：** profile sweep status updates only after acknowledgment
-
-## 漂移发现
-| 类型 | 政策/承诺 | 实际情况 | 缺口 | 动作 |
-|---|---|---|---|---|
-
-## Registry Sync
-| Use case | Current registry | Finding | Suggested update |
-|---|---|---|---|
-
-## Inventory Sync
-| System | Current status | Finding | Suggested update |
-|---|---|---|---|
-
-## Sweep State
-| Field | Value |
-|---|---|
-| Last acknowledged sweep | |
-| gaps_found | |
-| Update now? | wait for acknowledgment |
-```
+标题、页眉；最急的几件；表（类别、规定怎么说、实际怎样、差在哪里、谁、哪天前）；台账建议改哪几条，用户带了台账的另存一份更新稿；给领导的报告单独成文，两页左右；"要不要把今天记成自查日期"；审阅人备注。没有发现问题的写没有，不凑。

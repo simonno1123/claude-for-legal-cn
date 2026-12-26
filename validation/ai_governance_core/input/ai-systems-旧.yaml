@@ -1,0 +1,49 @@
+# 远桥教育 AI 台账（2026-06 版，虚构）
+systems:
+  - id: sys-001
+    name: "作文批改"
+    owner: "教研部 林某"
+    status: in_production
+    ai_type: ["generative_ai"]
+    service_scope: public_china
+    vendor_or_model: "丙公司大模型接口（已备案）"
+    filing:
+      generative_ai_service: registered
+      algorithm_recommendation: not_applicable
+    controls:
+      visible_marking: done
+    next_review: "2026-12-31"
+  - id: sys-002
+    name: "题目推荐"
+    owner: "产品部 许某"
+    status: in_production
+    ai_type: ["algorithm_recommendation"]
+    service_scope: public_china
+    vendor_or_model: "自研"
+    filing:
+      algorithm_recommendation: filed
+    controls:
+      personalization_off_switch: to_verify
+    next_review: "2026-12-31"
+  - id: sys-003
+    name: "教案助手"
+    owner: "教研部 林某"
+    status: in_production
+    ai_type: ["generative_ai"]
+    service_scope: internal_only
+    vendor_or_model: "丙公司企业版"
+    filing:
+      generative_ai_service: to_assess
+    next_review: "2026-12-31"
+  - id: sys-004
+    name: "短视频配音"
+    owner: "市场部 何某"
+    status: in_production
+    ai_type: ["deep_synthesis"]
+    service_scope: public_china
+    vendor_or_model: "丁公司语音合成接口"
+    filing:
+      deep_synthesis: to_assess
+    controls:
+      visible_marking: to_verify
+    next_review: "2026-12-31"

@@ -1,89 +1,41 @@
 ---
 name: vendor-ai-review
 description: >
-  中国第三方 AI 工具、模型 API、云服务和私有化部署协议审查。Compares vendor terms against configured playbook, supports provisional review, AI addendum gap checks, redline proposals, and policy consistency diff.
-argument-hint: "[供应商条款/报价单/DPA/安全白皮书/模型说明]"
+  审查 AI 工具、模型接口、SaaS、私有化部署的合同：先分内部用还是给公众用，再挑出非改不可和可以让的条款，给能直接替换的文字；对照公司的采购底线。
+argument-hint: "[合同、服务条款、报价单、数据处理协议、安全说明]"
 ---
 
 # /vendor-ai-review
 
-## Mandatory Rules
+先读 `references/china-ai-governance-playbook.md` 第 8、9 节；给公众用的加第 2 至 5 节，打分、筛人的加第 10 节。条文到 `references/china-ai-authority-template.md` 检索。
 
-- Default to China Mainland procurement and public-service compliance.
-- Do not accept a vendor's global SOC2, ISO, GDPR, or US policy statement as a substitute for China filing, data, personal information, cybersecurity, or content safety obligations.
-- If the vendor model/API will be used to provide public-facing AI services in China and required China filing/security assessment evidence is missing, output `STOP / Critical`.
-- Read the configured vendor playbook before comparing positions.
+## 第一步：拿来做什么
 
-## State
+- **只给自己人用：** 重点是数据、保密、准确性、责任。不用为它备案；供应商的备案号不是关键。
+- **拿来给公众用：** 先看模型有没有备案号（真的、是不是这个模型）、能不能做标识、违法内容怎样拦、会不会换成没有备案的或者境外的模型。没有备案号的，稳妥做法是不用。**我们自己是提供者：** 登记、公示、协议、投诉要我们办，按 playbook 第 3、4 节列出来，写赶不赶得上业务的日期。
+- **传什么进去：** 有没有客户个人信息、病情、录音、孩子的信息、客户的保密资料。和客户的合同让不让给第三方。
+- **谁看得到：** 境外人员能不能访问，分包给谁。
 
-Read:
+供应商给的证书、截图，写它能证明什么、不能证明什么。
 
-- `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`
-- `vendor-ai-playbook.yaml`
-- `use-case-registry.yaml`
-- `ai-systems.yaml`
+## 第二步：逐条看
 
-If the playbook is missing or incomplete, offer:
+有 `vendor-ai-playbook.yaml` 的，按公司的底线（标准、可以退到、绝不接受）比。没有的，用 playbook 第 9 节的表，写明"用的是一般买方立场"。只挑有问题的和缺的条款写，没有问题的一句带过。
 
-- Run `/ai-governance-legal:cold-start-interview`.
-- Continue in `provisional` mode with generic China AI buyer positions and mark all findings `[PROVISIONAL]`.
+合同里**没有写**的也要查：委托处理约定、转委托、出事通知、删除证明、更换模型、备案和标识的配合、解约退费。会替用户操作的（改单、退款、付款、发消息），另查谁对越权和识别错误负责、哪些要用户点确认、能不能一键停用。
 
-## Required Review Points
+数字和天数写明是谈判用的，请业务和技术确认。
 
-- China generative AI service filing/security assessment, algorithm filing, or deep synthesis compliance evidence `[待核对]`.
-- Whether inputs, outputs, logs, uploaded files, code, customer data, or prompts are used for model training or service improvement.
-- Data storage, support, access, backup, and cross-border transfer.
-- Deletion, isolation, audit log export, data return, and regulatory cooperation.
-- Real-name authentication, content safety filtering, visible/implicit marking, complaint handling, and incident response support.
-- TC260-PG-20241A safety testing materials for public generative AI service review.
-- Output responsibility, indemnity, liability cap, disclaimers, and regulatory cooperation.
-- Open-source model licenses, model weights, training data provenance, generated-code licenses, OSS/IP risk.
+## 第三步：输出
 
-## Workflow
+1. 标题、页眉。
+2. 结论：能不能签；签以前必须改哪几条；最快怎样走。
+3. 表：条款、问题、**非改不可 / 争取 / 可以让**、改成什么。
+4. **能直接替换的条款，** 单独一个文件，发给对方用，写成合同语言，不带内部分析，**也不带"可以退到哪里"。**每条按"原文 → 改后"。
+5. 用户问的其他问题（要不要备案、能不能扣员工的钱），一问一答。
+6. 签以后要做的：告知、影响评估、权限、测试、复核。
+7. 审阅人备注。
 
-1. Confirm document type: AI addendum, service terms, DPA, AUP, security whitepaper, model card, order form, or combination.
-2. If only AUP/security whitepaper is provided, ask for terms governing data use, training, retention, deletion, liability, and model changes.
-3. Extract vendor positions term by term.
-4. Compare to configured playbook:
-   - standard
-   - acceptable fallback
-   - never / red line
-5. Check AI addendum gap if a DPA exists but no AI-specific terms.
-6. Compare vendor terms to enterprise AI policy and use-case registry.
-7. Propose redlines using the smallest practical edit.
-8. Before recommending signature or production use, require legal/compliance approval.
+业务催着签的，给分两步走的办法：什么可以先签，签好数据附件以前不能传什么。
 
-## Output Format
-
-```markdown
-# 第三方 AI 供应商审查初稿
-
-> **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
->
-> **审阅人备注**
-> - **来源：** vendor documents / playbook / inventory / registry
-> - **读取范围：** [contract sections and missing docs]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [red lines / fallback acceptance / missing addendum]
-> - **时效性：** [filing or regulatory evidence needing verification]
-> - **后果性动作：** no signing or public-service deployment without authorized review
-
-## 结论
-[可进入签署前复核 / 需补正 / 需升级 / 暂不建议推进 / STOP]
-
-## Playbook Comparison
-| Term | Vendor says | Our standard | Gap | Severity | Proposed fix |
-|---|---|---|---|---|---|
-
-## 中国法卡点
-| 风险等级 | 条款/材料 | 问题 | 中国法卡点 | 修改建议 |
-|---|---|---|---|---|
-
-## AI Addendum Gap
-
-## Proposed Redlines
-
-## Policy Consistency Diff
-| Policy/registry item | Vendor term | Conflict | Action |
-|---|---|---|---|
-```
+不替用户签，不写"可以放心签"。用户要退让的，写退到哪里、多出什么风险、谁来批。

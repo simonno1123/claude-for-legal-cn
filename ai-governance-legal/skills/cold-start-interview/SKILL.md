@@ -1,132 +1,62 @@
 ---
 name: cold-start-interview
 description: >
-  Single entry for China AI governance profile setup and customization. Writes the persistent profile, initializes inventory/registry/playbook state files, supports --redo and --check-integrations, and learns from seed documents.
-argument-hint: "[--redo | --check-integrations | --full | enterprise / product / AI system description]"
+  建立 AI 治理画像：公司做什么、有哪些 AI 系统、给谁用、手续办到哪里、谁审批、采购底线；可以从现有制度和材料里学；初始化台账文件。
+argument-hint: "[--redo | --check-integrations | --full | 公司、产品、系统说明]"
 ---
 
 # /cold-start-interview
 
-## Mandatory Rules
+写入 `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`，只有这一份画像；`customize` 改的也是它。已有的台账文件不覆盖，除非用户明确要求。
 
-- Default to China Mainland AI, data, personal information, telecom/app, cybersecurity, and content-safety rules.
-- Do not ask EU AI Act, NIST, FTC, GDPR DPIA, or US state-law questions as default configuration fields.
-- Write and update one profile only: `~/.claude/plugins/config/claude-for-legal/ai-governance-legal/CLAUDE.md`.
-- Create parent directories as needed.
-- `customize` updates this same profile; it must not create a second profile.
-- Do not overwrite existing `ai-systems.yaml`, `use-case-registry.yaml`, `vendor-ai-playbook.yaml`, or `policy-sweep-log.yaml` unless the user explicitly confirms.
+## 用法
 
-## Modes
+- 默认、`--full`：完整访谈。已有画像、里面还有 `[PLACEHOLDER]` 或 `[PENDING]` 的，问要不要接着填；填完了的，问是不是更新。
+- `--redo`：重做一段或者全部，不动台账；改了负责人、底线、允许的用法，列出受影响的条目。
+- `--check-integrations`：看本次有哪些法律数据库、文档连接可以用。**真的调用成功才写"已连接"；** 配置了没有试的写"已配置未核验"；没有的，写用官方网站和用户提供的文件。商业数据库的结果按 `references/legal-source-rules.md` 标层级和日期。
 
-### `--check-integrations`
+## 先要材料
 
-1. Inspect which authorized legal-database MCPs and document connectors are available in the current session ; the plugin declares no connectors by default. Results from such MCPs are tier-4 (commercial) material: label the service name and retrieval date, record them as `待核对` until a qualified reviewer confirms, and do not treat them as replacing official sources.
-2. Mark an integration as `已连接` only if a real tool call succeeds in the current session.
-3. If a connector is declared but untested, mark `已配置未核验`.
-4. If unavailable, document fallback: user-provided files, local paths, and manual official-source verification.
-5. Update `## 可用集成` in the persistent profile.
+AI 使用规定、系统清单、以前的评估和备案材料、供应商合同、隐私政策和用户协议、投诉和出事记录。看过的记：文件、日期、用在画像哪一段。能从材料里看出来的不再问。
 
-### `--redo`
+## 问什么
 
-Redo one section or the full profile. Preserve existing state files. If the user changes owners, thresholds, approved use categories, or vendor positions, flag affected inventory and registry records for re-review.
+一次问三四个，先问会改变结论的：
 
-### Default / `--full`
+1. 公司做什么、在哪里注册；有没有对公众的 AI 产品。
+2. 现在用了哪些 AI：做什么、给谁用、模型哪里来、备案号；有没有陪伴、推荐、改脸仿声、打分的功能。
+3. 用户里有没有未成年人；大概多少用户、多少月活。
+4. 办过哪些手续：生成式备案、登记、算法备案、安全评估、App 备案、经营许可；编号和日期。
+5. 数据：有没有客户个人信息、敏感信息、客户的保密资料；境外有没有人能看到。
+6. 员工在用什么工具；有没有规定；出过什么事。
+7. 谁批准上线、采购、对外答复；出事找谁。
+8. 采购底线：哪些绝不接受，哪些可以让。
+9. 以后的结果存在哪个文件夹；要不要台账、专项工作台。
 
-Run the full setup. If an existing profile contains `[PLACEHOLDER]` or `[PENDING]`, offer resume. If populated, ask whether to update instead of replacing.
+不知道的写 `[PENDING]`，接着往下。
 
-## Seed Documents To Learn From
-
-Ask for paths, uploads, or pasted content for:
-
-- AI use policy or acceptable-use policy.
-- Existing AI system inventory or approved tool list.
-- Prior China AI compliance assessment, safety assessment, PIPIA, or launch review.
-- Vendor AI agreement, model API terms, DPA, security whitepaper, or procurement checklist.
-- Content safety, MLPS, ICP/App filing, real-name authentication, complaint handling, and incident response materials.
-- Public commitments, product notices, user agreements, privacy notices, and model/service descriptions.
-
-For every seed document, record: location, date reviewed, owner, and what profile section it informed.
-
-## Interview Dimensions
-
-1. Enterprise profile: entity, industry, registered location, operating regions, public-facing products, paid services.
-2. AI role: self-developed model, application service provider, third-party tool buyer, internal user, technical support provider.
-3. AI type: generative AI, algorithm recommendation, deep synthesis, intelligent customer service, recruiting screening, risk scoring, code generation, office assistant.
-4. Launch channel: internal tool, website, App, mini-program, SaaS/API, embedded product, offline deployment.
-5. Infrastructure prerequisites: ICP filing, App filing, ICP License/value-added telecom license, MLPS 2.0 level/report status.
-6. Data source: training data, fine-tuning data, user input, customer data, employee data, personal information, sensitive personal information, important data, trade secrets, copyrighted content.
-7. Data export: overseas model API, overseas support, overseas storage, group HQ analytics, PI export count since Jan 1, sensitive PI count, important data status.
-8. Regulatory triggers: public service, public opinion/social mobilization, minors, medical, financial, education, recruiting, legal, credit, consumer compensation.
-9. Vendor: model API, cloud service, private deployment, open-source model, training/retention/export/deletion/audit clauses.
-10. Controls: AI-use policy, prohibited uses, approval flow, human review, log retention, incident response, complaints, real-name authentication, visible marking, implicit watermark.
-
-## Persistent Profile Structure
-
-Write:
+## 画像结构
 
 ```markdown
-# AI Governance Practice Profile - China Mainland
+# AI 治理画像
 
-## Enterprise Profile
-## AI Governance Team And Owners
-## Available Integrations
-## AI System Inventory Location
-Inventory file: ~/.claude/plugins/config/claude-for-legal/ai-governance-legal/ai-systems.yaml
-## Use Case Registry
-Registry file: ~/.claude/plugins/config/claude-for-legal/ai-governance-legal/use-case-registry.yaml
-## China AI Launch Gates
-## Impact Assessment House Style
-## Vendor AI Governance Playbook
-## AI Policy Commitments
-## Outputs And Policy Sweep
-Outputs folder:
+## 公司和业务
+## 负责人和审批
+## 可用集成
+## AI 系统（台账位置）
+## 使用场景（允许、有条件、不允许）
+## 已办手续
+## 采购底线
+## AI 使用规定的要点
+## 输出文件夹和自查
 Last policy sweep:
 gaps_found:
-## Seed Documents
+## 看过的材料
 ## Matter Workspaces
 ```
 
-Initialize missing state files:
+没有的状态文件建空的：`ai-systems.yaml`（`systems: []`）、`use-case-registry.yaml`（`use_cases: []`）、`vendor-ai-playbook.yaml`（`vendor_positions: []`）、`policy-sweep-log.yaml`（`sweeps: []`）。
 
-```yaml
-systems: []
-```
+## 结束时
 
-```yaml
-use_cases: []
-```
-
-```yaml
-vendor_positions: []
-```
-
-```yaml
-sweeps: []
-```
-
-## Output Format
-
-```markdown
-# China AI Governance Profile
-
-> **审阅人备注**
-> - **来源：** 用户提供 / 企业制度库 / 官方来源 - 待核对
-> - **读取范围：** [seed documents and config sections]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [PENDING items]
-> - **时效性：** [rules or practices needing verification]
-> - **后果性动作：** first live use should confirm inventory, registry, and launch gates
-
-## Enterprise And Role
-...
-
-## State Files Initialized
-| File | Status | Notes |
-|---|---|---|
-
-## Next Steps
-1. `/ai-governance-legal:ai-inventory`
-2. `/ai-governance-legal:use-case-triage`
-3. `/ai-governance-legal:aia-generation`
-4. `/ai-governance-legal:vendor-ai-review`
-```
+给用户看：画像要点、建了哪些文件、还缺什么；**访谈里发现正在违规或者快到期的，放在最前面说**；建议下一步用哪一个技能。
