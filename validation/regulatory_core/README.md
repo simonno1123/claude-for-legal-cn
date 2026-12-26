@@ -112,7 +112,7 @@
 
 - 新增 `references/china-regulatory-authority-template.md`（条文样板）和 `references/china-regulatory-playbook.md`（判断要点）。
 - 新增技能 `enforcement-response`。
-- 重写 `policy-diff`、`policy-redraft`、`comments`、`gaps`、`gap-surfacer`、`reg-feed-watcher`、`CLAUDE.md` 输出部分、`README.md`、agent；回归用例改为中文，第二轮以后加到 63 个。
+- 重写 `policy-diff`、`policy-redraft`、`comments`、`gaps`、`gap-surfacer`、`reg-feed-watcher`、`CLAUDE.md` 输出部分、`README.md`、agent；回归用例改为中文，第二轮以后加到 64 个。
 
 ## 第二轮基准（换新材料，运行前写好）
 
