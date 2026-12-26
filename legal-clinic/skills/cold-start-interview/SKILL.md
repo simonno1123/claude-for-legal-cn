@@ -1,97 +1,51 @@
 ---
 name: cold-start-interview
 description: >
-  由指导教师、执业律师、法援律师或授权负责人初始化中国法律诊所/法律援助
-  项目画像，建立服务范围、学生名单、复核规则、期限台账、沟通记录和交接路径。
-argument-hint: "[--redo] [--check-integrations]"
+  指导老师第一次设置法律诊所：谁审、老师不在谁代审、接哪些案子、学生名单、冲突怎样处理、材料放哪里、当地口径、放假安排；建立台账和复核队列。
+argument-hint: "[--redo | --check-integrations | 诊所情况、手册、名单]"
 ---
 
-# /legal-clinic:cold-start-interview
+# /cold-start-interview
 
-## Authority Gate
+先读本插件 `CLAUDE.md`、`references/china-clinic-playbook.md` 第 3、4、5、15、17 节。
 
-This setup must be run by a supervising teacher/lawyer or authorized clinic coordinator. If a student runs it, route them to `/legal-clinic:ramp` unless the supervising reviewer has delegated setup authority.
+写入 `~/.claude/plugins/config/claude-for-legal/legal-clinic/`。**由指导老师、负责人来做。** 学生运行的，不设置，给他 `/legal-clinic:ramp`，并把要老师准备的几样列给他带去。
 
-## State Paths
+- `--redo`：重做一段或者全部，已有的台账、案子不动。
+- `--check-integrations`：看本次有哪些法律数据库、文档连接能用；真的调用成功才写"已连接"。
 
-Create or update:
+## 先要材料
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/guides/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/cases/
-```
+诊所章程、手册、学生名单、以前的接待表、法律援助中心的合作协议、当地仲裁委和法院的表格。能从材料看出来的不再问。
 
-If writes fail, output the files as YAML/Markdown and explicitly say setup was not persisted.
+## 问什么，一次最多三个
 
-## Interview
+1. **谁审、有没有执业证、怎样联系最快；老师不在时谁代审。** 没有代审的，请他现在指定一位。
+2. 机构是什么、谁设立、谁出钱；**告这个学校、这个单位的案子怎么办。**
+3. 是不是法律援助机构、司法行政部门指导的志愿者组织；学生有没有志愿者身份。
+4. 接哪些案子、不接哪些；服务哪个区。
+5. 学生名单、学期、**寒暑假谁值班。**
+6. 材料放在哪里、谁能看；学生手机里的什么时候删。
+7. 当地口径：经济困难标准、仲裁委收不收学生代理、常用表格；没有核对的写 `[PENDING]`。
+8. 转去哪里：法律援助中心、合作律所、心理中心、妇联、庇护的地址电话。
+9. 要不要现在就建台账、复核队列；以前的台账有没有，**有的先用 `/legal-clinic:deadlines recheck` 核对。**
 
-Ask in small batches and wait for answers:
+## 老师的想法和规矩不合的，直接说，给改法
 
-1. Institution type: 高校法律诊所 / 法律援助中心 / 公益组织 / 公共法律服务咨询点.
-2. Supervisors: names, roles, license/authorization basis, review availability.
-3. Students/volunteers: roster, semester dates, responsible matters.
-4. Service region and accepted matter types.
-5. Whether real-party materials may be processed, and required consent/confidentiality rules.
-6. Legal-aid screening rules: economic difficulty, case scope, local legal aid center requirements.
-7. Review model:
-   - all outputs require review,
-   - external-facing outputs require review,
-   - configurable high-risk flags.
-8. Deadline warning cadence: default `[30, 14, 7, 3, 1]`.
-9. Referral resources: 12348, local legal aid center, labor arbitration, court service center, regulator/agency, mediation organizations.
-10. Seed documents: clinic handbook, intake forms, local forms, court/arbitration templates, prior anonymized examples.
+- 学生互相审、替老师点"通过"：不行。互审留作交给老师以前的一遍；先批一批通用说明，每天固定时间看，写清代审的人。
+- 建群收证件、伤照：不行。学校或者诊所指定的地方，一案一夹。
+- 收材料费、"自愿"的也收：不行。找学院报销，或者当事人自己去打印店。
+- 统一签"委托诊所代理一切事宜"：不行。受托人写具体的人，权限逐项写，查过冲突、定了接案以后才签。
+- 没有在司法行政部门办过的：先不用"法律援助"的名义，学生先不做劳动仲裁代理。
+- 接本校学生的申诉：有冲突，不审，转出去。
+- 换老师的：请学院写明哪天起由谁负责，中间不空。
 
-## Initialize `deadlines-ledger.yaml`
+**老师审核、学生不能在法院代理、不收费、当事人信息保密，这几条不能设置成关。**
 
-```yaml
-default_deadline_policy:
-  jurisdiction: China Mainland
-  warning_days: [30, 14, 7, 3, 1]
-  manual_review_required: true
-  no_ai_final_calculation: true
-deadlines: []
-```
+## 建什么
 
-## Initialize `review-queue.yaml`
+画像（结构看本插件 `CLAUDE.md` 的"画像"一节）；`deadlines-ledger.yaml`、`review-queue.yaml` 照本插件根目录的模板；`client-comms/`、`cases/`、`guides/`、`handoffs/`。已经有的不覆盖。写入失败的如实说，把内容给他。
 
-按 `skills/supervisor-review-queue/references/review-queue.yaml` 的内容初始化（同一份模板，含 `required_review` 全部类别和条目结构说明）：
+## 结束时
 
-```yaml
-review_queue:
-  jurisdiction: China Mainland
-  states:
-    - pending_review
-    - approved
-    - returned_with_comments
-  required_review:
-    - external_submission
-    - client_letter
-    - filing
-    - arbitration_application
-    - lawsuit_material
-    - legal_aid_application
-    - settlement
-    - withdrawal
-    - admission_of_liability
-    - payment_commitment
-    - waiver_or_disposition
-    - deadline_expiring
-    - vulnerable_party
-    - case_closure
-  queue: []
-  log: []
-```
-
-## Close
-
-Confirm:
-
-- where the profile and ledgers were saved,
-- which placeholders remain,
-- who can approve outputs,
-- suggested next command: `/legal-clinic:ramp` for students or `/legal-clinic:build-guide [案由]` for supervisors.
+说建了什么、还缺什么、哪几项影响今天的案子；三天内到期的案子放在最前面说。建议给学生用 `/legal-clinic:ramp --card`。

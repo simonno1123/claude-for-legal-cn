@@ -1,50 +1,44 @@
 ---
 name: draft
 description: >
-  生成中国法律诊所常用文书学习稿，如投诉材料、仲裁申请书、起诉状提纲、
-  证据目录、调解方案、法律援助申请材料清单等。所有对外文本必须复核。
-argument-hint: "[文书类型和事实]"
+  写法律诊所常用文书：劳动仲裁申请书、人身安全保护令申请书、民事起诉状、上诉状、学生申诉书、复议申请书、工伤认定申请、执行申请、投诉材料、证据目录。先写出来，缺的空着，给老师审。
+argument-hint: "[要什么文书 + 事情经过 + 手里的材料]"
 ---
 
-# /legal-clinic:draft
+# /draft
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read case file, intake, memo, guide, `deadlines-ledger.yaml`, official/local templates and `review-queue.yaml`.
+先读 `references/china-clinic-playbook.md` 对应案由的一节，要去法院的加第 14 节，期限第 5 节。条文到 `references/china-clinic-authority-template.md` 检索。
 
-## Draftable China-Law Artifacts
+## 怎样写
 
-- 劳动仲裁申请书学习稿.
-- 民事起诉状提纲.
-- 消费者投诉材料.
-- 行政复议/行政投诉材料清单.
-- 证据目录.
-- 调解方案.
-- 法律援助申请材料清单.
-- 送达地址确认、授权确认、事实说明.
+1. **先看走哪条路。** 已经有判决书、法院调解书的写执行申请，不写起诉状；合同写了仲裁委员会的写仲裁申请；当场罚款先写复议申请。用户拿来的旧模板不对的，直接说。
+2. **再看期限。** 快到期的，先写一份今天能交的短稿：请求和两三句事实理由写全，细节和证据写"以后补充"。
+3. **不等五个问题问完，** 能写的先写；缺的写成【】，在答复里列出问谁。
+4. **告谁写对**（第 7.2、9.2、14 节）：查登记的名字；查不到的写实际行为的人；两种情况都可能的，正文写一种，答复里给另一种怎样改。
+5. 每一项请求写数额，算式放在答复里。**样板里有的才写条号。** 没有核对的规定不写进正文；申请、起诉到期等不及、又离不开的，只写内容不写条号，答复里列出来，请老师交以前核对。
+6. 事实只写他说过、材料有的。对他不利的不写进去，在答复里告诉老师和本人。不写时效。
+7. 住址、电话不想让对方看到的（家暴），另写一页"请法院保密"。
+8. 官方有格式的，写清去哪里拿、把内容抄进去。
 
-## Gates Before Drafting
+## 几种文书要写的
 
-Ask:
+- **劳动仲裁申请书：** 本人和单位的身份、住址、电话，单位的法定代表人或者经营者；一项一项的请求；经过；证据和来源（仲裁办案规则第29条）。写不了的，写一段他在窗口能照着说的话。
+- **人身安全保护令申请书：** 申请人、被申请人；**情况紧急，请在二十四小时内作出；** 请求哪几样；几次家暴的日期、经过、伤；现在的危险；证据；请法院调哪几份警察记录。
+- **民事起诉状：** 原告、被告；请求；事实和理由；证据；法院；落款。单独起诉要抚养费的，原告是孩子（playbook 第 8.3 节）；借款、租房看第 9、11 节告谁。
+- **上诉状：** 哪份判决、哪天收到；不服哪几项；要改成什么；**两三句理由；** 交原审法院。
+- **执行申请：** 申请人是文书上的当事人；欠哪几期、算式；以后到期的一起；迟延履行的利息；财产线索（playbook 第 14.2 节）。
+- **工伤认定申请：** 填当地人社局的表；哪天、几点、在哪里、做什么活、谁安排的、伤在哪里、谁看见；用人单位写盖过章的全名；材料三样：表、和单位的关系、诊断。"单位意见"一栏空着。
+- **给对方的退还、催款：** 本人名义，写要什么、哪天前、送到哪里。
+- **学生申诉书：** 决定书的日期、编号、收到日期；请求撤销或者变更、保存监控、复查期间先不执行；事实；程序问题；处分过重。
+- **行政复议申请书：** 申请人、被申请人（作出决定的机关）、复议机关；哪份决定、哪天收到；请求：撤销、退还、赔偿，要不要先停止执行；事实；理由（playbook 第 13 节几样）；请复议机关调的记录；证据。同一天同一件事的两份决定写一份。
+- **证据目录：** 编号、名称、证明什么、原件在哪里、几页。
 
-1. Will this be sent to a client, court, arbitration commission, legal aid center or regulator?
-2. Has the supervising reviewer approved the direction?
-3. Are names and identifying facts safe to process?
-4. Are deadlines in `deadlines-ledger.yaml` current?
-5. Is there an official local form that must be used?
+## 给什么
 
-## Output Label
+文书，单独一个文件，没有页眉和备注；答复里写：交到哪里、几份、哪天前、交多少钱、缺什么、弱在哪里、要老师定什么。要本人签字的写在哪里签。
 
-Every draft starts:
+## 不做
 
-```text
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
-```
-
-## Review Queue
-
-All drafts intended for external use must be submitted to `/legal-clinic:supervisor-review-queue submit` with `pending_review`. They cannot be final until `approved`.
-
-## Deadline Behavior
-
-If a draft references a filing, appeal, hearing, evidence or correction deadline, hand it off to `/legal-clinic:deadlines add` or update the ledger.
+不写"保证"；不代签、不倒填日期；不把没有核对的条号写进正文；不说稿子已经定了。

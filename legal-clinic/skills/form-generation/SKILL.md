@@ -1,44 +1,19 @@
 ---
 name: form-generation
 description: >
-  生成中国法律诊所内部表单，如接待表、材料清单、授权确认、送达地址确认、
-  复核表和期限登记表。不得替代官方最新格式。
-argument-hint: "[表单类型]"
+  空白表格：接待表、材料清单、授权委托书、送达地址确认书、经济困难说明、期限登记表、复核表、材料交接清单。官方有的用官方的。
+argument-hint: "[要什么表、给谁填]"
 ---
 
-# /legal-clinic:form-generation
+# /form-generation
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read clinic guides, official/local template notes, review queue and deadline ledger.
+1. **法院、仲裁委、法律援助中心有自己表格的，** 写清去哪里拿，这里只给内容提纲。
+2. 只放会用到的栏，一页以内；给当事人填的用白话，字大、行宽，每栏写一个例子。
+3. 接待表第一栏是**安全的联系方式**（能不能打、发、寄）；第二栏是**哪天收到、哪天离开、哪天受伤**；然后才是经过。按案由要问的话看 `references/china-clinic-playbook.md` 第 7.1、8.1、8.3、9.1、10.2、11、12、13 节开头。
+4. 授权委托书：受托人写具体的人，不写诊所；权限逐项写，**承认、放弃、变更请求，和解、反诉、上诉要特别写明**（民事诉讼法第62条）；谁能当受托人看 playbook 第 3 节。
+5. 期限登记表的栏目照 `deadlines-ledger.yaml`；复核表照 `review-queue.yaml`；材料交接清单写名称、原件还是复印件、几页、交的人、收的人、日期。
+6. 表里不写真实当事人的信息，除非用户要填好的。
 
-## Forms
-
-- intake form,
-- material checklist,
-- legal-aid application checklist,
-- authorization confirmation,
-- service address confirmation,
-- evidence list,
-- deadline registration form,
-- supervisor review form.
-
-## Rules
-
-- If an official court/arbitration/agency form exists, tell the user to verify and use the official form.
-- Any external submission form enters `review-queue.yaml` as `pending_review`.
-- Any date or filing window in a form must be logged or checked in `deadlines-ledger.yaml`.
-
-## Output
-
-```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
-
-# Form Draft
-
-## Purpose
-## Fields
-## Instructions
-## Required Attachments
-## Deadline / Review Triggers
-```
+给：表格单独一个文件；答复里写谁填、填好放哪里、哪几栏容易填错。

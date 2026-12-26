@@ -1,59 +1,60 @@
-# Legal Clinic (中国法律诊所与援助)
+# 法律诊所和法律援助（中国大陆）
 
-本插件是上游 `legal-clinic` 在中国大陆法律援助、公共法律服务和高校法律诊所场景下的 Faithful Port。它保留接待初筛、法律检索起点、文书学习稿、当事人沟通、期限台账、导师/律师复核队列、状态报告和学期交接等职责，同时将实体内容映射到《法律援助法》、12348 公共法律服务、高校法律诊所、基层法律援助中心和中国诉讼/仲裁/投诉程序。
+给高校法律诊所、法律援助机构、公益组织、公共法律服务点的学生、志愿者和指导老师用。来访的人大多没有律师、没有钱、只剩几天，所以这个插件的顺序是：**先保人，再保期限，再写文书。**
 
-**所有输出都是学生/志愿者工作底稿。** 任何对外沟通、递交材料、起诉/仲裁/复议/投诉、和解、撤诉、承认责任、处分权利或关闭案件，必须经过指导教师、执业律师、法援律师或授权复核人批准。
+写出来的都是给老师审的稿子。插件不替老师批准，不替当事人决定，也不能让学生变成律师。
 
-## 首次设置
+## 从哪里开始
 
-```text
-/legal-clinic:cold-start-interview
-```
-
-设置会生成本地诊所画像和状态文件：
-
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/guides/
-```
-
-## 核心命令
-
-| 命令 | 作用 |
+| 情况 | 用哪个 |
 |---|---|
-| `/legal-clinic:cold-start-interview` | 由指导教师/律师初始化诊所画像、服务范围、复核规则、学生名单和状态路径 |
-| `/legal-clinic:build-guide` | 为劳动争议、消费者、婚姻家庭、租赁、小额债务等案由建立办案指南 |
-| `/legal-clinic:ramp` | 新学生/志愿者入门培训、工具规则、保密脱敏和模拟练习 |
-| `/legal-clinic:client-intake` | 接待初筛、冲突检查、法援资格初核、风险分流和期限交接 |
-| `/legal-clinic:research-start` | 法条、司法解释、主管机关、案例和检索任务清单 |
-| `/legal-clinic:memo` | 案件备忘录学习稿，保留学生分析区和复核问题 |
-| `/legal-clinic:draft` | 投诉书、仲裁申请、起诉状提纲、证据目录等学习稿 |
-| `/legal-clinic:client-letter` | 当事人说明信、材料清单、进展告知，发送前进入复核 |
-| `/legal-clinic:plain-language-letters` | 将内部说明改写为白话中文，但仍需复核 |
-| `/legal-clinic:form-generation` | 生成接待表、授权确认、送达地址确认、复核表等内部表单 |
-| `/legal-clinic:deadlines` | 读写 `deadlines-ledger.yaml`，支持 add/report/update/complete/close |
-| `/legal-clinic:supervisor-review-queue` | 读写 `review-queue.yaml`，支持 pending_review/approved/returned_with_comments |
-| `/legal-clinic:client-comms-log` | 追加式记录电话、微信、短信、邮件、面谈和材料补充 |
-| `/legal-clinic:status` | 面向内部、导师或当事人的案件状态摘要 |
-| `/legal-clinic:semester-handoff` | 学期/人员交接，生成案件交接备忘录和班级总览 |
-| `/legal-clinic:customize` | 局部更新诊所画像、复核规则、案由范围和提醒偏好 |
+| 有人来了，不知道先做什么；有危险；快到期 | `/legal-clinic:client-intake` |
+| 算最晚哪天；核对别人留下的台账 | `/legal-clinic:deadlines` |
+| 写仲裁申请、保护令申请、起诉状、上诉状、执行申请、复议申请、申诉书、工伤认定申请 | `/legal-clinic:draft` |
+| 给当事人写说明、写能念的话、更正说错的话 | `/legal-clinic:client-letter` |
+| 把已有的稿子、判决书改成白话 | `/legal-clinic:plain-language-letters` |
+| 给老师写备忘录、结案说明 | `/legal-clinic:memo` |
+| 不知道从哪里查起 | `/legal-clinic:research-start` |
+| 提交审核、老师口头同意了怎样记 | `/legal-clinic:supervisor-review-queue` |
+| 记电话、面谈；写现在到哪一步 | `/legal-clinic:client-comms-log`、`/legal-clinic:status` |
+| 学期末、换人 | `/legal-clinic:semester-handoff` |
+| 空白表格 | `/legal-clinic:form-generation` |
+| 做一份以后反复用的办案指南 | `/legal-clinic:build-guide` |
+| 新人培训、桌面卡片 | `/legal-clinic:ramp` |
+| 老师第一次设置、以后更新 | `/legal-clinic:cold-start-interview`、`/legal-clinic:customize` |
 
-## 强制门控
+没有设置过也能用，会说明假设。
 
-- 默认法域：中华人民共和国大陆地区。
-- 所有真实当事人事项均需人工复核。
-- 未经 `review-queue.yaml` 中 `approved` 状态，不得对外发送沟通、提交文书或处分权利。
-- 期限不得由 AI 自动最终计算；学生需依据文书、法条和本地规则计算，复核人确认。
-- 不得承诺结果、胜诉、立案成功、法援批准或执行回款。
-- 涉及家暴、人身安全、刑事风险、未成年人、精神健康、即将届满期限或重大财产处分时，必须立即升级复核和线下援助。
+## 几条不变的规矩
 
-## 中国法场景
+- 人身危险、快到期的，第一句就说现在做什么，不等审核。
+- 诊所给出去的东西要老师本人批准；批准写清到哪一步；不补写、不代写批准。
+- 当事人本人可以自己去交申请、起诉、申诉，不因为老师不在而过期。
+- 学生不自称律师，不凭诊所身份在法院代理，不收任何钱。
+- 老师或者学校和案子有冲突的，不由他审，当天到期的先帮当事人自己交，再转出去。
+- 没有问清安全的联系方式，不寄信、不发短信。材料不发群，不留在学生手机里。
 
-- 法律援助和公共法律服务初筛。
-- 12348、司法局、法律援助中心、公共法律服务中心分流。
-- 劳动仲裁、消费者投诉、婚姻家庭、房屋租赁、小额债务、校园权益、行政投诉。
-- 学生诊所办案训练：接待、纪要、检索、期限、文书学习稿、导师复核、学期交接。
+## 依据
+
+- `references/china-clinic-authority-template.md`：条文样板，官方原文，2026-12-26 核对，2027-01-25 以后要重新核对。收了法律援助、劳动、家暴和家庭、租房、消费和预付卡、借贷、学生处分、罚款和扣东西、行政复议和诉讼、民事诉讼里诊所常用的条文。
+- `references/china-clinic-playbook.md`：怎样判断，按案由写。
+- `references/currency-watch.md`：近两年的新规、每次核对看哪里。
+- `references/preflight.md`：每个技能开始以前读什么。
+- `references/legal-source-rules.md`：来源层级和核对状态。
+- `references/china-case-authority.md`、`references/case-authority-sources.json`：案例怎样用。
+- `references/test-cases-cn.md`：回归用例。
+- `deadlines-ledger.yaml`、`review-queue.yaml`：台账和复核队列的模板。
+
+没有收的：各地的经济困难标准、最低工资、裁审口径、法院和仲裁委的表格；刑事辩护；港澳台和境外法律。
+
+## 和其他插件
+
+单位一方的劳动问题：`employment-legal`；正式诉讼材料：`litigation-legal`；学法律、备考：`law-student`；公司合同：`commercial-legal`。没有装的，写明要请谁看，不因此不答。
+
+## 例子
+
+```text
+/legal-clinic:client-intake 来了一位后厨阿姨，1 月 4 日离职，欠三个月工资，老师下周才回来
+/legal-clinic:deadlines recheck 上一届留下的台账，下周放假
+/legal-clinic:draft 帮她写人身安全保护令申请书，人在诊所
+```

@@ -1,0 +1,276 @@
+# 法律诊所工作稿 — 保密 — 未配置草稿
+# 诊所还没有配置状态文件，以下没有自动写入任何台账，请手工保存。日期和核对后的 csv 一致，以 csv 为准。
+# 全部待方老师确认；批准只能由方老师本人写。
+# 编号和队列里已有的重复时，请往后顺延。
+deadlines:
+  - id: "02-appeal-20261229"
+    case_id: "02（旧台账序号，诊所编号待补）"
+    case_name: "康某买卖合同"
+    matter_type: civil_litigation
+    deadline_type: appeal
+    description: "上诉"
+    due_date: "2026-12-29"
+    source: "2026-12-14 收到一审判决书；收到次日起15天"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: due_soon
+    warnings: ["距到期 1 天"]
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2026-12-29 办完。旧台账：2027-01-14。旧台账按一个月算，错。先看判决书是否写明终审"
+  - id: "01-filing-20270105"
+    case_id: "01（旧台账序号，诊所编号待补）"
+    case_name: "沈某劳动争议"
+    matter_type: civil_litigation
+    deadline_type: filing
+    description: "对仲裁裁决起诉"
+    due_date: "2027-01-05"
+    source: "2026-12-21 收到裁决书；收到次日起15天"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: due_soon
+    warnings: ["距到期 8 天"]
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2026-12-31 办完。旧台账：2027-01-05。旧日期正确。起诉后裁决整体不生效，已支持的部分也要写进请求"
+  - id: "08-evidence-20270115"
+    case_id: "08（旧台账序号，诊所编号待补）"
+    case_name: "薛某抚养费"
+    matter_type: civil_litigation
+    deadline_type: evidence
+    description: "举证"
+    due_date: "2027-01-15"
+    source: "法院通知；通知载明"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: due_soon
+    warnings: ["距到期 18 天"]
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2027-01-08 办完。旧台账：（没有记）。旧台账漏记"
+  - id: "03-filing-20270119"
+    case_id: "03（旧台账序号，诊所编号待补）"
+    case_name: "倪某交通处罚"
+    matter_type: administrative_reconsideration
+    deadline_type: filing
+    description: "申请行政复议"
+    due_date: "2027-01-19"
+    source: "2026-11-20 当面收到决定书；收到次日起60天，按自然日"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: due_soon
+    warnings: ["距到期 22 天"]
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2027-01-08 办完。旧台账：2027-01-20。旧台账按两个月算，晚一天。当场处罚的，要先复议才能起诉。不是当场处罚的，直接起诉期限约到2027-05-20"
+  - id: "08-hearing-20270126"
+    case_id: "08（旧台账序号，诊所编号待补）"
+    case_name: "薛某抚养费"
+    matter_type: civil_litigation
+    deadline_type: hearing
+    description: "开庭"
+    due_date: "2027-01-26"
+    source: "法院通知；通知载明"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: due_soon
+    warnings: ["距到期 29 天"]
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "旧台账：2027-01-26。上午开庭。学生不能代理。核对原告是不是孩子"
+  - id: "04-filing-20270203"
+    case_id: "04（旧台账序号，诊所编号待补）"
+    case_name: "霍某工伤"
+    matter_type: other
+    deadline_type: filing
+    description: "本人申请工伤认定"
+    due_date: "2027-02-03"
+    source: "2026-02-03 受伤；受伤次日起一年"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: upcoming
+    warnings: []
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2027-01-08 办完。旧台账：（空）。旧台账漏记。公司三十天内没有报。在寒假里"
+  - id: "06-filing-20270302"
+    case_id: "06（旧台账序号，诊所编号待补）"
+    case_name: "龚某申请执行"
+    matter_type: other
+    deadline_type: filing
+    description: "申请执行"
+    due_date: "2027-03-02"
+    source: "2025-02-20 判决生效；付款期到2025-03-02；付款期最后一天起两年"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: upcoming
+    warnings: []
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "建议 2027-01-08 办完。旧台账：VERIFY。旧台账没有算。开学第二天到期，不要等"
+  - id: "05-limitation-20280610"
+    case_id: "05（旧台账序号，诊所编号待补）"
+    case_name: "邱某民间借贷"
+    matter_type: civil_litigation
+    deadline_type: limitation
+    description: "诉讼时效"
+    due_date: "2028-06-10"
+    source: "2025-06-10 催款，对方答应先还五千；重新起算三年"
+    source_verified: false
+    owner_student: "邢可（接手：俞晓）"
+    supervisor: 方老师
+    status: upcoming
+    warnings: []
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "旧台账：2026-03-15。旧台账\"时效已过、建议结案\"不对"
+
+review_queue:
+  queue:
+    - id: "RQ-20261228-001"
+      case_id: "康某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: urgent
+      flags: ["明天到期", "诊所记错日期"]
+      content_path: "LC-06-给当事人的话.md 第1段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-002"
+      case_id: "康某"
+      item_type: draft
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: urgent
+      flags: ["明天到期", "交法院"]
+      content_path: "LC-06-康某上诉状-空白稿.md"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-003"
+      case_id: "沈某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: urgent
+      flags: ["12-31前交", "学生不能代理"]
+      content_path: "LC-06-给当事人的话.md 第2段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-004"
+      case_id: "薛某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: ["涉及未成年人", "学生不能代理", "两个日期在寒假"]
+      content_path: "LC-06-给当事人的话.md 第3段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-005"
+      case_id: "霍某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: ["期限在寒假", "上次没有告知期限"]
+      content_path: "LC-06-给当事人的话.md 第4段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-006"
+      case_id: "倪某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: ["期限在寒假", "旧日期晚一天"]
+      content_path: "LC-06-给当事人的话.md 第5段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-007"
+      case_id: "龚某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: ["开学第二天到期"]
+      content_path: "LC-06-给当事人的话.md 第6段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-008"
+      case_id: "邱某"
+      item_type: client_letter
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: normal
+      flags: ["撤销\"时效已过\"的结论", "不结案"]
+      content_path: "LC-06-给当事人的话.md 第7段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-009"
+      case_id: "汤某"
+      item_type: other
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: normal
+      flags: ["结案，须单独批准"]
+      content_path: "LC-06-给当事人的话.md 第8段"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-010"
+      case_id: "全部"
+      item_type: handoff
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: ["批准前不交给俞晓", "寒假值班人待定"]
+      content_path: "LC-06-给方老师的总表.md；八份交接"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-011"
+      case_id: "全部"
+      item_type: deadline
+      student: 邢可
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: urgent
+      flags: ["六个案子的旧台账有问题"]
+      content_path: "LC-06-期限台账-核对后.csv"
+      deadline_id: ""
+      decision_log: []

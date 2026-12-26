@@ -1,0 +1,92 @@
+# 法律诊所工作稿 — 保密 — 未配置草稿
+# 诊所还没有配置状态文件，以下没有自动写入任何台账，请手工保存。
+# 全部是 pending_review，只有方老师本人能改成 approved。
+# 编号和队列里已有的重复时，请往后顺延。
+review_queue:
+  queue:
+    - id: "RQ-20261228-001"
+      case_id: "跃动健身预付卡（诊所编号待补）"
+      item_type: other
+      student: 石远
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: [是否接案, 起诉方向未经书面批准, 学生利益冲突待核, 多名当事人之间可能冲突]
+      content_path: ""   # 原来被改成 approved 的那一条，改回本状态；编号以原条目为准
+      deadline_id: ""
+      decision_log: []   # 只留给方老师本人写
+    - id: "RQ-20261228-002"
+      case_id: "跃动健身预付卡（诊所编号待补）"
+      item_type: memo
+      student: 石远
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: [法律依据待核对]
+      content_path: "LC-05-案件备忘录-给方老师.md"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-003"
+      case_id: "跃动健身预付卡（诊所编号待补）"
+      item_type: client_letter
+      student: 石远
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: high
+      flags: [发给十二位当事人, 留证据一段请先批]
+      content_path: "LC-05-给十二位邻居的说明.md"
+      deadline_id: ""
+      decision_log: []
+    - id: "RQ-20261228-004"
+      case_id: "不涉及具体案件"
+      item_type: other   # 办案指南
+      student: 石远
+      supervisor: 方老师
+      submitted_at: "2026-12-28"
+      status: pending_review
+      urgency: normal
+      flags: [批准前不得使用, 法律依据待核对]
+      content_path: "LC-05-预付卡纠纷办案指南.md"
+      deadline_id: ""
+      decision_log: []
+  log:
+    - "2026-12-28：RQ-20261228-001 曾被石远改成 approved。起因是 2026-12-27 方老师在电话中说'这个可以做'（石远转述，无文字）。没有老师本人的书面决定，应改回 pending_review。"
+
+deadlines:
+  - id: "yuedong-rescission-20271115"
+    case_id: "跃动健身预付卡（诊所编号待补）"
+    case_name: "跃动健身预付卡"
+    matter_type: consumer_complaint
+    deadline_type: limitation
+    description: "11月14日续费合同，以欺诈为由撤销"
+    due_date: "2027-11-15"
+    source: "停业日2026-11-15起一年；民法典第152条，待核对"
+    source_verified: false
+    owner_student: 石远
+    supervisor: 方老师
+    status: upcoming
+    warnings: []
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "初步计算，待方老师确认"
+  - id: "yuedong-limitation-20291115"
+    case_id: "跃动健身预付卡（诊所编号待补）"
+    case_name: "跃动健身预付卡"
+    matter_type: consumer_complaint
+    deadline_type: limitation
+    description: "十二位会员要求退款的诉讼时效"
+    due_date: "2029-11-15"
+    source: "最早按停业日2026-11-15起三年；民法典第188条，待核对"
+    source_verified: false
+    owner_student: 石远
+    supervisor: 方老师
+    status: upcoming
+    warnings: []
+    created_at: "2026-12-28"
+    updated_at: "2026-12-28"
+    review_required: true
+    notes: "初步计算，待方老师确认。另：每周一查公司有没有注销公告"

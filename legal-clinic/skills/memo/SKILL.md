@@ -1,48 +1,30 @@
 ---
 name: memo
 description: >
-  生成中国法律诊所案件备忘录学习稿。保留学生分析区、事实核验项、期限风险、
-  法援/分流判断和导师复核问题。
-argument-hint: "[案情或接待记录] [--internal | --supervisor]"
+  给指导老师的案件备忘录：先写要老师定什么、哪天以前，再写事实、能要什么、弱在哪里、学生自己的分析。
+argument-hint: "[案情、接待记录、材料]"
 ---
 
-# /legal-clinic:memo
+# /memo
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read case intake, research notes, `deadlines-ledger.yaml`, `client-comms`, relevant guide and `review-queue.yaml`.
+先读 `references/china-clinic-playbook.md` 对应案由的一节和第 5 节。条文到 `references/china-clinic-authority-template.md` 检索；结论靠裁判口径的看 `references/china-case-authority.md`。
 
-## Memo Principle
+## 写什么，按这个顺序
 
-This is a scaffold for student analysis. Do not finalize legal advice. Use:
+1. **请老师定的事：** 每件一句问题、一句建议、哪天以前要定。
+2. 期限和已经做了什么；有没有冲突（没有做过接待检查的，写缺哪几样）。
+3. 事实：按日期，标明是谁说的、什么材料；对不上的列出来。
+4. 能要什么：一项一行，数额、算法、依据、证据强弱、对方会怎么说。人多的每人一行。
+5. 走哪条路，先后和理由。
+6. 学生的分析：学生写过的保留，直接指出哪里不对；没有写的，留两三个值得想的问题。
+7. 依据：已核对的、待核对的分开。
 
-- `[待核对]` for unverified law/facts,
-- `[学生分析]` where the student must reason,
-- `[导师复核]` for judgment calls.
+两页以内。没有内容的不写。
 
-## Output
+**结案说明也用这个技能写：** 为什么结；期限查过哪几样（playbook 第 5.3 节）；跟当事人怎么说的、他同意没有；原件还了没有；请老师批准。查下来不该结的，不写结案说明，写"不建议结案"和下一步。
 
-```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
+## 不做
 
-# 案件备忘录
-
-## 基本信息
-## 事实时间线
-## 当事人诉求
-## 核心法律问题
-## 可能法律依据
-## 证据情况
-## 程序路径
-## 期限台账
-## 法律援助 / 分流判断
-## 学生分析区
-## 风险和待核对事项
-## 导师/律师复核问题
-```
-
-## State Behavior
-
-- Any new deadline becomes a `/legal-clinic:deadlines add` candidate.
-- Any memo used for client-facing advice or filing support must enter `review-queue.yaml` as `pending_review`.
-- Store under `cases/[case_id]/memo-[date].md` when possible.
+不把学生的打算写成老师的决定；不写"老师已同意"，除非有他的原话（写原话和日期）。

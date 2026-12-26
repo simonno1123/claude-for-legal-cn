@@ -1,48 +1,24 @@
 ---
 name: customize
 description: >
-  局部更新中国法律诊所项目画像、案由范围、复核人、期限提醒、学生名单、
-  分流资源和模板偏好。完整重建仍由 cold-start-interview 负责。
-argument-hint: "[field=value] [--redo-section <section>]"
+  老师更新诊所画像：换老师、代审老师、学生名单、接哪些案子、放假安排、当地口径、材料存放；说明哪些案子要跟着改。
+argument-hint: "[要更新的内容]"
 ---
 
-# /legal-clinic:customize
+# /customize
 
-## Required Context
+改的是 `~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md`。由老师或者老师指定的人改；学生要改的，写好改什么，请老师点头。
 
-Read and write:
+1. 先读本插件 `CLAUDE.md`；再读画像，列出：哪一项、原来、改成什么、影响什么。
+2. 确认以后写入；写入失败的如实说，把要改的文字给他。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-```
+| 改了什么 | 接着看什么 |
+|---|---|
+| 指导老师、代审老师 | 复核队列里等他审的，换人；新老师和手上的案子有没有冲突 |
+| 学生离开、新来 | 用 `/legal-clinic:semester-handoff`；台账的负责人 |
+| 接的案子种类 | 手上不再接的，转去哪里，先看期限 |
+| 放假安排 | 放假里到期的日子谁盯 |
+| 当地口径（经济困难标准、仲裁委收不收学生代理） | 写核对日期、来源；办案指南跟着改 |
+| 材料存放 | 旧地方的搬走、删掉 |
 
-## Allowed Updates
-
-- Service areas and matter types.
-- Supervisors/reviewers.
-- Student roster and case owners.
-- Review triggers.
-- Deadline warning days.
-- Referral resources.
-- Template and guide paths.
-- MCP/integration status.
-
-## Not Allowed
-
-- Removing supervisor approval for external-facing or rights-dispositive actions.
-- Disabling deadline verification.
-- Treating AI output as final legal advice.
-- Removing real-party confidentiality rules.
-
-## Workflow
-
-1. Show current value.
-2. Ask for confirmation.
-3. Write updated profile.
-4. If deadline warnings change, update `deadlines-ledger.yaml`.
-5. If review triggers change, update `review-queue.yaml`.
-6. Record a customization log entry.
-
-If writes fail, output a manual patch and state persistence failed.
+**不能改掉的：** 老师审核、学生不能在法院代理、不收费、当事人信息保密；也不能把"来不及时当事人自己去交"关掉。

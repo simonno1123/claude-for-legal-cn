@@ -1,5 +1,5 @@
-# Legal Clinic supervisor review queue - China Mainland
-# 与 skills/supervisor-review-queue/references/review-queue.yaml 和 cold-start-interview 的初始化内容保持一致。
+# 法律诊所复核队列（中国大陆）
+# 只有老师本人能批准。口头同意只记原话，状态不变。
 
 review_queue:
   jurisdiction: China Mainland
@@ -8,33 +8,33 @@ review_queue:
     - approved
     - returned_with_comments
   required_review:
-    - external_submission
     - client_letter
-    - filing
+    - external_submission
     - arbitration_application
     - lawsuit_material
     - legal_aid_application
+    - contact_opposing_party
     - settlement
     - withdrawal
     - admission_of_liability
     - payment_commitment
     - waiver_or_disposition
-    - deadline_expiring
-    - vulnerable_party
+    - case_acceptance
     - case_closure
+    - handoff_release
+    - guide
   queue: []
   log: []
 
-# Entry schema:
+# 每条的字段：
 # - id: "RQ-YYYYMMDD-001"
 #   case_id: ""
-#   item_type: "intake | memo | draft | client_letter | status | handoff | deadline | other"
+#   item_type: "intake | memo | draft | client_letter | status | handoff | guide | deadline | case_closure | other"
+#   approve_what: ""         # 请老师批准哪一步：接案 / 发信 / 起诉 / 和解 / 结案
 #   student: ""
-#   supervisor: ""
+#   reviewer: ""             # 有利益冲突的老师不写在这里
 #   submitted_at: "YYYY-MM-DDTHH:MM"
 #   status: "pending_review"
-#   urgency: "urgent | high | normal"
-#   flags: []
+#   due: "YYYY-MM-DD"        # 哪天以前要回话
 #   content_path: ""
-#   deadline_id: ""
-#   decision_log: []
+#   decision_log: []         # 每条：哪天、谁、方式（微信/短信/书面；当面说的只记原话，不算批准）、原话、批准到哪一步

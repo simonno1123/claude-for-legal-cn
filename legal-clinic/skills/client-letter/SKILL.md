@@ -1,51 +1,34 @@
 ---
 name: client-letter
 description: >
-  起草面向当事人的中文说明信、材料清单、进展告知和风险提示。必须白话、
-  不承诺结果，发送前必须进入 supervisor-review-queue。
-argument-hint: "[信件目的]"
+  给当事人写说明：能要什么、怎么办、带什么、哪天前；期限提醒、进展、更正以前说错的话、结案告知；可以写成念给他听的话。
+argument-hint: "[写给谁、为什么写、他看字方不方便、怎样联系安全]"
 ---
 
-# /legal-clinic:client-letter
+# /client-letter
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read case status, client-comms log, deadline ledger, review queue and clinic profile.
+先读 `references/china-clinic-playbook.md` 第 16 节和对应案由的一节。已经有稿子、只要改白话的用 `/legal-clinic:plain-language-letters`。
 
-## Allowed Letter Types
+## 先问三件
 
-- 预约/接待确认.
-- 材料补充清单.
-- 进展告知.
-- 分流建议.
-- 风险提醒.
-- 复核后可发送的下一步说明.
+1. **怎样给他才安全：** 家暴案件不寄、不发，当面给或者念。
+2. **看字还是听：** 听的写成能念的话，一段不超过一分钟，念完请他说一遍。
+3. 老师看过没有。没有看过又等不及的，只写哪天到期、去哪里、带什么（`CLAUDE.md`"不用等审核的"）。
 
-## Drafting Rules
+## 怎样写
 
-- Use plain Chinese.
-- No promise of outcome.
-- No unapproved legal advice.
-- State what the client should do, by when, and what to bring.
-- Mark unverified facts or deadlines.
-- Do not include internal strategy or review comments.
+- 第一句：要他做什么、哪天以前。然后：去哪里、带什么、要花多少钱、大概多久、可能的结果有哪几种（不承诺）、什么不要做（不签什么、不删什么、不发什么）、有事打哪个电话。
+- 一句一件事。不写条号、"仲裁时效"这类词，写"要在哪天以前去"。数额写算式，写"可能会少"。
+- 以前说错的（说能赢、说错日期），**写明更正：** "上次说……是不对的，应当是……"。
+- 不写内部的弱点、策略、跟老师的讨论。他必须知道的坏消息要写。
+- 一封只给一个人。几个人一起来的，相同的写一份，各人的数额分开写。
 
-## Review Gate
+## 给什么
 
-Every client-facing letter is submitted to `review-queue.yaml` as `pending_review`. It may not be sent until `approved`.
+正文单独一个文件，能直接念、直接交；答复里写给老师看的：什么没有核对、哪句话要老师定、怎样送到他手里。
 
-## Output
+## 不做
 
-```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
-
-# Client Letter Draft
-
-## Purpose
-## Draft Text
-## Materials Requested
-## Deadlines Mentioned
-## Review Queue Entry
-```
-
-If a deadline is mentioned, confirm it exists in `deadlines-ledger.yaml` or add a `VERIFY` handoff.
+不写"我们会替您出庭"；不承诺结果；不催他今天决定离婚、退学、和解。

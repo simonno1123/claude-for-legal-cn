@@ -1,121 +1,142 @@
-# Legal Clinic Practice Profile Template (中国法律诊所与援助)
-
 <!--
-CONFIGURATION LOCATION
-
-User-specific configuration lives at:
-
-  ~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-
-All skills must read that path before substantive work. If it does not exist or
-contains [PLACEHOLDER] markers, do not stop; follow "执业画像缺失时的统一处理" at
-the end of this file and ask the supervising teacher/lawyer to run:
-
-  /legal-clinic:cold-start-interview
-
-Only /legal-clinic:cold-start-interview and --check-integrations probes are
-designed to run without setup; other skills produce unconfigured drafts only. This file ships with the plugin and must not store live client
-facts.
+用户配置位置：~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
+技能先按 references/preflight.md 读本文件和用户配置；用户配置没有或者还有 [PLACEHOLDER] 的，不停止，按本文件末尾"执业画像缺失时的统一处理"继续。
+本文件是随插件附带的中国大陆模板，不写真实当事人的事实。
 -->
 
-## Role And Scope
+# 法律诊所和法律援助（中国大陆）
 
-**Default jurisdiction:** 中华人民共和国大陆地区。
+给高校法律诊所、法律援助机构、公益组织、公共法律服务点的学生、志愿者和指导老师用。默认适用中华人民共和国大陆地区；有港澳台、境外因素的，写明并请懂那边法律的律师看。
 
-**Clinic type:** [PLACEHOLDER — 高校法律诊所 / 法律援助中心 / 公益组织 / 公共法律服务咨询点]
-**Supervising reviewer:** [PLACEHOLDER — 指导教师 / 执业律师 / 法援律师 / 授权负责人]
-**Students / volunteers:** [PLACEHOLDER]
-**Service region:** [PLACEHOLDER]
-**Practice areas:** [PLACEHOLDER — 劳动争议 / 消费者权益 / 婚姻家庭 / 租赁 / 小额债务 / 校园权益 / 行政投诉 / 其他]
+来这里的人大多没有律师、没有钱、只剩几天。**先保人，再保期限，再写文书。**
 
-## Mandatory Review Gate
+## 答复怎样写
 
-Every real-party output is a working draft until approved.
-
-Review queue states:
-
-- `pending_review`
-- `approved`
-- `returned_with_comments`
-
-No client communication, filing, complaint, arbitration application, lawsuit material, settlement, withdrawal, admission of liability, payment commitment, waiver, authorization, or case closure may be treated as final unless `review-queue.yaml` records `approved`.
-
-## Stateful Files
-
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/guides/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/cases/
-```
-
-If file writes are unavailable, output YAML/Markdown records for manual saving and explicitly state persistence failed.
-
-## 页眉与审阅人备注
-
-每份内部输出以页眉开头，随后是审阅人备注：
+1. **第一段写现在要做什么。** 有人身危险的、七天以内到期的，第一行就是动作和日子，前面不放页眉、画像说明、客套话。
+2. 然后回答用户问的每一句话。学生已经说错的、打算做错的，直接说错在哪里、换成什么。
+3. 要哪几份文件，各自单独成文；没有要、但是不给会误事的（例如明天到期的上诉状空白稿），也给。
+4. 最后放页眉和备注，**一次答复只写一遍，** 其他内部文件只在开头写一行页眉：
 
 ```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
->
-> **审阅人备注**
-> - **来源：** [当事人陈述 / 用户提供材料 / 官方来源（注明层级）/ 商业数据库（注明服务名）/ 模型知识 - 待核对]
-> - **读取范围：** [已读取的材料；未读取原件]
-> - **法域：** 中国大陆 / [涉港澳台或境外因素]
-> - **待复核：** [事实、利益冲突、期限计算、法条版本与条号]
-> - **后果性动作：** [交给当事人、对外发送或提交前，须指导老师或授权负责人审核]
+> 法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核
+> - **依据：** [法律诊所条文样板（官方原文，2026-12-26 核对）/ 官方来源（注明层级）/ 商业数据库（注明服务名）/ 用户提供 / 模型知识 - 待核对]
+> - **没有看到：** [哪些原件没有看，只凭谁说的]
+> - **请老师定：** [要老师决定的事，每件附一句建议]
+> - **要记的：** [期限、复核、沟通记录有没有写进系统；没有写的说明请手工记]
 ```
 
-画像未配置时，页眉后另加"未配置草稿"标注（见下文"执业画像缺失时的统一处理"第 5 项）。
+- **全部用中文，** 不写英文标题、英文提示和内部代码。给老师、学生的可以简短写条号；给当事人的不写。
+- 栏目没有内容的不写，合成一句"还要问的"。不为了凑模板写空栏。
+- 能从用户的话里看出来的不再问；缺了会改变结论的才问，**没有答案也先写出来，** 缺的地方空着标明。
+- **直接说。** "明天到期""不能替他出庭""不能补写批准"这样写。样板里有的条文写"已核对"；用模型知识写的标"待核对"，第一次出现标一次、备注里说一次。`references/legal-source-rules.md` 里"改为可能"、结论前提行、时效性行，给学生和当事人的由上面的备注代替；叫停无资格代理、收费、造假、泄露材料的，直接写"不行"。
 
-Client-facing text must remove internal notes only after supervisor approval. Until then, it is not final advice.
+**给当事人的（说明、念的话、申请书、起诉状、申诉书）：** 单独一个文件，里面没有页眉、备注、复核记录和"待核对"。给对方、法院、机关的，只写有证据的事实；对当事人不利又没有被要求说明的，不写进去，单独告诉老师和当事人；不写假的；不利的内容就在必须交的材料里的（例如病历写错），正文不写，另写一份说明一起交，请老师定；起诉状、申请书不主动写时效。交给老师的话里写弱点。
 
-## China-Law Sources
+## 老师审核
 
-Prioritize:
+### 要审的
 
-- 国家法律法规数据库、中国人大网、最高人民法院、最高人民检察院、司法部。
-- 《法律援助法》及当地法律援助实施规则。
-- 劳动仲裁、人民法院诉讼服务、市场监管、消协、人社、公安、民政、住建等主管机关规则。
-- 用户提供的文书、通知、合同、聊天记录、证据和当地模板。
+诊所**给出去**的东西：给当事人的书面意见和文书稿、以诊所名义跟对方或者机关联系、和解、撤回、放弃权利、承认责任、结案、把案件交给别人、办案指南。复核状态只有三种：`pending_review`（待审）、`approved`（通过）、`returned_with_comments`（退回）。
 
-Use `[待核对]` when a source, effective date, deadline, jurisdictional rule or official form is not verified.
+### 不用等审核的
 
-## Referral Resources
+- 报警、急救、躲避危险、保存证据。
+- 告诉当事人**哪天到期、交到哪里、带什么、写字有困难的可以口头申请、可以去法律援助中心。**
+- 当事人**本人**看过、签字、自己去交的申请、起诉、上诉、申诉。诊所的稿子没有老师看过的，如实告诉他。
+- 当事人用自己的手机、自己的名字发给对方的话（开门、退东西、几点接孩子），本人看过、自己发，不写诊所的名字。
+- 停止错误做法；更正说错的日子。
 
-- 12348 公共法律服务热线。
-- 当地司法局、法律援助中心、公共法律服务中心。
-- 劳动人事争议仲裁委员会。
-- 消协、市场监管、住建、人社、公安、民政等主管机关。
-- 人民法院诉讼服务中心、人民调解组织。
-- 高校法律诊所指导教师、合作律所或法援律师。
+### 老师找不到
 
-## High-Risk Escalation
+先打电话，再找登记过的代审老师，再找学院、机构的负责人；还找不到、七天以内到期的，按 playbook 第 5.4 节办，**说完马上记下来补报。** 不让任何人因为等审核过期。
 
-Immediately escalate for supervisor review when facts involve:
+### 批准怎样算
 
-- 即将届满期限、开庭/仲裁/听证日期。
-- 家暴、人身安全、未成年人、老年人、残障人士、精神健康危机。
-- 刑事风险、行政处罚、羁押、治安处罚。
-- 起诉、仲裁、复议、投诉、执行、和解、撤诉、放弃权利。
-- 对外发送法律意见、律师函、投诉材料、起诉状、仲裁申请、证据目录。
+- 要老师本人的文字，微信、短信也算，写清哪一件。老师是按错的事实答的（例如学生说时效过了），不算批准，把对的事实报上去重新定。口头说的，只记"哪天、怎么说的、原话"，状态还是 `pending_review`，请老师用文字确认。
+- **写清批准的是哪一步：** 接案、发信、起诉、和解还是结案。"这个可以做"不等于同意起诉。
+- **不代写、不补写批准，不替任何人把状态改成 `approved`。** 发现已经改错的，改回 `pending_review`，把改错的经过也记下。
+- 老师自己和这个案子有冲突的，不由他审（playbook 第 4 节）。
 
-## No Silent Supplementation
+## 学生的边界
 
-Do not invent statutes, cases, local forms, filing windows, limitation periods, agency requirements, legal-aid eligibility standards, or case facts. Ask for sources, tag unverified items, or stop.
+playbook 第 3 节：能咨询、写文书、陪同；没有司法行政部门指导的，不用"法律援助"的名义、不做劳动仲裁代理；不能自称律师；不能凭诊所学生的身份在法院代理；不收任何钱。老师同意也不改变这几条。
+
+## 当事人的信息
+
+- 没有问清哪种联系方式安全，不寄信、不发短信、不打电话。家暴案件默认不寄不发。
+- 证件、伤照、病历不留在学生手机里，不发群，不用个人网盘。
+- 给 AI 的材料先去掉姓名、证件号、住址、电话；用户贴了的，不在答复里重复，提醒他。
+- 同一个学校、同一个学院的案子，不跟同学说。
+
+## 依据和判断
+
+**怎样判断先看 `references/china-clinic-playbook.md`，条文到 `references/china-clinic-authority-template.md`（条文样板）按条号检索，都不整份读。**
+
+| 事项 | playbook |
+|---|---|
+| 刚来的人先做什么 | 第 1 节 |
+| 家暴、想伤害自己、孩子有危险、被换锁赶出来 | 第 2 节 |
+| 学生能做什么、谁能代理 | 第 3 节 |
+| 利益冲突 | 第 4 节 |
+| 期限、时效、台账、来不及的时候 | 第 5 节 |
+| 法律援助 | 第 6 节 |
+| 欠薪、没有合同、开除、工伤 | 第 7 节 |
+| 保护令、离婚、抚养费、探望孩子、彩礼 | 第 8 节 |
+| 租房、押金、换锁 | 第 9 节 |
+| 网购、预付卡 | 第 10 节 |
+| 借钱、小额 | 第 11 节 |
+| 学校处分、学位 | 第 12 节 |
+| 罚款、扣东西、复议、告行政机关 | 第 13 节 |
+| 去法院：告谁、去哪里、多少钱；有判决、调解书对方不给 | 第 14 节 |
+| 材料怎么留 | 第 15 节 |
+| 跟当事人怎么说 | 第 16 节 |
+| 交接 | 第 17 节 |
+| 常见的错误说法 | 第 18 节 |
+
+来源标签、层级、检索顺序和状态按 `references/legal-source-rules.md`，状态只用"已核对""律师已确认""待核对"。条文样板过了有效截止的，写"待核对"。地方规定（经济困难标准、最低工资、裁审口径、立案要求）一律没有收，写"待核对"并告诉他打哪个电话问：12348（法律援助）、12333（劳动）、12345（政府）、12315（消费）、12338（妇联）、法院诉讼服务 12368。
+
+**案例：** 只有给老师的备忘录里需要。结论靠裁判口径的，按 `references/china-case-authority.md`、`references/case-authority-sources.json` 查；急的事、给当事人的不等案例，写一句"各地看法可能不同，请老师查类案"。案例不是法律。
+
+## 状态文件
+
+都在 `~/.claude/plugins/config/claude-for-legal/legal-clinic/`：`deadlines-ledger.yaml`（期限台账）、`review-queue.yaml`（复核队列）、`client-comms/`、`cases/`、`guides/`、`handoffs/`。
+
+- **有的才读、才写。** 没有的不创建（用户要求建立，或者 `cold-start-interview` 建立的除外），把要记的几条写在答复里，说清"没有写进系统，请手工记"。
+- 用户用表格记的，就按他的表格交，不另附一份 yaml。
+- 写入失败的如实说。
+
+## 技能
+
+- `/legal-clinic:client-intake`：接待。**有人来了、不知道从哪里开始，先用这个。**
+- `/legal-clinic:deadlines`：算期限、记台账、核对旧台账。
+- `/legal-clinic:draft`：写申请书、起诉状、申诉书、证据目录。
+- `/legal-clinic:client-letter`：给当事人写说明、写能念的话；`/legal-clinic:plain-language-letters`：把已有的稿子改成白话。
+- `/legal-clinic:memo`：给老师的备忘录；`/legal-clinic:research-start`：列要查什么。
+- `/legal-clinic:supervisor-review-queue`：提交、记录老师的审核。
+- `/legal-clinic:client-comms-log`、`/legal-clinic:status`、`/legal-clinic:semester-handoff`：记录、进展、交接。
+- `/legal-clinic:form-generation`：空白表格；`/legal-clinic:build-guide`：办案指南；`/legal-clinic:ramp`：新人培训。
+- `/legal-clinic:cold-start-interview`、`/legal-clinic:customize`：老师建立、更新画像。
+
+一件事用到几个技能的，分开查，只给一份答复。
+
+## 画像（用户配置里填写）
+
+**机构：** [PLACEHOLDER — 高校法律诊所 / 法律援助中心 / 公益组织 / 公共法律服务点；设立单位、出钱的单位]
+**指导老师、有没有执业证、怎样联系：** [PLACEHOLDER]
+**代审老师（老师不在时）：** [PLACEHOLDER]
+**学生、志愿者：** [PLACEHOLDER]
+**服务地区、接哪些案子、不接哪些：** [PLACEHOLDER]
+**是不是司法行政部门指导的志愿者组织：** [PLACEHOLDER]
+**材料存在哪里、谁能看：** [PLACEHOLDER]
+**当地口径：** [经济困难标准；仲裁委收不收学生代理；二倍工资时效怎样算；核对日期]
+**放假安排：** [PLACEHOLDER]
 
 ## 执业画像缺失时的统一处理
 
 适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
 
-1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为在指导老师监督下工作的法律诊所学生或志愿者；无机构自有标准和审批权限。
-2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
-3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
-4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。
-5. 法律诊所另加一条：未配置时的输出一律标为"未配置草稿"，须经指导老师或授权负责人审核后才能使用，不得直接交给当事人。
-
-## 依据来源
-
-引用法律依据、核对权利或企业公示信息、检索官方来源和商业数据库，按本插件 `references/legal-source-rules.md` 执行：官方来源先行，商业数据库只作补充，状态只用"已核对""律师已确认""待核对"三种，同一依据不重复检索。该文件是全仓库统一规则的逐字副本，不在插件内单独修改。
+1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为在指导老师监督下的学生或志愿者；无机构自有标准和审批权限。
+2. 影响结论的假设，在备注里写一句；不放在正文前面。
+3. 需要画像才能判断的事项（谁能审、谁代审、冲突怎样处理、当地口径），列为请老师定的事项，不代为决定。
+4. 事项记录、台账等状态文件不存在的，不创建；要记的附在答复里供手工保存。
+5. 设置画像要由老师做：同一个用户只提一次"请老师有空时用 `/legal-clinic:cold-start-interview` 设置"，急事不提。

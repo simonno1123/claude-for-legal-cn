@@ -1,34 +1,32 @@
-# Legal Clinic deadline ledger - China Mainland
-#
-# Operational record for /legal-clinic:deadlines.
-# The skill tracks deadlines but does not finally calculate legal time limits.
-# Student computes from source documents and governing rules; supervisor confirms.
+# 法律诊所期限台账（中国大陆）
+# /legal-clinic:deadlines 读写的记录。日子当场算出来，写明算法，由老师确认；没有确认以前也按它安排。
 
 default_deadline_policy:
   jurisdiction: China Mainland
   warning_days: [30, 14, 7, 3, 1]
   manual_review_required: true
-  no_ai_final_calculation: true
-  note: "期限规则需按具体案由、程序、送达方式、当地机关要求和复核人意见确认。"
+  note: "先按最早的算法填日期；confirmed_by 为空的是初步算法，照它安排，请老师确认。"
 
 deadlines: []
 
-# Entry schema:
-# - id: "case-short-deadline-YYYYMMDD"
+# 每条的字段：
+# - id: "案件简称-期限-YYYYMMDD"
 #   case_id: ""
-#   case_name: ""
-#   matter_type: "labor_arbitration | labor_inspection_complaint | wage_arrears_complaint | civil_litigation | administrative_reconsideration | administrative_litigation | consumer_complaint | legal_aid_application | other"
-#   deadline_type: "limitation | filing | evidence | hearing | appeal | correction | complaint | service | other"
-#   description: ""
-#   due_date: "YYYY-MM-DD | VERIFY"
-#   source: "notice/statute/document/user-provided source"
-#   source_verified: false
-#   owner_student: ""
-#   supervisor: ""
-#   status: "upcoming | due_soon | overdue | completed | closed"
-#   warning_days: [30, 14, 7, 3, 1]
-#   warnings: []
-#   created_at: "YYYY-MM-DD"
-#   updated_at: "YYYY-MM-DD"
-#   review_required: true
+#   case_name: ""            # 案件简称，不写全名
+#   matter_type: "labor_arbitration | labor_inspection_complaint | work_injury | civil_litigation | enforcement | family | protection_order | consumer_complaint | tenancy | campus_appeal | administrative_reconsideration | administrative_litigation | legal_aid_application | other"
+#   deadline_type: "limitation | filing | appeal | evidence | hearing | correction | enforcement | complaint | other"
+#   description: ""          # 要交什么、交到哪里
+#   start_event: ""          # 哪天收到什么、发生什么（从哪天数）
+#   start_date: "YYYY-MM-DD"
+#   how_computed: ""         # 几天、从第二天数、依据哪一条
+#   due_date: "YYYY-MM-DD | VERIFY"   # VERIFY 只用在起算日还没有发生的
+#   verify_by: ""            # due_date 是 VERIFY 的，谁、哪天核
+#   finish_by: "YYYY-MM-DD"  # 建议办完的日子，避开放假
+#   source: ""               # 文书名称 / 当事人说的 / 条文
+#   confirmed_by: ""         # 哪位老师、哪天确认
+#   owner: ""
+#   backup_owner: ""         # 放假、交接时谁盯
+#   status: "upcoming | due_soon | overdue | completed | pending_close | closed"
+#   proof: ""                # 交了以后的回执、日戳
+#   old_due_date: ""         # 重算以前台账写的
 #   notes: ""

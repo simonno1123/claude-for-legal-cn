@@ -1,83 +1,34 @@
 ---
 name: semester-handoff
 description: >
-  生成中国法律诊所学期/人员交接备忘录。读取活动案件、期限台账、沟通记录和
-  复核队列，输出每案交接和班级总览，并进入导师/律师复核。
-argument-hint: "[semester] [--case <case_id> | --cohort]"
+  学期、人员交接：先把台账逐条重算，再写给老师的总表、每个案子一页、放假谁盯哪一天、材料怎样交、给当事人的话。
+argument-hint: "[台账、各案情况、哪天放假、交给谁]"
 ---
 
-# /legal-clinic:semester-handoff
+# /semester-handoff
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read:
+先读 `references/china-clinic-playbook.md` 第 17 节和第 5 节，再看案子对应的几节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/cases/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-```
+## 怎样做
 
-Write:
+1. **先按 `deadlines` 的 recheck 重算全部期限。** 三天内到期的，写在答复第一段，今天就办，不等交接写完。
+2. 看范围：从今天到接手的人上手以后两周，**放假里的日子全部列出来。**
+3. 逐个案子看：是不是真的能结案；"等材料"停着的有没有期限；以前跟当事人说错过什么。
+4. 放假安排：每个日子谁盯、电话转给谁、找哪位老师，请老师写名字。要走的人不排。
+5. 材料：当面点交、签字；不发群；要走的人确认对方收全了再删。
+6. 用户没有说接手人的，写"请老师指定"。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/[semester]/[case_id].md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/[semester]/_summary.md
-```
+## 给什么
 
-## Workflow
+- **答复：** 今天做什么 → 算错和漏掉的 → 能在放假以前交掉的 → 他问的几件事。
+- **给老师的总表：** 一张表，案子、最晚哪天、建议哪天办、要老师定什么、建议。然后放假安排。
+- **每个案子一页：** 最近的期限（第一行）；到哪一步；下一步；跟当事人说过什么；材料在哪里；要老师定什么；接手的人先看哪一份。
+- **核对过的台账，** 原来的列不动。
+- **给当事人的话，** 一个人一段，写换谁联系、哪天前要做什么。老师批准以后发；有期限的今天先口头说。
+- 用户没有要、但明天就要用的文书。
 
-1. Require an active-case list. If none exists, ask; do not invent cases.
-2. Map outgoing student to incoming student. If unknown, mark `TBD - supervisor to assign`.
-3. For each active case, gather:
-   - posture,
-   - open deadlines,
-   - completed work,
-   - open evidence/materials,
-   - recent communications,
-   - review queue status,
-   - client relationship notes,
-   - first-week priorities.
-4. Generate per-case handoff memo.
-5. Generate cohort summary.
-6. Submit handoff package to `review-queue.yaml` as `pending_review`.
+## 不做
 
-## Per-Case Memo
-
-```markdown
-# Case Handoff
-
-Case ID:
-Matter type:
-Outgoing student:
-Incoming student:
-Supervisor:
-
-## Current Posture
-## Pending Deadlines
-## Work Completed
-## Open Issues
-## Documents / Evidence Location
-## Client Communications Summary
-## Review Queue Items
-## Supervisor Flags
-## First-Week Priorities
-```
-
-## Cohort Summary
-
-```markdown
-# Cohort Handoff Summary
-
-Active cases:
-Cases with deadlines in 30 days:
-Unassigned incoming owners:
-Cases requiring supervisor decision:
-Training topics for next cohort:
-```
-
-## Blocking Rule
-
-Handoff memos may not be released as final to incoming students until reviewed. Case closure must always be separately approved.
+不替老师决定起诉、上诉、结案；不把学生的名字写成出庭的人。
