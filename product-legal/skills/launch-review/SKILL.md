@@ -113,6 +113,6 @@ argument-hint: "[PRD 文件 / 产品说明 / 截图 / 上线工单 / 营销素�
 [收款、发布、投放、下架、对外回复]
 ```
 
-第五栏"质量和召回"每次都看：没有实物的，写一句"没有实物，不涉及"。个人信息、算法先给初步结论再转 `/privacy-legal`、`/ai-governance-legal`，不只写"另行处理"。
+第五栏"质量和召回"每次都看：没有实物的，写一句"没有实物，不涉及"。个人信息、算法先给初步结论再转 `/privacy-legal:use-case-triage`、`/ai-governance-legal:use-case-triage`；要不要备案、登记转 `/ai-governance-legal:security-assessment`，不只写"另行处理"。
 
 修改本技能后，用 `references/test-cases-cn.md` 的 Case 1、3—6、8—16、32、38—40、45 核对。
