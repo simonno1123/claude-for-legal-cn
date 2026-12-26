@@ -1,44 +1,34 @@
 # Regulatory Legal（中国监管合规定制版）
 
-本插件面向中国企业法务、合规、内控和监管事务团队，用于跟踪中国人大、国务院、部委、地方政府、监管机关发布的法律法规、部门规章、规范性文件、监管问答、征求意见稿和执法动态，并转化为内部制度修订、整改任务、征求意见反馈决策和可关闭的整改台账。
+给企业法务、合规、内控用：看新规跟公司有没有关系，制度要不要改，征求意见稿怎样提意见，整改台账怎样管，收到责令改正、处罚告知怎样应对。
 
-## 核心命令
+## 从哪里开始
 
-| 命令 | 用途 |
+| 你手里有什么 | 用哪个 |
 |---|---|
-| `/regulatory-legal:cold-start-interview` | 建立中国监管画像、行业标签、来源清单和重大性阈值 |
-| `/regulatory-legal:reg-feed-watcher` | 生成中国监管动态摘要 |
-| `/regulatory-legal:policy-diff` | 将新规与内部制度/流程/模板做差异分析 |
-| `/regulatory-legal:gaps` | 维护监管差距和整改任务台账 |
-| `/regulatory-legal:gap-surfacer` | 提醒高风险差距、期限和需升级事项 |
-| `/regulatory-legal:comments` | 评估征求意见稿是否反馈，并起草内部意见 |
-| `/regulatory-legal:policy-redraft` | 生成制度修订建议稿 |
-| `/regulatory-legal:matter-workspace` | 按监管专项或整改项目建立工作台 |
-| `/regulatory-legal:customize` | 局部更新监管来源、阈值、Owner 和模板 |
+| 监管局来检查了；责令改正通知书；处罚告知书、决定书 | `/regulatory-legal:enforcement-response` |
+| 一堆公众号、网站上的动态，不知道哪些要管 | `/regulatory-legal:reg-feed-watcher` |
+| 一份新规，一份公司制度 | `/regulatory-legal:policy-diff` |
+| 要把制度改出来 | `/regulatory-legal:policy-redraft` |
+| 征求意见稿；已经发布、要求不合理的文件 | `/regulatory-legal:comments` |
+| 整改台账，要关、要排人 | `/regulatory-legal:gaps` |
+| 想给一个专项单独建档 | `/regulatory-legal:matter-workspace` |
+| 第一次用，想把公司情况记下来 | `/regulatory-legal:cold-start-interview`（以后用 `customize` 改） |
 
-## 状态化工作流
+不建画像也能用。`gap-surfacer` 是几个技能共用的台账字段说明，不用单独运行。
 
-本插件的 v1 Faithful Port 工作流不是一次性摘要，而是闭环：
+## 带了什么依据
 
-```text
-reg-feed-watcher -> policy-diff -> gaps/gap-surfacer -> comments -> policy-redraft -> close/risk-accept
-```
+- `references/china-regulatory-authority-template.md`：条文样板。立法法、行政处罚法、行政强制法、行政许可法、行政复议法和实施条例、行政诉讼法、优化营商环境条例、公平竞争审查条例和实施办法、行政法规和规章两部制定程序条例、政府信息公开条例、行政执法监督条例、民营经济促进法，市场监管总局的处罚程序、听证、裁量、违法所得、公示、信用修复、失信名单、投诉举报、食品监督检查规定，网信部门执法程序规定，国务院关于涉企检查、规范性文件、行政处罚的几份文件，2027 年放假通知；民事诉讼法、食品安全法、劳动合同法只收用得到的几条。官方原文，2026-12-25 核对，**有效截止 2027-01-24**，过期要重新核对。
+- `references/china-regulatory-playbook.md`：怎样判断。
+- `references/legal-source-rules.md`：依据来源规则（全仓库统一副本，不单独修改）。
+- `references/test-cases-cn.md`：回归用例。
 
-- `cold-start-interview` 建立监管画像、制度库索引、重大性阈值和 Owner；制度库索引记在监管画像（`~/.claude/plugins/config/claude-for-legal/regulatory-legal/CLAUDE.md`）的"制度库索引"一节。
-- `reg-feed-watcher` 发现监管动态并按重大性分流。
-- `policy-diff` 将监管要求映射到内部制度并生成 gap。
-- `gaps` 和 `gap-surfacer` 维护整改生命周期，直到关闭或风险接受。
-- `comments` 跟踪征求意见稿是否反馈、截止日期和提交状态。
-- `policy-redraft` 只生成制度修订建议稿，不修改源制度，不自动关闭 gap。
+**没有收的：** 各行业实体法和罚款幅度（贴原文，或者用相应插件的样板）；各省裁量基准、听证数额、免罚清单；税务、海关、证券、金融、生态环境等机关自己的处罚程序。
 
-## 默认资料源
+## 用的时候注意
 
-- 国家法律法规数据库、中国人大网、国务院、司法部。
-- 国家网信办、市场监管总局、工信部、人社部、财政部、人民银行、金融监管总局、证监会、海关总署、国家知识产权局。
-- 最高人民法院、最高人民检察院。
-- 地方人大、地方政府、地方主管部门官网。
-- 用户提供的内部制度、合规台账、监管函、处罚决定、问答或征求意见稿。
-
-## 输出边界
-
-所有输出均为内部监管合规分析初稿。对外提交征求意见、监管回复、整改报告、承诺书、备案/申报材料，或关闭整改项、作出风险接受前，必须经企业法务、合规负责人或中国执业律师复核。
+- 所有输出都是初稿，要律师或者企业法务看过。交给机关的文书由你们自己盖章、提交。
+- 它不会替你写假的整改结果，也不会把没有权限的人同意的事记成"已接受风险"。
+- 它不会覆盖你的正式制度，只另存一份送审稿。
+- `reg-change-monitor` agent 只能读到网页转述，它给的条文和日期都要打开官网核对。

@@ -9,7 +9,7 @@
 - Marketplace 改为 `claude-for-legal-cn`，默认插件清单移除仅面向境外法研究的第三方插件。
 - 12 个一线插件的 `plugin.json` 和 marketplace 展示名/描述改为中国法律实务语境。
 - 12 个一线插件的 `CLAUDE.md` 注入“中国法律本地化规则”，默认法域为中华人民共和国大陆地区法律。
-- 当前 12 个根模块共有 166 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 173（2026-12-25 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）。
+- 当前 12 个根模块共有 167 个根级可发现 Skill；连同 `corporate-legal/phase-2/skills/` 中由根级 wrapper 暴露的 7 个历史实现文件，仓库内第一方 `SKILL.md` 物理文件总数为 174（2026-12-25 清点）。上述 Skill 均纳入中国法域、引用规则和人工确认门检查；新增项为 Phase 1.5 根级 `product-legal/launch-tracker`，以及 `litigation-legal/enforcement-review`（2026-11-23）、`privacy-legal/pi-rights-request`（2026-12-10）、`privacy-legal/pi-incident-response`（2026-12-25）、`product-legal/product-incident-response`（2026-12-25）、`regulatory-legal/enforcement-response`（2026-12-25）。
 - 保留并接入 `references/china-legal-standards.md` 作为全局中国法引用、来源、审阅和争议解决规范。
 - 12 个第一方插件均位于根目录并进入默认 Marketplace；不存在 10+2 或教育/公益模块降权。
 - 12 个根模块 `.mcp.json` 不声明任何连接器（2026-12-09，测试报告 S2）；法律数据库由使用者本机接入授权 MCP（CONNECTORS.md 第七节），仓库内 `legal-data` 为可选自部署样例。
@@ -46,7 +46,7 @@
 | `product-legal` | **PHASE 1 + 1.5 VALID**：中国产品审查、本地 matter lifecycle、launch tracker 和人工 review queue 已完成；外部自动监控仍为 Phase 2 | 已完成/Active |
 | `ai-governance-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国 AI 治理主线改造，覆盖生成式 AI、算法推荐、深度合成、公众服务、备案/安全评估触发、内容安全、训练数据合法性、个人信息/PIPIA、供应商禁训/留存/跨境、企业 AI 使用制度和 AI 系统台账 | 已完成 |
 | `commercial-legal` | **PHASE 1 + 1.5 VALID**：中国商事合同主线、本地 matter lifecycle、deviation log、proposal threshold、renewal history 和去重已完成；外部系统连接器仍为 Phase 2 | 已完成/Active |
-| `regulatory-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国监管合规主线改造，覆盖国家法律法规数据库、中国人大、国务院、部委、地方政府、规范性文件、监管问答、征求意见稿、执法案例、政策差异分析、整改台账和制度修订 | 已完成 |
+| `regulatory-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国监管合规主线改造，覆盖国家法律法规数据库、中国人大、国务院、部委、地方政府、规范性文件、监管问答、征求意见稿、执法案例、政策差异分析、整改台账和制度修订；2026-12-25 加行政检查、责令改正、处罚应对和通用条文样板 | 已完成 |
 | `law-student` | **PHASE 1 BASELINE COMPLETE**：根级法考、请求权基础、法条体系、案例研习和法律写作训练 | 已完成 |
 | `legal-clinic` | **PHASE 1 BASELINE COMPLETE**：根级法律援助、12348、高校诊所、导师复核和执业边界 | 已完成 |
 | `legal-builder-hub` | **PHASE 1 BASELINE PARTIAL COMPLETE**：技能 QA、静态来源审查、变更计划和 MCP 安全边界已具备；物理安装/更新/回滚/禁用/卸载为 Phase 2 | 已完成基线/已登记 Phase 2 |
