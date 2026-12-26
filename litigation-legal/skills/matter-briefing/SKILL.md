@@ -11,7 +11,7 @@ argument-hint: "[案件名称或 slug]"
 
 - 不使用 US pleadings/discovery/trial 默认阶段。
 - 默认阶段：诉前、立案、送达、答辩、举证、证据交换/庭前会议、开庭、一审判决、二审、再审、执行、结案。
-- 调用 `references/china-litigation-core-rules.md`。
+- 调用 `references/china-litigation-core-rules.md`。程序期间按 `court-order-triage` 的“期限计算”一节算出届满日，写进“一句话状态”；管理层问“什么时候前决定”的，回答这个日期，并留出准备材料的时间。
 - 保留每个分析 Ref 的版本和 `candidate`、`reviewed-approved`、`reviewed-rejected`、`superseded`、`unresolved` 状态；不得静默升级或省略限制。
 - 同时展示有利与不利事实、相反依据、证明/证据缺口、来源现行有效性和待人工决定；不得输出胜率、裁判预测、自动诉讼策略或法律意见。
 
