@@ -7,7 +7,7 @@ argument-hint: "[用户请求/客服工单/账号信息/处理记录]"
 
 # /dsar-response
 
-> 兼容命令：本命令已由 `/privacy-legal:pi-rights-request` 取代。收到查阅、复制、更正、补充、删除、撤回同意、注销账号或自动化决策说明请求时，按 `skills/pi-rights-request/SKILL.md` 的全部规则、时限与例外和输出格式处理；本文件仅保留路由兼容。
+> 兼容命令：本命令已由 `/privacy-legal:pi-rights-request` 取代。收到查阅、复制、更正、补充、删除、撤回同意、注销账号或自动化决策说明请求时，按 `skills/pi-rights-request/SKILL.md` 的全部规则和输出格式处理；本文件仅保留路由兼容。
 
 ## 强制规则
 
