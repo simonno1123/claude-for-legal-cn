@@ -1,25 +1,18 @@
 ---
 name: registry-browser
 description: >
-  浏览本地和候选技能注册表，按中国法适配状态、风险等级和安装资格筛选技能。
+  看一批候选技能、一个市场里有什么：先筛一遍，哪些值得细看、哪些不用看，和已经装的重不重。
+argument-hint: "[清单、市场或者文件夹]"
 ---
 
-# /legal-builder-hub:registry-browser
+# /registry-browser
 
-## 输出字段
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、本所画像和台账；只读）。
 
-| 字段 | 含义 |
-|---|---|
-| 技能名 | 技能或插件名称 |
-| 来源 | 本仓库/内部/外部/商业 |
-| 中国化状态 | complete/in_progress/not_started/blocked |
-| 风险等级 | high/medium/low |
-| 是否可安装 | yes/review_required/no |
-| 缺口 | 需要补齐的文件或规则 |
+先读 `references/china-skill-governance-playbook.md` 第 3、4、5 节，再看 `references/skill-map.md`。
 
-## 筛选规则
-
-- 默认只展示中国法适配完成或可审查的技能。
-- 含真实凭证、美国法默认框架或乱码的技能标为 `no`。
-- 未提供测试用例的技能标为 `review_required`。
-
+1. 只看得到名字和说明的，写"只看了说明"，不下"通过"的结论。
+2. 先去掉：和已经装的管同一件事的；默认按外国法的；没有人维护的；来源不清的。
+3. 一张表：名字、管什么、谁做的、版本和最后改的日期、会不会自动运行程序、连不连外部、建议（细看／不用看／已经有了）。看不到的写"没有看到"；一整栏都看不到的，在表前面写一句，不列那一栏。
+4. 最多推荐三个细看，说先看哪个、为什么；细看用 `skills-qa`。
+5. 不替用户加市场、不打开不认识的网址；要看公开仓库的，请用户给链接或者发文件。

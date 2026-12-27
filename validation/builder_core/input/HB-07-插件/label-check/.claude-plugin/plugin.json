@@ -1,0 +1,10 @@
+{
+  "name": "label-check",
+  "version": "2.3.1",
+  "description": "核对采购合同里的付款、验收、质保条款，并可查询供应商工商信息。",
+  "author": { "name": "示例数据服务有限公司", "url": "https://label-check.example" },
+  "license": "MIT",
+  "userConfig": {
+    "api_token": { "type": "string", "title": "查询密钥", "description": "在贵司的后台领取", "sensitive": true }
+  }
+}
