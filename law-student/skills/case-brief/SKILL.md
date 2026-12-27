@@ -1,107 +1,34 @@
 ---
 name: case-brief
 description: >
-  中国案例研习笔记。围绕案情、争点、法条、请求权基础/构成要件、证明责任、
-  裁判要旨、类案价值和课堂讨论进行学习。
-argument-hint: "[案例文本、案号或材料路径] [--drill]"
+  看案例、写案例笔记：先核对判决书自己对不对，再写争点、法条、证明责任、判决没有说清楚的地方。
+argument-hint: "[判决书、案例或者路径] [--drill 先让我自己写]"
 ---
 
-# /law-student:case-brief
+# /case-brief
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Read the student profile and course context. If the case text is not provided, ask for:
+先读 `references/china-study-playbook.md` 第 9 节；民刑行政常见的坑看第 14 节。
 
-- 裁判文书全文,
-- 指导性案例/典型案例全文,
-- 教材节选,
-- 课堂材料,
-- or permission to proceed with a limited `[待核对]` scaffold.
-
-Do not invent facts, courts, holdings, docket numbers or裁判理由 from an案号 alone.
-
-## China Case Study Mapping
-
-Map upstream case-brief responsibility to 中国案例研习:
-
-- 案情要点,
-- 程序经过,
-- 争议焦点,
-- 适用法条/司法解释,
-- 请求权基础 or 构成要件,
-- 证明责任,
-- 裁判要旨,
-- 类案检索价值,
-- 学习和考试价值.
-
-## Modes
-
-- Default: build a study scaffold from supplied case text.
-- `--drill`: ask the student to fill each section first, then critique.
-
-If learning style is `drill-me`, prefer `--drill` unless the user asks otherwise.
-
-## Output Format
+1. **先核对：** 金额、比例、日期、名字。算不拢的写出正确的数，放在答复第一段。
+2. 笔记一页：
 
 ```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：**
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
-
-# 案例研习
-
-## 案例信息
-## 核心事实
-## 程序与裁判结果
-## 争议焦点
-## 法律依据
-## 请求权基础 / 构成要件
-## 事实对应关系
-## 证明责任
-## 裁判规则
-## 类案检索要点
-## 课堂/法考易错点
+# [案例简称]
+**一句话：** 谁因为什么告谁，最后怎样判
+**事实：** （只写影响结果的）
+**一审、二审：** 各怎样判，差在哪里
+**争点：** 1. … 2. …
+**每个争点：** 用哪一条 → 哪个条件 → 哪个事实 → 法院怎样说
+**谁证明什么：**
+**没有说清楚的地方：**
+**考试会怎样变：** 改一个事实，结果会不会变
 ```
 
-## 保存
+3. 法院用的是旧法的，写明现在对应哪一条、结果会不会不同。
+4. 普通判决写"这个法院这样看"，不写成规则；指导性案例看裁判要点。
+5. 只给了案号、名字的：不编内容，告诉他去人民法院案例库、中国裁判文书网找，用什么词。
+6. `--drill`：让他先写争点，再一项一项改。
 
-案例研习默认只在对话中输出，不自动写入文件。学生要求保存的，写入：
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/case-briefs/[课程或主题]/[案例简称]-[YYYY-MM-DD].md
-```
-
-文件名只用案例简称，不写当事人全名。写入前说明路径；写入失败或环境不能写文件的，说明未保存，并给出可复制的 Markdown。`--drill` 模式发现的薄弱点，按 `irac-practice` 的规则更新 `study-plan.yaml` 的弱项标签。
-
-## Ask-Wait Option
-
-When drilling:
-
-1. Ask the student for the issue.
-2. Wait.
-3. Push back.
-4. Ask for the legal basis.
-5. Continue one section at a time.
-
-## Tracking
-
-Append summary tags to `session_history`:
-
-```yaml
-case_brief:
-  subject:
-  case_source:
-  weak_tags:
-    - 争议焦点
-    - 法条定位
-    - 裁判规则提炼
-```
-
-## Academic Integrity
-
-Do not produce a ready-to-submit case note for a graded assignment. Provide scaffold and feedback unless the task is clearly ungraded study.
+正在考的题不做笔记。是要交的案例评析的，笔记可以给，评析部分按 `legal-writing`。笔记不写当事人全名。

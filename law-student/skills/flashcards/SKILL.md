@@ -1,82 +1,29 @@
 ---
 name: flashcards
 description: >
-  生成、更新和复习中国法条、概念、构成要件、期限、易混点和错题卡片。
-  使用 Leitner-style buckets 并写入学习状态。
-argument-hint: "[科目或专题] [--generate | --drill | --session <n>]"
+  做卡片、复习卡片：一张一件事，答案短、带条号和例外；按间隔复习。
+argument-hint: "[科目或者专题] [--generate 做卡片 | --drill 考我 | --session <张数>]"
 ---
 
-# /law-student:flashcards
+# /flashcards
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Read:
+先读 `references/china-study-playbook.md` 第 10、14 节；从旧书、旧笔记做卡片的加第 5 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/flashcards/
-```
-
-If no profile exists, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
-
-## Card Types
-
-- 法条定位卡: question asks where the rule comes from.
-- 构成要件卡: front asks for elements; back gives element map and易错点.
-- 请求权基础卡: front gives fact pattern; back asks claim basis and defenses.
-- 程序期限卡: front asks deadline, trigger and consequence.
-- 易混点卡: compare two similar concepts.
-- 错题卡: derived from session_history error tags.
-
-## Modes
-
-- `--generate`: generate cards from supplied material or weak tags.
-- `--drill`: ask cards one at a time, wait for answer, then reveal.
-- `--session <n>`: run N cards and update buckets.
-
-## Card Format
+1. **一张只问一件事，** 问题写具体，答案不超过三行，带条号；有例外的写例外。答案逐张查过条文，没有查的标"待核对"。
+2. 先从他的错题做，再做容易混的、数字类的。他说了张数的照张数。
+3. 围绕一个案例做的，至少一半是换了案子也用得上的。
+4. 默认给表格，手机上看得清、也能导入记忆软件：
 
 ```markdown
----
-subject:
-topic:
-source:
-bucket: 1
-last_seen:
-next_review:
-error_tags: []
----
-
-Q:
-A:
-Why it matters:
-Verify:
+| 问 | 答 | 依据 | 容易错在哪里 |
+|---|---|---|---|
+| 没有约定保证方式，是哪一种保证？ | 一般保证 | 民法典第686条 | 旧担保法是连带，2021 年以前的书会写反 |
 ```
 
-Use `[待核对]` on any statute, article number or case rule that is not confirmed from user materials or legal-data.
+   他要打印、遮住答案背的，问和答分两张表。
 
-## Drill Flow
-
-1. Show front only.
-2. Wait for the student's answer.
-3. Reveal back and critique.
-4. Move bucket:
-   - correct and confident: +1,
-   - partially correct: stay,
-   - wrong: bucket 1.
-5. Write updated card metadata where possible.
-
-## Persistence
-
-Store per subject:
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/flashcards/[subject]/cards.md
-```
-
-Append session score to `session_history` and update weak tags in `study-plan.yaml`.
-
-## Academic Integrity
-
-Cards are memory aids. Do not convert them into complete answer scripts for graded tasks.
+5. `--drill`：一次一张，等他答，再翻。答对的往后放一档，答一半的不动，答错的回到第一档。间隔 1、3、7、14、30 天。
+6. 有 `flashcards/` 的写入 `[科目].md`，表后面加两列"第几档""下次哪天"；没有的附在答复里。
+7. 法律改了的，旧卡片要改，不能只加新的：更新时先对照 `references/currency-watch.md`。

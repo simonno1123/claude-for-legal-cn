@@ -1,72 +1,21 @@
 ---
 name: cold-call-prep
 description: >
-  中国法课堂提问准备。针对案例、章节或法条主题，训练学生用自己的话回答
-  老师追问，并记录薄弱点。
-argument-hint: "[课程主题、案例或章节] [--drill-me | --outline-first]"
+  准备上课被提问、课堂讨论、答辩：列老师会问的，给提示要点；时间短的直接给成品。
+argument-hint: "[案例、章节或者论文题目] [--outline-first 先给全部 | --drill-me 一个一个问我]"
 ---
 
-# /law-student:cold-call-prep
+# /cold-call-prep
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Read profile, current courses and materials:
+先读 `references/china-study-playbook.md` 第 9 节；要练的加第 12 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-```
+1. 是正在进行的口试、答辩、考试的，不帮。**看他还有多少时间。** 只剩几小时、说了不要一问一答的，全部直接给；还有几天、想练的，一个一个问。没有说的，先全部给，末尾问要不要练。
+2. 开头三十秒能说完的案情，写成要点，不写成稿子。
+3. 问题六到十个，从浅到深：事实是什么 → 法院为什么这样判 → 用的哪一条、哪个词 → 改一个事实呢 → 反对的理由 → 你同意吗。**问题和提示分开，** 提示写要点和条号，不写可以背的整段。
+4. 案例里的数字、说法有错的，告诉他，可以在课上主动讲。
+5. 写一句被问倒了怎样说："这一点我没有想清楚，我的初步想法是……"
+6. 写清今晚先看哪三个。
 
-If the case or chapter text is not provided, ask the student to paste it, provide a path, or authorize use of model knowledge with `[待核对]` tags. Do not invent case facts.
-
-## Workflow
-
-1. Confirm course, teacher style if known, and whether this is class prep or graded assessment.
-2. Build a prep map:
-   - 30-second factual summary,
-   - legal relationship,
-   -争议焦点,
-   - governing statutes/judicial interpretations,
-   - request basis or elements,
-   - likely defenses and proof issues,
-   - policy or doctrinal tension.
-3. Run Ask-Wait-Pushback:
-   - Ask one likely teacher question.
-   - Wait.
-   - Give concise feedback.
-   - Ask one follow-up.
-4. Close with a short checklist for review before class.
-
-## Output Scaffold
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
-
-# Cold-Call Prep
-
-## One-Minute Map
-## Likely Questions
-## Drill Log
-## Need-To-Verify
-## Before Class
-```
-
-## Anti-Ghostwriting Boundary
-
-Do not script a memorized full answer for the student to recite. Give prompts, issue maps and feedback on the student's own answers.
-
-## Tracking
-
-Write a session note to:
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/
-```
-
-Use tags such as `案情概括`, `法条定位`, `争点提炼`, `追问抗压`, `证明责任`.
+**论文答辩：** 问题围绕他自己的论文：为什么选这个题、和别人有什么不同、最弱的一段、有没有新法影响、数据从哪里来。他答不出自己论文里的内容的，告诉他先把那一段读懂。
