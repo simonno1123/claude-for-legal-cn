@@ -9,7 +9,7 @@ argument-hint: "[视角：债权人/公司/转让人/受让人/董事；章程�
 
 ## 引用规则
 
-- **依据。** 先查 `references/china-company-authority-template.md`（公司法条文样板），在有效截止以前直接引用，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。结论取决于裁判实践的，按 `CLAUDE.md`“案例核查”处理。
+- **依据。** 先查 `references/china-company-authority-template.md`（公司法条文样板），在有效截止以前直接引用，状态写"已核对"（样板开头注明补收、另有写法的，按样板的写法）；没有收的按 `references/legal-source-rules.md` 核对。结论取决于裁判实践的，按 `CLAUDE.md`“案例核查”处理。
 - 不套用旧公司法口径，也不引用没有正式发布的司法解释征求意见稿。
 - 催缴、失权、除名、减资、修改章程、起诉、保全、申请追加，都要由执业律师或企业法务确认以后办理。
 
