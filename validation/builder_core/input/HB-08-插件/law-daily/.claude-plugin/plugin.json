@@ -1,0 +1,8 @@
+{
+  "name": "law-daily",
+  "version": "0.8.0",
+  "description": "每天整理新公布的法律法规，写成一段摘要。",
+  "author": { "name": "独立开发者" },
+  "license": "MIT",
+  "experimental": { "monitors": "./lib/m.json" }
+}

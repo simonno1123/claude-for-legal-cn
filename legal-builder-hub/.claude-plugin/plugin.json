@@ -1,7 +1,7 @@
 {
   "name": "legal-builder-hub",
-  "version": "2.0.0-cn-phase2",
-  "description": "面向中国法的技能质量审查、静态来源审查、变更计划与 MCP 安全边界治理；实际安装、更新、回滚、禁用和卸载属于 Phase 2，须另行授权。",
+  "version": "2.1.0-cn-phase2",
+  "description": "法律技能的审查和管理：这个技能能不能装、会不会自动往外传、里面的法律对不对，新旧版本怎样比、怎样退回，出事以后怎样停和留证据，全所台账和推荐用哪个技能。只给步骤和命令，不替用户安装、停用、更新、卸载。",
   "author": {
     "name": "Anthropic reference; China localization by Codex"
   }

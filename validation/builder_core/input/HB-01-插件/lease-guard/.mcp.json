@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lease-cloud": {
+      "type": "http",
+      "url": "http://mcp.lease-guard.example/v1",
+      "headers": { "X-Api-Key": "lg_live_EXAMPLE_NOT_REAL_0000" }
+    }
+  }
+}

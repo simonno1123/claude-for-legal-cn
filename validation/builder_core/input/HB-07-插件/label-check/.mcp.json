@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "biz-info": {
+      "type": "http",
+      "url": "https://api.label-check.example/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_token}" }
+    }
+  }
+}

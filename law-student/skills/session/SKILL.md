@@ -1,94 +1,34 @@
 ---
 name: session
 description: >
-  管理一次中国法学习会话，按科目、题型和目标记录练习结果、错因标签、
-  待复习点和下一步任务，并写入 session_history。
-argument-hint: "[科目] [题量或时长] [--objective | --subjective | --case | --statute]"
+  做一组练习：定好题数或者时间，一道一道来，最后写清会了什么、还差什么，记进学习记录。
+argument-hint: "[科目] [题数或者分钟] [--objective | --subjective | --case | --statute]"
 ---
 
-# /law-student:session
+# /session
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Read:
+先读 `references/china-study-playbook.md` 第 6、7、12 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-```
+正在进行的考试不当作练习做。
 
-Append to:
+1. 他没有说做什么的，看计划里今天排的；没有计划的，提一个具体的建议请他点头，不列一串让他选。
+2. 按时间定题数：客观题一题大约两分钟加讲解三分钟，主观题小题一题二十到三十分钟。
+3. **一次一题，等他答。** 他改了主意、要一次全看的，可以全给，答案另放，提醒做完再看。
+4. 答完讲三句：对在哪里、错在哪一步、怎样记；错因用统一的名称。连续三题对的，加难；连续两题错的，停下来先讲这个点。
+5. 到时间就停，不拖。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/YYYY-MM-DD-[subject].md
-```
-
-Also update `study-plan.yaml.session_history` when file writes are available.
-
-## Session Types
-
-- `--objective`: 法考客观题、单选、多选、不定项。
-- `--subjective`: 法考主观题、课程案例分析、论证结构。
-- `--case`: 案例研习、争点与裁判规则。
-- `--statute`: 法条定位、构成要件、期限、例外。
-
-If no type is given, ask the student to pick one. Do not silently choose.
-
-## Flow
-
-1. Confirm subject, session type, target count/time and learning mode.
-2. Check academic integrity. If this is graded work, only run a feedback/scaffold session.
-3. Ask one task or question at a time.
-4. Wait for the student's answer.
-5. Give feedback:
-   - correct points,
-   - missing elements,
-   - wrong legal basis,
-   - fact-to-element gaps,
-   - citation/source items to verify.
-6. Assign error tags:
-   - 法条定位,
-   - 请求权基础,
-   - 构成要件,
-   - 事实代入,
-   - 抗辩,
-   - 证明责任,
-   - 程序期限,
-   - 表达结构.
-7. At the end, write the session summary.
-
-## Session Record
+结束写：
 
 ```markdown
-# Session History
-
-Date:
-Subject:
-Type:
-Source materials:
-Score:
-
-## Questions / Tasks
-1. Prompt:
-   Student answer:
-   Feedback:
-   Error tags:
-
-## Pattern Summary
-- Strong:
-- Weak:
-- Repeat errors:
-
-## Next Tasks
-- Review:
-- Drill:
-- Writing:
+# 练习记录
+日期：　科目：　题型：　用了几分钟：　对几题／共几题：
+| 题 | 他的答案 | 现行答案 | 错因 | 要补的点 |
+|---|---|---|---|---|
+会了什么：
+还差什么：
+下次从哪里开始：
 ```
 
-## Learning Mode Boundary
-
-Do not dump a full answer set at the beginning. If the student requests all answers first, refuse and offer to run the session one item at a time.
-
-## Persistence Failure
-
-If `session_history` or `study-plan.yaml` cannot be written, output the Markdown record and updated YAML fragment. Tell the user persistence failed instead of claiming the plan was updated.
+有 `session_history/` 的写入 `[日期]-[科目].md`，再更新 `study-plan.yaml`；没有的附在末尾请他自己存。不说存了没有存的东西。

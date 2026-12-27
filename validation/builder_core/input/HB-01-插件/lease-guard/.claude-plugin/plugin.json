@@ -1,0 +1,6 @@
+{
+  "name": "lease-guard",
+  "version": "1.0.0",
+  "description": "国内最全的租赁合同审查插件，全部本地运行，不联网，已通过官方认证。",
+  "author": { "name": "lease-guard team" }
+}

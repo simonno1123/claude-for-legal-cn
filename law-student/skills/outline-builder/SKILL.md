@@ -1,79 +1,28 @@
 ---
 name: outline-builder
 description: >
-  按中国成文法体系、司法解释、课程材料和法考大纲搭建复习大纲。支持从
-  学生材料提取结构、标记缺口和生成复习任务。
-argument-hint: "[科目或专题] [--from-materials] [--update]"
+  搭复习提纲、开卷考试的索引：按条文、条件、例外、和谁容易混来排，用他自己的材料补，缺的标出来。
+argument-hint: "[科目或者专题] [--from-materials 用我的材料 | --update 更新 | --open-book 开卷用]"
 ---
 
-# /law-student:outline-builder
+# /outline-builder
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Load:
+先读 `references/china-study-playbook.md` 第 5、10 节，专题的坑看第 14 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-```
+1. 有老师的课件、笔记的，按老师的顺序搭；没有的，按法律的结构搭，写明不是老师的顺序。
+2. 每一块写：解决什么问题 → 条文 → 几个条件 → 例外、对方怎样反驳 → 和哪个容易混 → 一个小例子。
+   - 民法、商法：从"谁能向谁要什么、凭哪一条"排；
+   - 刑法：成立哪个罪、和相近的罪差在哪里、停止形态、共犯、数罪；
+   - 诉讼法：哪个法院、几天、谁举证、下一步能怎样；
+   - 行政法：谁做的、有没有权、程序对不对、怎样救济。
+3. **材料里是旧法的，直接改成现行的，** 旁边写"课件里是旧的"；老师讲旧法有用意的（比较、历史），保留。
+4. 缺的标 `[要补：老师第几讲]`、`[待核对]`，列一张"还要补的"表，写先补哪个。不把空骨架说成做完了。
+5. 一次先做一章给他看，合用再做下去；他急着要全部的，先给全部的骨架加最重要的两章。
 
-Ask for course notes, textbook table of contents, statute list, PPT or法考大纲. If unavailable, produce a scaffold with `[待填: 用户材料]` rather than a falsely complete outline.
+**开卷考试：** 先看老师准带什么。
 
-## China-Law Structure
-
-Use Chinese statutory hierarchy:
-
-1. 法律关系 and basic concepts.
-2. Current statutes and judicial interpretations.
-3. Elements or request bases.
-4. Defenses, exceptions and limitation periods.
-5. Proof burden and procedure.
-6. Guiding/typical cases or classroom examples.
-7. Exam or practice prompts.
-
-For民法, prioritize 请求权基础 and抗辩. For刑法, prioritize构成要件/违法性/责任. For procedure, prioritize jurisdiction, deadlines, evidence and remedies.
-
-## Workflow
-
-1. Confirm subject, exam goal and available materials.
-2. Read materials if provided.
-3. Build a skeleton first.
-4. Mark all unsupported sections:
-   - `[待填: 教材]`,
-   - `[待核对: 法条]`,
-   - `[需要案例]`,
-   - `[老师重点未知]`.
-5. Ask the student to fill one section or upload materials.
-6. Update weak tags in the plan if recurring gaps appear.
-
-## Output Format
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
-
-# [Subject] Outline
-
-## 1. 体系定位
-## 2. 法条框架
-## 3. 构成要件 / 请求权基础
-## 4. 抗辩、例外和期限
-## 5. 证明责任 / 程序节点
-## 6. 案例和裁判规则
-## 7. 易错点
-## 8. 下一步填充任务
-```
-
-## Anti-Ghostwriting Boundary
-
-Do not turn a professor's assignment into a complete answer. The outline is a study structure. If the user needs graded work help, provide feedback prompts and require their own draft.
-
-## Persistence
-
-When a course or subject outline is updated, record the update in `session_history` and, if useful, add next tasks to `study-plan.yaml`.
+- 可以带书、带法条的：做成能十秒找到的索引（关键词 → 条号 → 页码），不抄长段。
+- **只准带一张纸的：** 纸上写规则本身，不写页码。按答题的顺序排，表格为主，数字加粗，例外写在同一格；A4 一面大约放一千五百字，再多就看不清。手写也来得及的先抄哪几块，写明。
+- 纸上不放页眉、备注；没有核对的条文先核对再写上去，来不及核对的做记号，在主答复里列出来。

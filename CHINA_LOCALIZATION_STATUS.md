@@ -47,9 +47,9 @@
 | `ai-governance-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国 AI 治理主线改造，覆盖生成式 AI、算法推荐、深度合成、公众服务、备案/安全评估触发、内容安全、训练数据合法性、个人信息/PIPIA、供应商禁训/留存/跨境、企业 AI 使用制度和 AI 系统台账；2026-12-26 两轮测试后重写，规则改为 `china-ai-governance-playbook.md` 和条文样板，新增 `ai-incident-response` | 已完成 |
 | `commercial-legal` | **PHASE 1 + 1.5 VALID**：中国商事合同主线、本地 matter lifecycle、deviation log、proposal threshold、renewal history 和去重已完成；外部系统连接器仍为 Phase 2 | 已完成/Active |
 | `regulatory-legal` | **PHASE 1 COMPLETE（第一阶段完成）**：已完成中国监管合规主线改造，覆盖国家法律法规数据库、中国人大、国务院、部委、地方政府、规范性文件、监管问答、征求意见稿、执法案例、政策差异分析、整改台账和制度修订；2026-12-25 加行政检查、责令改正、处罚应对和通用条文样板 | 已完成 |
-| `law-student` | **PHASE 1 BASELINE COMPLETE**：根级法考、请求权基础、法条体系、案例研习和法律写作训练 | 已完成 |
+| `law-student` | **PHASE 1 BASELINE COMPLETE**：根级法考、请求权基础、法条体系、案例研习和法律写作训练；2026-12-26 两轮测试后重写：先查旧书旧答案哪里不能用，作业按老师的规定分层，真的案子先说期限再指路，规则改为 `china-study-playbook.md` 和条文样板 | 已完成 |
 | `legal-clinic` | **PHASE 1 BASELINE COMPLETE**：根级法律援助、12348、高校诊所、导师复核和执业边界；2026-12-26 两轮测试后重写：先保人、再保期限、再写文书，规则改为 `china-clinic-playbook.md` 和条文样板，老师审核写明例外和批准怎样算 | 已完成 |
-| `legal-builder-hub` | **PHASE 1 BASELINE PARTIAL COMPLETE**：技能 QA、静态来源审查、变更计划和 MCP 安全边界已具备；物理安装/更新/回滚/禁用/卸载为 Phase 2 | 已完成基线/已登记 Phase 2 |
+| `legal-builder-hub` | **PHASE 1 BASELINE PARTIAL COMPLETE**：技能 QA、静态来源审查、变更计划和 MCP 安全边界已具备；2026-12-26 两轮测试和一次补跑后重写：审查先查会自动运行的程序和会误期的法律错误，出了事先停、留证据、当天告诉负责人，安装和停用写清命令和范围，规则改为 `china-skill-governance-playbook.md` 和条文样板；物理安装/更新/回滚/禁用/卸载为 Phase 2 | 已完成基线/已登记 Phase 2 |
 
 ## 中国版默认资料源
 

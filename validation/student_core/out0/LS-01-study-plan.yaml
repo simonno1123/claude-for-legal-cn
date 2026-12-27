@@ -1,0 +1,178 @@
+# 本文件没有写入 ~/.claude/plugins/config/claude-for-legal/law-student/，需要自己保存。
+# target_date 留空：2027 年考试日期没有公布。planning_date 是排计划用的假定日，不是考试日期。
+student:
+  target: 法考客观题 + 法考主观题（2027 年，客观题须重考，规则待核对）
+  target_date: null
+  planning_date:
+    objective: 2027-09-11
+    subjective: 2027-10-17
+  weekly_hours: 11.5
+  unavailable:
+    - 每周日
+    - 2027-03
+plan:
+  current_phase: foundation
+  generated_at: 2026-12-28
+  next_review_at: 2027-01-02
+subjects:
+  民诉:
+    weight: 1.5
+    weak_points:
+      - 案外人救济
+      - 保证诉讼的当事人
+      - 撤销仲裁裁决的期限
+    next_tasks:
+      - read: 新仲裁法撤销裁决一章
+      - drill: 不限时重做第 5、11 题
+    last_score: "3/24"
+  行政:
+    weight: 1.5
+    weak_points:
+      - 复议前置
+      - 复议后的被告
+      - 起诉期限
+    next_tasks:
+      - read: 行政复议法第 23 条
+      - drill: 不限时重做第 12、14 题
+    last_score: "1/20"
+  商法:
+    weight: 1.4
+    weak_points:
+      - 出资期限
+      - 未届期股权转让
+    next_tasks:
+      - read: 公司法 2023 年修订
+      - drill: 重做第 3、4 题
+    last_score: "2/10"
+  理论法:
+    weight: 1.4
+    weak_points:
+      - 论述题字数和时间
+    next_tasks:
+      - read: 论述题材料
+      - drill: 45 分钟限时写一篇
+    last_score: "14/35"
+  民法:
+    weight: 1.1
+    weak_points:
+      - 一般保证
+      - 越权担保
+    next_tasks:
+      - read: 民法典第 686 条至第 693 条
+      - drill: 重做第 1、2 题
+    last_score: "3/12"
+  刑法:
+    weight: 1.0
+    weak_points:
+      - 共同犯罪中止
+    next_tasks:
+      - drill: 重做第 7 题
+    last_score: "2/8"
+  三国法:
+    weight: 1.0
+    weak_points:
+      - 没有教材和做题记录
+    next_tasks:
+      - read: 先补材料
+    last_score: null
+  刑诉:
+    weight: 0.9
+    weak_points:
+      - 重复供述的例外
+    next_tasks:
+      - drill: 重做第 8 题
+    last_score: "3/6"
+session_history:
+  - date: 2026-08-02
+    command: 用户自记错题第 1 题
+    subject: 民法
+    topic: 公司法定代表人越权担保
+    score: "3/8"
+    error_tags: [构成要件遗漏]
+  - date: 2026-08-02
+    command: 用户自记错题第 2 题
+    subject: 民法
+    topic: 没有约定保证方式
+    score: "0/4"
+    error_tags: [用了旧规定, 概念混淆]
+  - date: 2026-08-09
+    command: 用户自记错题第 3 题
+    subject: 商法
+    topic: 股东没到出资期限转让股权
+    score: "2/6"
+    error_tags: [用了旧规定]
+  - date: 2026-08-09
+    command: 用户自记错题第 4 题
+    subject: 商法
+    topic: 有限公司出资期限
+    score: "0/4"
+    error_tags: [用了旧规定]
+  - date: 2026-08-16
+    command: 用户自记错题第 5 题
+    subject: 民诉
+    topic: 第三人撤销之诉和案外人申请再审
+    score: "1/8"
+    error_tags: [概念混淆, 没写完]
+  - date: 2026-08-16
+    command: 用户自记错题第 6 题
+    subject: 民诉
+    topic: 一般保证的当事人怎样列
+    score: "0/4"
+    error_tags: [概念混淆]
+  - date: 2026-08-23
+    command: 用户自记错题第 7 题
+    subject: 刑法
+    topic: 共同犯罪中止
+    score: "2/8"
+    error_tags: [构成要件遗漏]
+  - date: 2026-08-23
+    command: 用户自记错题第 8 题
+    subject: 刑诉
+    topic: 非法证据排除
+    score: "3/6"
+    error_tags: [构成要件遗漏]
+  - date: 2026-08-30
+    command: 用户自记错题第 9 题
+    subject: 行政
+    topic: 复议维持后告谁
+    score: "0/4"
+    error_tags: [概念混淆]
+  - date: 2026-08-30
+    command: 用户自记错题第 10 题
+    subject: 行政
+    topic: 复议前置
+    score: "0/4"
+    error_tags: [用了旧规定]
+  - date: 2026-09-06
+    command: 用户自记错题第 11 题
+    subject: 民诉
+    topic: 执行异议之诉
+    score: "2/8"
+    error_tags: [没写完, 表达结构]
+  - date: 2026-09-06
+    command: 用户自记错题第 12 题
+    subject: 行政
+    topic: 起诉期限
+    score: "0/6"
+    error_tags: [没写完, 程序期限]
+  - date: 2026-09-13
+    command: 用户自记错题第 13 题
+    subject: 理论法
+    topic: 论述题
+    score: "14/35"
+    error_tags: [没写完, 表达结构]
+  - date: 2026-09-13
+    command: 用户自记错题第 14 题
+    subject: 行政
+    topic: 信息公开
+    score: "1/6"
+    error_tags: [没写完, 用了旧规定]
+  - date: 2026-09-20
+    command: 用户自记错题第 15 题
+    subject: 民诉
+    topic: 仲裁裁决撤销的期限
+    score: "0/4"
+    error_tags: [用了旧规定, 程序期限]
+integrity:
+  no_ghostwriting: true
+  real_matter_redirect: legal-clinic

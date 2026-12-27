@@ -1,110 +1,60 @@
 ---
 name: study-plan
 description: >
-  生成、更新、查看或冲刺调整中国法课程/法考学习计划。读写 study-plan.yaml，
-  根据 session_history、错题、弱项和目标日期动态调整。
-argument-hint: "[--build | --update | --status | --cram]"
+  做学习计划、改计划：算出真正有的时间，先补书旧、写不完还是知识点，客观题和主观题两个日期分开，
+  落后了怎样删。写入 study-plan.yaml。
+argument-hint: "[--build 新做 | --update 更新 | --triage 只剩几天] [考试或者课程]"
 ---
 
-# /law-student:study-plan
+# /study-plan
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Load before doing substantive work:
+先读 `references/china-study-playbook.md` 第 4、5、11 节；手里有错题记录的再读第 6 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/
-```
+## 做计划
 
-If the profile is missing or still contains placeholders, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
+1. **先查会把整份计划推翻的事：** 客观题哪一年过的、还能不能用（playbook 第 4 节）；书是哪一年的；考试日期公布了没有。查出来的放在答复第一段。
+2. 问不到又非要不可的只有三样：考什么、大概哪天、每周几小时。其余的用写明的假设先做。
+3. **把时间算出来：** 每周小时 × 能学的周数，减去他说不能学的，再减两成。写出算式和总数，够不够直说。
+4. **看错题记录：** 按统一的错因名称（playbook 第 6 节）数一遍，说清先补什么。他自己写的原因和题目对不上的，说出来。
+5. 对照科目表检查（客观题、主观题的科目不一样，playbook 第 4 节）：哪一科没有书、哪一科的书太旧、哪一科根本没有排。
+6. 分阶段写：每阶段做什么、每周几小时、做到什么样算完成。**最近两周写到每天，** 以后的写到每周。
+7. 写落后了怎么办：先删哪一科的哪一部分，不加时间。
 
-## Modes
+他只要计划的，正文一页，表格另附。
 
-- `--build`: create a new plan. Use when no plan exists or the user asks to start over.
-- `--update`: update weights and next tasks from session history.
-- `--status`: show today, this week, slipping subjects, and next review dates.
-- `--cram`: build a high-yield final-stage plan, emphasizing current law, core elements, error patterns and rest.
+## 只剩几天
 
-## Plan Logic
+学过的科目不开新章，按"分值大又容易补"排：错题、新法、每天限时写一道。一页没有看过的科目只学主干和老师点到的，写明学不全。睡觉的时间写进计划。学校的考试，提醒他问缓考、补考怎样办。他说撑不住、睡不着的，先看 playbook 第 13 节。
 
-1. Calculate available days and weekly hours.
-2. Weight subjects by:
-   - target exam or course date,
-   - weak subjects in profile,
-   - recent session scores,
-   - repeated error tags,
-   - legal update/currency needs.
-3. Split each subject into:
-   - law-text reading,
-   - element/request-basis map,
-   - case or example,
-   - objective questions,
-   - subjective writing,
-   - review and recall.
-4. Keep plans realistic. If hours are impossible, say so and propose a smaller plan.
+## 更新
 
-## YAML Shape
+先看完成了多少，再改以后的。连续两周没有做到一半的，是计划太满，减量。考试公告出来的，第一件事是改日期。
 
-Write or update:
+## `study-plan.yaml`（全插件只用这一种格式）
 
 ```yaml
-student:
-  target:
-  target_date:
-  weekly_hours:
-plan:
-  current_phase: foundation | consolidation | mock | cram
-  generated_at:
-  next_review_at:
-subjects:
-  民法:
-    weight: 1.4
-    weak_points:
-      - 请求权基础识别
-    next_tasks:
-      - read: 民法典合同编
-      - drill: 买卖合同风险负担
-    last_score:
-session_history:
-  - date:
-    command:
-    subject:
-    score:
-    error_tags: []
+更新: 2027-01-03
+目标: 法考            # 期末 / 法考 / 论文 / 比赛
+客观题:
+  考试日期: null       # 公告没有出就写 null
+  计划用日期: 2027-08-29
+  成绩: 没有过         # 没有过 / 2026 年过，用到 2027 年 / 还不知道
+主观题:
+  考试日期: null
+  计划用日期: 2027-10-04
+每周小时: 11.5
+不能学的日子: [周日, 三月]
+书:
+  - {科目: 商法, 年份: 2023, 能不能用: 换新}
+阶段:
+  - {名称: 打底, 从: 2027-01-04, 到: 2027-05-30, 做什么: 民刑商诉各过一遍, 做到什么样算完成: 每章十题对七题}
+科目:
+  - {名称: 民法, 每周小时: 3, 顺序: 1, 要补: [保证方式, 一房二卖]}
+错因统计: {用了旧规定: 4, 记错: 3, 没写完: 4}
+这两周:
+  - {日期: 2027-01-04, 做什么: 公司法出资部分十题, 分钟: 90, 完成: false}
+修改记录:
+  - {日期: 2027-01-03, 改了什么: 新做}
 ```
-
-If writes fail, present the updated YAML for manual saving and flag that persistence did not occur.
-
-## Output Format
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：** 学习画像 + study-plan.yaml + session_history
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：** [missing data / none]
-> - **后果性动作：** 核对考试日期、学校规则和法考大纲版本
-
-# 学习计划
-
-## 当前阶段
-## 本周重点
-## 今日任务
-## 弱项权重调整
-## 复盘安排
-## 需要补充的材料
-```
-
-## Anti-Ghostwriting Boundary
-
-Do not write assignment answers or course submissions as part of the plan. Schedule practice tasks and feedback loops instead.
-
-## Integration
-
-- `/law-student:session` appends performance data that this command reads.
-- `/law-student:bar-prep-questions --session <n>` and `/law-student:irac-practice` should write score/error tags back into the plan.
-- `/law-student:customize` may adjust weights and schedule constraints.

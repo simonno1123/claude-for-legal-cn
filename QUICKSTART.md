@@ -55,7 +55,7 @@ https://github.com/user-attachments/assets/51394f0a-5277-4fe2-b81c-5c5e9ac876b5
 | AI 治理负责人 | `ai-governance-legal` | `/ai-governance-legal:use-case-triage` |
 | 法律诊所指导教师 | `legal-clinic` | `/legal-clinic:cold-start-interview` |
 | 法学院学生 | `law-student` | `/law-student:cold-start-interview` |
-| 法律科技/寻找扩展技能 | `legal-builder-hub` | `/legal-builder-hub:registry-browser` |
+| 法律科技/审查和管理技能 | `legal-builder-hub` | `/legal-builder-hub:skills-qa` |
 
 ## 安装的内容
 

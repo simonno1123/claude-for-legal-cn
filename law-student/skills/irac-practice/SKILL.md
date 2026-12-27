@@ -1,102 +1,46 @@
 ---
 name: irac-practice
 description: >
-  中国法主观题与课程论证训练。可使用 IRAC 作为表达容器，但实体分析必须
-  回到法条、构成要件、请求权基础、证明责任和裁判规则。
-argument-hint: "[题目、事实或学生答案] [--grade | --drill]"
+  主观题、案例分析题训练和批改：给分、逐条讲、参考答案另放；要交的作业只给意见不给成稿。
+argument-hint: "[题目、事实或者自己的答案] [--grade 批改 | --drill 一步一步练 | --reference 参考答案]"
 ---
 
-# /law-student:irac-practice
+# /irac-practice
 
-## Method
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-IRAC is only a writing container:
+先读 `references/china-study-playbook.md` 第 2、3、8、14 节。
 
-- Issue = 争点识别。
-- Rule = 法条、司法解释、构成要件、请求权基础、程序规则。
-- Application = 事实与要件逐项对应，含抗辩和证明责任。
-- Conclusion = 可争议结论和得分风险。
+**先分清四种：**
 
-Do not import common-law defaults as substantive law. Default to PRC mainland law and the student's course or法考 scope.
+| 情况 | 怎样做 |
+|---|---|
+| 自己练习、复习用的（他说了，或者看得出来：模拟题、练习册、自己计时写的） | 批改，附参考答案；没有写答案、直接要参考答案的，也可以给，提醒先自己写一遍更有用 |
+| **正在考的** | 不答题，不给提示、得分点、条号，也不看他写的答案；考完再批改（playbook 第 2 节） |
+| 要交的作业、论文、比赛 | 按 playbook 第 2 节，先看老师、主办方准许到哪一步；不给成稿；准许提意见的，给得分点、错在哪里、该看哪几条 |
+| 其实是真的事情 | 按 playbook 第 3 节，**先说日子**；练习题另外编 |
 
-## Required Context
+看不出是不是要交的，先讲知识点和得分点，同时问一句，不给成稿。像是在考场里发来的（试卷照片、说还有几分钟），先当作正在考的。
 
-Read:
+## 批改
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/irac-sessions/
-```
+1. 第一段：总分、最大的两处失分、有没有前后矛盾。
+2. 一张得分表：每问分值、得分、对在哪里、少了什么。得分点自己拟的写明不是官方标准。
+3. 每问讲清：哪一条、哪个条件、对哪个事实。**结论对理由错、理由对结论错，分开说。**
+4. 条号旧了的，写出新条号；引错解释的，写出应当用哪一条。
+5. 题目里没有用上、上面也没有讲到的事实列出来；看着像陷阱的（例如没有写谁先提议），说清不能乱写什么。
+6. 参考答案单独成文：每问结论一句、依据一句、分析、例外；篇幅按分值，考场上写得完。
+7. 最后给一到三道改了事实的小题，答案另放。
 
-If the user wants grading, require their own answer first. Do not provide a model answer first.
+## 一步一步练
 
-## Modes
+按"问什么 → 什么法律关系 → 哪一条 → 条件对上事实 → 对方会怎样说 → 结论"，一次问一步，等他答。他要直接看答案的，练习题可以给。
 
-- `--drill`: ask one issue or element question at a time and wait.
-- `--grade`: grade the student's answer against a rubric.
-- `--reference`: give a reference answer (参考作答) for comparison. See "参考作答" below.
-- default: if no student answer is provided, run `--drill`.
+## 记录
 
-## 参考作答
-
-学生要求"参考作答""示范答案"时，不直接拒绝，也不直接给成稿，按下列顺序处理：
-
-1. 先问一句：这道题是否为需要提交的作业、论文或考试题。
-2. 不是需提交的（自主练习、法考真题或模拟题复习）：可以给参考作答。开头标"参考作答，仅供对照学习"；按争点、规则（法条与条号）、要件对应、抗辩与证明责任、结论组织；条号和司法解释按"待核对"规则标注。
-3. 是需提交的：不写可直接提交的成稿，只给争点清单、应检索的法条范围和评分要点，并建议先用 `--drill` 或 `--grade`。
-4. 学生已提交自己的答案的：先批改（`--grade`）。只有该题属于第 2 项的非提交练习，批改后才附参考作答；需提交的作业、论文、考试题，或用途未确认的，即使已有学生答案，也只给批改意见和评分要点，不附参考作答。
-5. 学生没有说明、追问后仍不回答的：按第 3 项处理。
-
-## Rubric
+有 `irac-sessions/` 的写入，没有的附在末尾请他自己存：
 
 ```markdown
-## 评分
-- 争点识别：
-- 规则与来源准确性：
-- 要件／请求权基础结构：
-- 事实涵摄：
-- 抗辩与例外：
-- 证明责任与程序：
-- 结论：
-- 表达：
+| 日期 | 题目 | 得分／满分 | 用了几分钟 | 错因 | 要补的点（条号） |
+|---|---|---|---|---|---|
 ```
-
-没有数字评分标准的，用定性等级：较好／合格／薄弱／缺失。
-
-## Output Format
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
-
-# IRAC／主观题反馈
-
-## 做得好的地方
-## 遗漏的争点
-## 规则与来源核对
-## 要件对应
-## 事实涵摄
-## 失分风险
-## 下一轮练习
-```
-
-## Anti-Ghostwriting Boundary
-
-Do not write the student's final answer for graded or submitted work (see "参考作答" for practice questions). You may give a short generic example of a reasoning move, but not a paragraph that answers the actual graded question for submission.
-
-## Tracking
-
-Append session notes to:
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/irac-sessions/[student]/
-```
-
-Update weak tags in `study-plan.yaml`, especially `争点遗漏`, `规则错误`, `事实代入薄弱`, `抗辩遗漏`, `证明责任错误`.
