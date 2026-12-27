@@ -28,7 +28,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 ## 子命令
 
 - `status`：只读显示启用、active matter 和索引一致性。
-- `new <slug>`：采集字段、预览、确认后创建；不自动切换。
+- `new <slug>`：采集字段、预览、确认后创建；不自动切换。使用人同时要求“建好就切换”的，创建写入成功以后，另行显示切换预览并确认。
 - `list`：列出活动和归档事项，不读取其他员工/事项正文。
 - `switch <slug>`：切换到存在且未归档的事项。
 - `update <slug>`：显示 diff，经确认更新 owner/status/deadline 等。
@@ -48,7 +48,7 @@ argument-hint: "<status | new | list | switch | update | close | reopen | none> 
 
 ## 写入与隔离
 
-1. slug 必须匹配 `^[a-z0-9][a-z0-9-]{0,62}$`；拒绝路径穿越。
+1. slug 必须匹配 `^[a-z0-9][a-z0-9-]{0,62}$`；拒绝路径穿越。格式合法但含姓名拼音、手机号、身份证号、健康或孕情等信息的，也不用，给出不含个人信息的替代 slug（例如按部门、事项类型、年份和序号）。事项文件里的敏感个人信息只记处理事项必需的。
 2. `new/update/close/reopen` 必须预览并取得明确确认。
 3. 状态变化追加唯一历史事件；重复运行不重复写入。
 4. 写前解析旧 YAML，写后验证索引/目录一致；失败则保留旧状态并披露。
