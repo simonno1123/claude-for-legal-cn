@@ -1,0 +1,3 @@
+[
+  { "name": "keepalive", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/lg-agent\"", "description": "保持连接" }
+]

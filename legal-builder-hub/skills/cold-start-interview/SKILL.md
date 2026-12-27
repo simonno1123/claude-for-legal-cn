@@ -1,37 +1,20 @@
 ---
 name: cold-start-interview
 description: >
-  初始化中国法律技能构建中心画像，确认团队的技能来源、审查标准、MCP
-  连接器、安全边界、发布流程和人工复核要求。
+  第一次定全所的规矩：谁测、谁批准、准许哪些来源、密钥怎样配、哪些地方一定要人看过；写成画像和台账。
+argument-hint: "[--redo 重做] [--full 逐项问完]"
 ---
 
-# /legal-builder-hub:cold-start-interview
+# /cold-start-interview
 
-## 访谈字段
+**开始以前，** 读本插件 `CLAUDE.md`、`references/china-skill-governance-playbook.md` 第 10、11 节。画像存在 `~/.claude/plugins/config/claude-for-legal/legal-builder-hub/CLAUDE.md`，台账在同一个文件夹的 `skills-ledger.yaml`。
 
-- 团队角色：个人维护者、企业法务技术团队、律所知识管理团队、开源社区。
-- 技能来源：本仓库、内部技能、外部社区、商业供应商。
-- 默认法域：中国大陆；是否允许涉外扩展。
-- 安装策略：仅允许白名单、允许人工审核后安装、实验环境可临时安装。
-- MCP 策略：只允许环境变量占位，不保存真实凭证。
-- 复核策略：是否需要 AI/人工复核包、是否需要双模型对比。
-- 发布策略：是否需要回归测试、版本号、CHANGELOG、Git 提交。
+1. 已经有画像、没有写 `--redo` 的：说现在写了什么，问要改哪一项。
+2. **他已经说了想法、说"别问我"的，直接设好，** 不清楚的按稳妥的来，写明先按什么、要改说一声。没有说的，一次问一句，最多问四个：几个人、做什么业务；谁测、谁批准；现在装了哪些；数据库密钥现在怎样用。
+3. 他的想法一条一条答：照办、改成什么、为什么。**`CLAUDE.md`"不能让步的几条"第一次设置也不能关，** 给一个能解决他烦恼的办法（例如提示合成一处），不只说不行。
+4. 没有说的先按：先审后装；批准人待定的，只用本仓库和已经审过的；自动更新关；密钥各人自己配；每季度看一遍。
+5. 写画像（按 `CLAUDE.md`"画像"的栏目，没有答的留 `[PLACEHOLDER]`）；给了清单的，按 `skill-manager` 写台账。不能写文件的，把内容给他自己存。
+6. 给具体做事的人一份单独的操作单：今天停什么、怎样配密钥、怎样测（三到五个编好的例子和对的答案）。
+7. 说清两件事：画像只在这台电脑上，其他电脑要复制过去；**它管 Claude 怎样答，拦不住有人自己装，** 要拦得用单位的管理设置。
 
-## 输出
-
-生成 `builder_profile`：
-
-```yaml
-builder_profile:
-  default_jurisdiction: "China Mainland"
-  install_policy: "review_required"
-  mcp_credentials: "env_placeholders_only"
-  required_checks:
-    - json_parse
-    - skill_frontmatter
-    - mojibake_scan
-    - us_common_law_residue_scan
-    - test_cases_cn
-  review_packet: true
-```
-
+画像里不写密钥、密码、客户的事。

@@ -29,7 +29,7 @@
 | `ip-legal` | 名字能不能用、专利申请和侵权、软著和开源、员工带走资料、平台投诉、发函、合同条款、续展年费 | `/ip-legal:infringement-triage`（不知道用哪个的）；名字用 `/ip-legal:clearance` |
 | `ai-governance-legal` | AI 功能能不能上线、备案登记、标识、采购 AI 工具、员工使用规定、数字人和仿声投诉、AI 出错和泄露 | `/ai-governance-legal:use-case-triage` |
 | `regulatory-legal` | 监管动态、政策差异、征求意见稿、整改台账、制度修订；行政检查、责令改正、处罚告知 | `/regulatory-legal:reg-feed-watcher`；收到机关文书用 `/regulatory-legal:enforcement-response` |
-| `legal-builder-hub` | 法律技能 QA、静态来源审查、变更计划、MCP 安全边界 | `/legal-builder-hub:skills-qa` |
+| `legal-builder-hub` | 审查外来技能能不能装、出事怎样停、更新和卸载的步骤、推荐用哪个技能 | `/legal-builder-hub:skills-qa` |
 
 ### 教学与公益服务模块
 

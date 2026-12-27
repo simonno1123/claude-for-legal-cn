@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Synthetic regression for first-party marketplace/manifest field equality.
 
-Only loads the localization-check declarations and uses in-memory JSON data.
+The field-equality tests load the localization-check declarations and use
+in-memory JSON data. The command test reads the plugin Markdown files.
 It does not load DSP-004 candidates, invoke providers, or modify project files.
 """
 
 from __future__ import annotations
 
 import copy
+import re
 import runpy
 import unittest
 from pathlib import Path
@@ -80,6 +82,22 @@ class MarketplaceConsistencyTests(unittest.TestCase):
         del self.manifests[MODULES[0]]["author"]
         self.assertEqual(len(self.evaluate()), 1)
         self.assertIn(" author does not match ", self.evaluate()[0])
+
+
+class SkillCommandReferenceTests(unittest.TestCase):
+    """Every `/plugin:skill` written in a first-party plugin must exist."""
+
+    def test_commands_point_at_real_skills(self) -> None:
+        pattern = re.compile(r"/([a-z][a-z-]*):([a-z0-9][a-z0-9-]*)")
+        dead = []
+        for module in MODULES:
+            for path in sorted((ROOT / module).rglob("*.md")):
+                for plugin, skill in pattern.findall(path.read_text(encoding="utf-8")):
+                    if plugin not in MODULES:
+                        continue
+                    if not (ROOT / plugin / "skills" / skill / "SKILL.md").is_file():
+                        dead.append(f"{path.relative_to(ROOT).as_posix()}: /{plugin}:{skill}")
+        self.assertEqual(dead, [])
 
 
 if __name__ == "__main__":
