@@ -1,96 +1,33 @@
 ---
 name: bar-prep-questions
 description: >
-  生成和讲解国家统一法律职业资格考试客观题/主观题练习，按薄弱科目、
-  法考大纲、错题历史和现行中国法进行训练。
-argument-hint: "[科目/章节] [--objective | --subjective | --session <n>]"
+  法考客观题、主观题小题：按现行法出题、讲题、核对答案册，讲清错在哪里，并留下错因。
+argument-hint: "[科目或者题目] [--objective 客观题 | --subjective 主观题小题 | --check 核对答案册 | --session <题数>]"
 ---
 
-# /law-student:bar-prep-questions
+# /bar-prep-questions
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Load:
+先读 `references/china-study-playbook.md` 第 5、6、7、14 节；要写主观题的加第 8 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/
-```
+## 讲题、核对答案册
 
-If the student profile does not identify the target exam, exam date or weak subjects, ask before generating questions.
+1. **每一题先按现行法做一遍，再看答案册，最后看他的答案。** 三个都写出来。
+2. 答案册错的、他和答案册一样错的，放在最前面，开头说一句这本书还能不能用。
+3. 每题：现行答案 → 依据 → 他错在哪一步 → 其他每一项为什么不对 → 一句怎样记 → 错因（统一的名称）。
+4. 题目多的先给一张总表（题号、答案册、他选的、现行答案），再逐题讲：先讲他和册子都错的，再讲只有一边错的，都对的一句带过。他要短的，每题只写错在哪一步、依据、怎样记。
+5. 题目少写了条件的（例如只写"不知情"，没有写"也不应当知道"），说一句，再按出题人的意思选。
 
-## Source Discipline
+## 出题
 
-- Use China National Unified Legal Professional Qualification Exam scope.
-- Prefer current laws, judicial interpretations, official exam outline, user-provided prep materials and released questions.
-- If relying on model knowledge, tag with `[待核对: model knowledge]`.
-- Do not fabricate official真题, released answers, exam dates or pass standards.
+- 他说了考点、题数的照做。没有说的，按他的错因出三到五道。
+- 出完自己核对一遍：每个答案都有条文，日子算对，只有一种解释。
+- **题目一个文件，答案一个文件。** `--session` 是一道一道来，等他答了再讲。
+- 不说成是真题，不编"某年真题"。
 
-## Modes
+他发来正在考的题，不答（playbook 第 2 节）。看起来是真的事情的，先按第 3 节说日子。
 
-- `--objective`: single-choice, multiple-choice and indeterminate-choice questions.
-- `--subjective`: small fact pattern, legal analysis, writing structure and scoring points.
-- `--session <n>`: run N questions one at a time and write results to session history.
+## 记录
 
-## Question Workflow
-
-1. Confirm subject and type.
-2. Weight subtopics by weak tags in `study-plan.yaml`.
-3. Present one question at a time in session mode.
-4. Wait for the student's answer.
-5. Explain:
-   - correct answer,
-   - legal basis,
-   - why each wrong option is wrong,
-   - 易混点,
-   - how to remember it.
-6. Tag missed reasons:
-   - 法条定位,
-   - 概念混淆,
-   - 构成要件遗漏,
-   - 程序期限,
-   - 事实代入,
-   - 表达结构.
-
-## Output Format
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** [提交作业、考试作答或对外引用前，自行核对原文]
-
-# 法考练习
-
-## Question
-## Student Answer
-## Correct Answer
-## Legal Basis
-## Wrong-Option Analysis
-## 易混点
-## Error Tags
-```
-
-## Persistence
-
-For `--session <n>`, append results to `session_history` and update `study-plan.yaml`:
-
-```yaml
-session_history:
-  - command: bar-prep-questions
-    subject:
-    mode:
-    score:
-    error_tags:
-```
-
-If persistence fails, output the record for manual saving.
-
-## Academic Integrity
-
-This skill may generate practice questions, but it must not answer active exams, contests or graded assignments. Convert such prompts into abstract practice problems.
+做完附一段：哪天、哪一科、几道对几道、错因各几次。有 `study-plan.yaml` 的更新"错因统计"和"要补"；没有的附在末尾请他自己存。

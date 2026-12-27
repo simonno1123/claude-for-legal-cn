@@ -36,7 +36,7 @@
 | 模块 | 适用场景 | 常用入口 |
 |---|---|---|
 | `legal-clinic` | 接待、算期限、法律援助、写仲裁申请和保护令申请、给当事人说明、老师审核、学期交接 | `/legal-clinic:client-intake`（不知道用哪个的） |
-| `law-student` | 中国法学习、法考、请求权基础、案例研读、主观题训练 | `/law-student:study-plan` |
+| `law-student` | 讲题和核对旧答案册、出题、批改主观题、看案例、准备上课、作业和论文意见、卡片、学习计划 | `/law-student:study-plan`（不知道用哪个的） |
 
 `corporate-legal` 的并购尽调、交割清单、重大合同附表和投后整合已经通过根级 `/corporate-legal:*` 命令暴露。部分实质实现因历史原因仍存放在 `corporate-legal/phase-2/skills/`，但该路径不代表能力降权或后续阶段状态。
 

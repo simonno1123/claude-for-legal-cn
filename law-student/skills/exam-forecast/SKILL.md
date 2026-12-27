@@ -1,82 +1,21 @@
 ---
 name: exam-forecast
 description: >
-  根据法考大纲、课程范围、老师材料、过往试题、错题历史和新法新规生成
-  复习权重和风险提示。不是押题，不承诺命中。
-argument-hint: "[科目/课程] [--course | --fakao]"
+  复习重点排先后：按大纲、老师强调的、自己的错题、新法排，写出理由和不用多看的。不是押题，不承诺考到。
+argument-hint: "[科目或者考试] [--course 期末 | --fakao 法考]"
 ---
 
-# /law-student:exam-forecast
+# /exam-forecast
 
-## Boundary
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-This skill produces study prioritization, not predictions of real exam questions. It must say when materials are insufficient and must not claim access to unreleased exam content.
+先读 `references/china-study-playbook.md` 第 4、5、11 节，再读 `references/currency-watch.md`。
 
-## Required Context
+1. **开头写一句：这是复习的先后，不是预测题目。** 不说"必考""命中""内部消息"；他要押题的，说清没有这种东西，给下面这张表。
+2. 依据分开写，每一项写明来自哪里：大纲或者课程范围；老师说过、课件里反复出现的；他的错题；近三年改过的法律；分值。**没有的依据写"没有看到"，不凭印象说某一章年年考。**
+3. 排成三档：先看、再看、有时间再看。每一项写理由、大概几小时、用什么练。
+4. 单独一栏写**不用多看的，** 帮他省时间。
+5. 新法单独列：哪天施行、改了什么、当年大纲有没有收；大纲没有出的写"等大纲"。
+6. 期末考试：先问有没有老师画的范围、往年的题；开卷的，重点放在找得快、写得完，不是背。
 
-Read:
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/
-```
-
-Ask for:
-
-- course syllabus,
-- teacher slides,
-- past exams,
-- official法考大纲,
-- released questions,
-- recent law updates.
-
-If unavailable, mark the forecast `LIMITED DATA`.
-
-## Analysis Factors
-
-- Exam scope and date.
-- User weak subjects.
-- Session error patterns.
-- Teacher/course emphasis if materials exist.
-- Current statutes and judicial interpretations.
-- New or revised laws likely to affect study priority.
-- High-frequency法考 topics.
-
-## Output Format
-
-```markdown
-> **学习材料 — 非法律意见 — 引用前须核对原文**
->
-> **审阅人备注**
-> - **来源：**
-> - **读取范围：** [完整文件 / 第 X-Y 页 / 未读取原件]
-> - **法域：** 中国大陆
-> - **待复核：**
-> - **后果性动作：** verify syllabus / 法考大纲 version
-
-# 复习重点 Forecast
-
-## Confidence
-## High Priority
-## Medium Priority
-## Low Priority
-## New Law / Current-Law Watch
-## Why These Weights
-## What Not To Overstudy
-## Next Study-Plan Update
-```
-
-## Persistence
-
-Write forecast summary to:
-
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/exam-forecasts/[subject]/forecast-[YYYY-MM-DD].md
-```
-
-Update `study-plan.yaml` priorities if the user confirms. Do not silently override the plan.
-
-## Anti-Ghostwriting Boundary
-
-Do not produce a memorized answer bank. Convert the forecast into study tasks, drills and source checks.
+手里没有材料的，先按现行大纲的科目和他的弱项排，写明材料少，请他补哪两样最有用。要写进计划的，问一句再改 `study-plan.yaml`。

@@ -1,69 +1,16 @@
 ---
 name: customize
 description: >
-  局部更新中国法学习画像、学习偏好、法考日期、弱项权重、输出风格、
-  材料路径和状态文件。完整重建仍由 cold-start-interview 负责。
-argument-hint: "[field=value] [--redo-section <section>] [--check-integrations]"
+  改学习画像里的一项：考试日期、每周时间、弱项、学习方式、换了书、老师的新规定。
+argument-hint: "[要改什么]"
 ---
 
-# /law-student:customize
+# /customize
 
-## Purpose
+**开始以前，** 读本插件 `CLAUDE.md`、`references/china-study-playbook.md` 第 4、5、11 节，再读画像 `~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md`。没有的，转到 `/law-student:cold-start-interview`；他只想改这一次的，直接按他说的做，不逼他设置。
 
-This is the Faithful Port compatibility entry for customization. It maps the upstream profile-update responsibility to China-law student profile updates.
-
-Use it for local changes. Use `/law-student:cold-start-interview --redo` for a full profile rebuild.
-
-## Allowed Updates
-
-- Role or target: 法学院学生 / 法考考生 / 实习生 / 自学者.
-- Target exam date or weekly hours.
-- Learning style: drill-me / explain-to-me / hybrid.
-- Weak subject weights.
-- Materials directory.
-- Preferred output format.
-- Academic integrity notes.
-- Integration status via `--check-integrations`.
-
-## Not Allowed
-
-- Converting the plugin into legal advice for real matters.
-- Removing the anti-ghostwriting rules.
-- Disabling real-matter redirect.
-- Treating generated text as graded work.
-
-## Workflow
-
-1. Load `~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md`.
-2. If missing, route to cold-start.
-3. Show the current relevant field.
-4. Ask for confirmation before changing it.
-5. Write the updated profile.
-6. If the change affects schedule or weak subjects, update `study-plan.yaml` or ask the user to run `/law-student:study-plan --update`.
-
-## State Update Format
-
-When updating `study-plan.yaml`, record:
-
-```yaml
-customization_log:
-  - date:
-    field:
-    old:
-    new:
-    reason:
-```
-
-## Output
-
-```markdown
-学习笔记 / 非法律意见
-
-Updated:
-Not changed:
-Next suggested command:
-```
-
-## Persistence Failure
-
-If profile or plan writes fail, output a patch-style summary for manual saving and explicitly say the persistent config was not updated.
+1. 说清：现在写的是什么 → 改成什么 → 会影响什么。他说得明确的直接改，含糊的问一句。
+2. **改了考试日期、每周时间、客观题成绩的，** 计划也要跟着改：说明 `study-plan.yaml` 里哪几处会变，按 `study-plan` 更新。客观题成绩会推翻整份计划：写清管到哪一年、是不是最后一次能用，请他到司法部网站查一次成绩截图存好；考试的公告应当已经出了的，叫他今天先看报名的日子。
+3. 换了新书的，把原来标"用了旧规定"的点重新排一次。
+4. 下面几条不能改掉：不代写要交的作业，不答正在考的题，真的事情先说日子。他要求关掉的，说明不行。
+5. 改完写一行修改记录（哪天、改了什么）。写入失败的如实说，把改好的内容给他自己存。

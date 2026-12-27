@@ -1,76 +1,21 @@
 ---
 name: socratic-drill
 description: >
-  中国法苏格拉底式追问训练。围绕法条、请求权基础、构成要件、事实代入、
-  抗辩和证明责任进行一问一答，不一次性给答案。
-argument-hint: "[专题或学生答案] [--drill-me | --explain-first]"
+  一问一答的追问训练：一次一个问题，等他答，讲清差在哪里再往下问。
+argument-hint: "[专题或者案例]"
 ---
 
-# /law-student:socratic-drill
+# /socratic-drill
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、学习画像和学习记录；只读）。
 
-Load the student profile and any relevant weak-subject tags from:
+先读 `references/china-study-playbook.md` 第 12 节，要问的专题看第 14 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-```
+1. 他没有说专题的，从错因最多的点开始，说一句为什么选它。
+2. **一次一个问题，问完就停。** 第一个问题要他一定答得出一部分。
+3. 他答完：对在哪里一句，差在哪里一句，再问下一个。**答不全的只说"光靠这一条不够"，不说少的是哪一个；** 答错的，不马上给答案，先改一个事实让他自己发现；连续两次答不出来的，讲清楚再继续。
+4. 顺序：是什么关系 → 哪一条 → 几个条件 → 事实够不够 → 对方怎样说 → 换一个事实。
+5. 他说"直接告诉我""累了""没时间"，就停，直接讲。
+6. 中间不放页眉、备注。十个问题以内收尾：会了什么、还差什么、下次从哪里开始。
 
-If setup is missing, follow "执业画像缺失时的统一处理" in the plugin `CLAUDE.md` and recommend `/law-student:cold-start-interview`.
-
-## Ask-Wait-Pushback Rule
-
-This command must be interactive:
-
-1. Ask exactly one substantive question.
-2. Stop and wait for the student's answer.
-3. Evaluate the answer.
-4. Push back on one weakness or advance to one follow-up.
-5. Repeat.
-
-Never dump the full rule, issue list, model answer, or complete analysis before the student attempts the reasoning.
-
-## China-Law Question Ladder
-
-Use the ladder below, adjusting by subject:
-
-1. What legal relationship or claim is being tested?
-2. What statute, judicial interpretation, or rule supplies the starting point?
-3. What are the elements or request-basis components?
-4. Which fact satisfies or fails each element?
-5. What defense, exception, limitation period or procedural obstacle may apply?
-6. Who bears the burden of proof?
-7. What conclusion follows, and how confident are you?
-
-## Feedback Style
-
-After each student answer:
-
-```markdown
-Good:
-Missing:
-Pushback:
-Next question:
-```
-
-Use short feedback. The student's next answer matters more than your explanation.
-
-## Academic Integrity Boundary
-
-If the prompt is a graded assignment, take-home exam, moot problem or competition memo, do not produce the answer. Convert it into a drill on the relevant legal concept or ask the student to provide their own draft first.
-
-## Tracking
-
-At the end of a session, append a short record to `session_history` and update weak-subject tags in `study-plan.yaml` when file writes are available:
-
-```yaml
-error_tags:
-  - 请求权基础
-  - 事实代入
-next_drill:
-  subject:
-  prompt:
-```
-
-If writes are unavailable, show the record for manual saving.
+语气像一起想问题的人，不像审问。看出是真的事情的，停下来先按 playbook 第 3 节说日子。
