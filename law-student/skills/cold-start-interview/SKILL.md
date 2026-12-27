@@ -1,137 +1,27 @@
 ---
 name: cold-start-interview
 description: >
-  建立或重建中国法学习画像：学生身份、学校/课程、法考目标、考试日期、
-  薄弱科目、学习风格、材料目录、学术诚信边界和状态文件。支持 --redo 与
-  --check-integrations。
-argument-hint: "[--redo] [--check-integrations] [--full]"
+  第一次设置学习画像：考什么、哪天、每周几小时、喜欢怎样学、书是哪一年的、老师准不准用 AI。五分钟。
+argument-hint: "[--redo 重做] [--full 全部问完]"
 ---
 
-# /law-student:cold-start-interview
+# /cold-start-interview
 
-This command is the only substantive law-student command that may run before setup. It writes:
+**开始以前，** 读本插件 `CLAUDE.md` 和 `references/china-study-playbook.md` 第 2、4、5、11 节和 `references/currency-watch.md`。画像存在 `~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md`。
 
-```text
-~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/law-student/study-plan.yaml
-~/.claude/plugins/config/claude-for-legal/law-student/session_history/
-```
+1. 已经有画像、没有写 `--redo` 的：说现在写了什么，问要改哪一项，不重来。
+2. 他一起问了别的（能不能报名、书够不够新），先回答；再说一句：这里帮你学会，不替你交作业、不替你考试，没有设置也能用。
+3. **一次问一句，他已经说过的不再问。** 默认只问这六个，其余的以后再补：
+   - 现在是什么身份，在准备什么（期末、法考、论文、比赛）？
+   - 准备法考的：**客观题过了没有，哪一年过的？**
+   - 每周真正能学几小时，哪几天不行？
+   - 喜欢先讲再练，还是多追问，还是直接给？
+   - 手里的书是哪一年的？
+   - 老师、学校对用 AI 有没有规定？
+4. `--full` 再问：各科强弱、往年成绩、错题本、材料放在哪里、压力大不大、要不要每周提醒自己复盘。
+5. 考试日期没有公布的，写"没有公布，按去年估计"，不编。
+6. 他说到真的案子、正在进行的考试、撑不下去的，先放下设置，按 playbook 第 2、3、13 节办。
+7. 他说了"帮我设好"的直接写，写完把内容列给他改；其他的先给他看一眼再写。没有答的留 `[PLACEHOLDER]`。写入画像，同时建 `study-plan.yaml`（格式在 `study-plan` 技能里）和 `session_history/`。不能写文件的，把内容给他自己存，说清没有保存。
+8. 最后说一句最应该先做的事，例如"先把 2023 年的商法换掉""先做一次限时的，看写不写得完"。
 
-## Setup Gate
-
-1. Check `~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md`.
-2. If populated and no `--redo`, ask before overwriting.
-3. If partial setup contains `SETUP PAUSED AT`, offer to resume.
-4. If missing, start the interview.
-5. With `--check-integrations`, only verify MCP/storage availability and update the integration block. Do not rewrite the profile.
-
-## Academic Integrity Preamble
-
-Before asking profile questions, say:
-
-> This is a study tool. I will help you build outlines, practice questions, case notes and writing feedback, but I will not write graded work, exam answers, journal notes or course submissions for you. Check your school rules, teacher instructions and exam discipline before using AI on graded tasks.
-
-If the user mentions real parties, real filings, real claims, real deadlines or a real client matter, pause and redirect to the separate `legal-clinic` plugin (if installed; it is not part of this plugin), school clinic supervision, legal aid or a licensed lawyer.
-
-## Interview Flow
-
-Ask no more than 2-3 answerable prompts per turn. Wait for real answers before moving on.
-
-### Part 1: Who And Goal
-
-- Role: 法学院学生 / 法考考生 / 实习生 / 自学者.
-- School/program and course year if applicable.
-- Target: 课程考试 / 法考客观题 / 法考主观题 / 案例研习 / 写作训练 / 实务入门.
-- Target exam or milestone date.
-
-### Part 2: Learning Style
-
-- `drill-me`: prefer Socratic pressure, one question at a time.
-- `explain-to-me`: prefer brief explanation, then practice.
-- `hybrid`: explanation first, then drill.
-- What the student avoids studying.
-- Strong and weak subjects.
-
-### Part 3: China-Law Subjects
-
-Capture current status and weak points for:
-
-- 民法、刑法、行政法。
-- 民诉、刑诉、行政诉讼。
-- 商经、理论法、三国法、知产、劳动、数据合规。
-- Optional school-specific subjects.
-
-### Part 4: Materials Intake
-
-Ask for paths, pasted text or "skip for now" for:
-
-- 教材目录、课程 PPT、课堂笔记。
-- 法条/司法解释清单。
-- 指导性案例、典型案例、裁判文书。
-- 历年课程试题、老师反馈。
-- 法考真题、模拟题、错题本。
-- 已写主观题答案、课程论文草稿、案例评析草稿.
-
-If fewer than 10 useful materials are provided, write `LIMITED DATA: yes` and tell downstream skills to be more cautious.
-
-### Part 5: Integration Check
-
-Only mark an integration as connected if a tool call actually succeeds. Configuration alone is not enough.
-
-Record:
-
-```markdown
-| Integration | Status | Fallback |
-|---|---|---|
-| legal-data | connected / configured-not-tested / unavailable | Ask user for statute/case text |
-| WPS / cloud docs | connected / configured-not-tested / unavailable | Local File Mode |
-```
-
-## Write The Profile
-
-Create parent directories as needed. The profile must include:
-
-- Role and real-matter redirect.
-- Academic integrity boundaries.
-- Current courses and target exam date.
-- Learning style.
-- Strong/weak subjects.
-- Materials table.
-- Integration status.
-- Output label rule.
-- State file locations.
-
-Before writing, summarize skipped items and ask whether to fill them now or leave placeholders.
-
-## Initialize State
-
-If no `study-plan.yaml` exists, create an initial scaffold:
-
-```yaml
-student:
-  role:
-  target:
-  target_date:
-  weekly_hours:
-preferences:
-  learning_style:
-  output_mode: study scaffold
-subjects:
-  民法:
-    weight: 1.0
-    weak_points: []
-session_history: []
-integrity:
-  no_ghostwriting: true
-  real_matter_redirect: legal-clinic
-```
-
-If file writes are unavailable, output the YAML and tell the user where to save it. Do not silently claim persistence.
-
-## Close
-
-End with:
-
-- What was saved.
-- What is still placeholder.
-- Suggested next command: `/law-student:study-plan --build` or `/law-student:socratic-drill [subject]`.
+画像里不写身份证号、准考证号、学号，不写别人的事。
