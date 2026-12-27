@@ -1,46 +1,28 @@
 ---
 name: client-comms-log
 description: >
-  追加式记录中国法律诊所与当事人的沟通纪要、材料补充、承诺事项、期限线索
-  和下一步。沟通记录不替代法律分析。
-argument-hint: "[case_id] [沟通内容]"
+  记录和当事人的联系：电话、微信、面谈、收到的材料、答应过什么、说错过什么、下一步；顺手找出里面的日子和要改口的话。
+argument-hint: "[案子] [联系的内容]"
 ---
 
-# /legal-clinic:client-comms-log
+# /client-comms-log
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Append to:
-
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/[case_id]/log.md
-```
-
-Read `deadlines-ledger.yaml` and `review-queue.yaml` for deadline and review implications.
-
-## Log Entry
+写法看 `client-comms/_README.md`。只追加，不改以前的；记错的另写一条更正。
 
 ```markdown
-## [YYYY-MM-DD HH:MM] - [phone/wechat/sms/email/in-person]
-
-Participants:
-Client statement:
-Materials provided:
-Clinic response:
-Promises made:
-Deadline clues:
-Next action:
-Review needed:
+## 2026-12-28 15:20 电话
+谁和谁：
+他说（原话）：
+我们说、答应了：
+收到的材料（原件 / 照片，放在哪里）：
+下一步（谁、哪天）：
 ```
 
-## Rules
+1. 里面有日子的，按 playbook 第 5 节算出来，提醒记进台账；"对方答应还钱"这类话标出来，可能让时效重新算。
+2. 我们说过头的（"能赢""一定要得回来"）、报错日期的，写一句怎样改口。
+3. 联系方式变了、说不能再打这个号码的，改最上面的"安全的联系方式"。
+4. 家暴案件只记事实。身份证号、完整住址写"见原件"。
 
-- Record facts, not unreviewed strategy.
-- Do not promise results.
-- Do not create client-facing advice without review.
-- If a deadline clue appears, hand off to `/legal-clinic:deadlines add`.
-- If the clinic promised a response, create a review queue item or next-action note.
-
-## Persistence Failure
-
-If the log cannot be written, output the Markdown entry and state that it must be manually saved.
+没有写进文件的，把这一条给用户，说明要手工保存。

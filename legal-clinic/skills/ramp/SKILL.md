@@ -1,44 +1,18 @@
 ---
 name: ramp
 description: >
-  为新加入中国法律诊所、法律援助或公服咨询项目的学生/志愿者生成入门培训、
-  模拟练习、保密脱敏规则、期限意识和复核流程。
-argument-hint: "[--card | --practice]"
+  新来的学生、志愿者培训：一页卡片、模拟接待练习、常见错误；先讲保人、保期限、不能做什么。
+argument-hint: "[--card 一页卡片 | --practice 练习] [案由]"
 ---
 
-# /legal-clinic:ramp
+# /ramp
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read clinic profile, guides, review queue rules, deadline policy and handoffs:
+先读 `references/china-clinic-playbook.md` 第 1—5、15、16、18 节。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/guides/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/handoffs/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-```
+- **--card：** 一页，能贴在桌上：来了人先做的六件事（playbook 第 1 节）；110、120、12348、12338、12333、12345、12315、12356 各管什么；常见期限；学生不能做的四件（自称律师、替人出庭、收钱、写"老师已同意"）；老师找不到怎么办；材料不留手机、不发群。
+- **--practice：** 编一个虚构的来访，一次只给一部分，让学生说：第一句话问什么、有没有危险、哪天到期、能不能申请法律援助、下一步。他答完再讲，**先说对在哪里，再说漏了什么、会让当事人吃什么亏。** 至少有一个快到期的日子和一个不能做的事。
+- 都没有写的：给卡片，再给三个练习题目让他选。
 
-## Training Modules
-
-1. Service scope and referral boundaries.
-2. Confidentiality, desensitization and file access.
-3. Unauthorized-practice prevention: students assist; supervisors approve.
-4. Client intake practice.
-5. Legal-aid criteria screen under China-law context.
-6. Deadline ledger practice.
-7. Review queue workflow.
-8. Client communication tone.
-9. Semester handoff expectations.
-
-## Practice Mode
-
-Use simulated facts only. After each exercise, ask the student to identify matter type, deadline clues, referral need, review trigger and materials needed.
-
-## State Behavior
-
-If a student is assigned active cases, surface their handoff memos and deadlines. Do not expose unrelated case materials.
-
-## Output
-
-For `--card`, produce a one-page student reference card with commands, review gates and escalation triggers.
+不用真实案子练习。学生已经分到案子的，先让他看自己案子最近的期限。

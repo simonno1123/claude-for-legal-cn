@@ -1,45 +1,20 @@
 ---
 name: research-start
 description: >
-  为中国法律诊所案件生成初步检索路径、法条清单、主管机关、案例线索和待核查问题。
-  这是研究起点，不是最终法律意见。
+  学生不知道从哪里查起：把问题拆成几个，写先看哪几条、去哪个网站查、问哪个电话、当地要核对什么；条文样板有的直接给。
 argument-hint: "[案由或问题]"
 ---
 
-# /legal-clinic:research-start
+# /research-start
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read clinic profile, relevant guide, case intake, `deadlines-ledger.yaml` and review flags.
+先读 `references/china-clinic-playbook.md` 对应案由的一节。检索顺序和层级看 `references/legal-source-rules.md`。
 
-## Workflow
+1. 把问题拆成三五个能查的小问题，**每个先给现在能给的答案，** 再写还要核对什么。
+2. 样板里有的条文直接写条号和一句意思，标"已核对"；没有的写去哪里查：国家法律法规数据库、最高人民法院网站、国家规章库、省司法厅网站（法律援助标准）、当地人社局网站（仲裁委地址和表格）。
+3. **当地口径单独列，** 写成打电话能问的话，写打哪个号码。
+4. 案例：给三五组检索词，写在人民法院案例库查；看相同和不同的事实，不当法律用。
+5. 碰到期限的，当场算出来。
 
-1. Confirm matter type and jurisdiction.
-2. Identify legal relationship and procedural path.
-3. List primary statutes, regulations, judicial interpretations and official guidance.
-4. Identify official bodies: court, arbitration commission, legal aid center, regulator, mediation organization.
-5. Generate search terms for legal-data, official websites and user-provided materials.
-6. Mark every unverified source `[待核对]`.
-7. If a possible deadline appears, hand off to `/legal-clinic:deadlines add`.
-8. If research is for an external-facing memo/draft, submit output to review queue before final use.
-
-## Output
-
-```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
-
-# Research Start
-
-## Issue
-## Possible Legal Basis
-## Procedure / Forum
-## Official Sources To Check
-## Case / Typical Example Search
-## Facts Needed
-## Deadline / Limitation Watch
-## Supervisor Questions
-```
-
-## Not Allowed
-
-Do not invent statutes, cases, local forms or filing windows. If a legal basis cannot be verified, say what source must be checked.
+给一页：问题 → 现在的答案 → 依据 → 还要查什么、去哪里、谁查。不编条文、案例、当地规定。

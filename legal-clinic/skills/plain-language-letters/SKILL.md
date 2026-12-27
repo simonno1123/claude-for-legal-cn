@@ -1,31 +1,19 @@
 ---
 name: plain-language-letters
 description: >
-  将法律诊所内部说明、材料清单或进展告知改写为当事人可理解的白话中文版本。
-  仍需导师/律师复核后才能发送。
-argument-hint: "[原文或目标受众]"
+  把已有的说明、通知、法院和仲裁的文书内容，改成当事人看得懂的白话，或者能念给他听的话；意思、日子、数额不变。
+argument-hint: "[原文 + 给谁、看字还是听]"
 ---
 
-# /legal-clinic:plain-language-letters
+# /plain-language-letters
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read case status, client communication preferences, deadlines ledger and review queue.
+先读 `references/china-clinic-playbook.md` 第 16 节。从头写的用 `/legal-clinic:client-letter`，那里的安全和审核要求这里一样。
 
-## Rewrite Rules
+1. **日子、数额、地点、不能做的事，一个不少，** 改完和原文对一遍；原文日子不对的，按 playbook 第 5 节算，不照抄。
+2. 第一句写他要做什么、哪天以前。法律词换成事情："举证期限"写"1 月 15 日以前把材料交到法院"。
+3. 判决书、裁决书的：写结果是什么、对方要给多少、不服的话哪天以前去哪里、不办会怎样。
+4. 删掉内部备注、策略、"待核对"；没有核对的告诉老师，不写给当事人。
 
-- Short sentences.
-- Avoid legal jargon or explain it.
-- Put action items first.
-- Include what to bring, where to go, and by when.
-- Do not promise outcomes.
-- Do not include internal risk analysis or strategy.
-- Keep `[待核对]` items visible to supervisor; remove from client version only after approval.
-
-## Review Gate
-
-All plain-language client-facing text must enter `review-queue.yaml` as `pending_review` and cannot be sent until `approved`.
-
-## Deadline Behavior
-
-If the plain-language letter mentions a deadline, confirm it appears in `deadlines-ledger.yaml` or create a `VERIFY` handoff.
+给：改好的一份，单独一个文件；答复里列改掉了哪些、原文哪里有问题。

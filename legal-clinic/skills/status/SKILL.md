@@ -1,51 +1,18 @@
 ---
 name: status
 description: >
-  生成法律诊所案件状态摘要，面向内部团队、导师/律师或当事人。读取期限台账、
-  沟通记录和复核队列，区分 internal / supervisor / client 三种受众。
-argument-hint: "[case_id] [internal | supervisor | client]"
+  一个案子现在到哪一步：给诊所内部、给老师、给当事人三种写法；最近的期限、下一步谁做、还等什么。
+argument-hint: "[案子] [给内部 | 给老师 | 给当事人]"
 ---
 
-# /legal-clinic:status
+# /status
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read:
+读这个案子的记录、台账、沟通记录、复核队列；没有这些文件的，按用户说的写。期限照 playbook 第 5 节重算一遍再写。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/cases/[case_id]/
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/client-comms/[case_id]/log.md
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-```
+- **给内部：** 最近的期限 → 现在到哪一步 → 下一步谁做、哪天 → 还缺什么 → 等老师定什么。
+- **给老师：** 要他定的事放最前，每件一句建议；期限；风险；跟当事人说过什么。
+- **给当事人：** 现在怎样、他要做什么、哪天以前、下次什么时候联系。按 `client-letter` 的写法和安全要求，单独一个文件，老师看过再给；有期限的先提醒。
 
-## Audience Modes
-
-- `internal`: full facts, work done, open issues, deadlines, evidence gaps, owner.
-- `supervisor`: decisions needed, risk flags, review queue items, deadline concerns.
-- `client`: plain-language progress only; no strategy, no unapproved advice, no internal risk analysis.
-
-Client-facing status cannot be final without `review-queue.yaml` status `approved`.
-
-## Output
-
-```markdown
-> **法律诊所工作稿 — 保密 — 须经指导老师或授权负责人审核**
-
-# Case Status
-
-## Current Posture
-## Completed Work
-## Pending Deadlines
-## Communications Since Last Update
-## Evidence / Materials Needed
-## Review Queue Items
-## Referral / Escalation Need
-## Next Actions
-```
-
-## State Writes
-
-If the status surfaces a new deadline, hand it off to `/legal-clinic:deadlines add`.
-
-If the status is client-facing, submit it to `/legal-clinic:supervisor-review-queue submit` before final use.
+半页以内。没有动静的案子，写停了多久、为什么停、要不要继续。

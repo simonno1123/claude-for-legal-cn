@@ -1,99 +1,35 @@
 ---
 name: deadlines
 description: >
-  读写中国法律诊所期限台账 deadlines-ledger.yaml，支持 add/report/update/complete/close，
-  跟踪劳动仲裁时效、诉讼时效、举证期限、复议/起诉/上诉/补正/投诉期限等。
-argument-hint: "add | report | update | complete | close"
+  法律诊所的期限：当场算出最晚哪天、怎么算的；新增、查看、更新、办完、关闭期限台账；接手旧台账时逐条重算，找出算错和漏掉的。
+argument-hint: "[add | report | recheck | update | complete | close] [哪天收到什么、台账]"
 ---
 
-# /legal-clinic:deadlines
+# /deadlines
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read and write:
+先读 `references/china-clinic-playbook.md` 第 5 节。条文到 `references/china-clinic-authority-template.md` 检索。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/deadlines-ledger.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-```
+**一定给出日子，** 写清从哪天数、几天、依据、星期几；没有老师确认的写"初步算法"，照它安排。`VERIFY` 只用在起算日还没有发生的。
 
-If missing, initialize from `legal-clinic/deadlines-ledger.yaml` template or ask to run cold-start.
+## 做什么
 
-## Non-Negotiable Rule
+- **add：** 字段看 `deadlines-ledger.yaml`。同一件事已经有的不重复记。七天以内的，同时写今天要做什么。
+- **report：** 按"哪天以后就救不回来"排：已经过了的（写还能不能补救）、三天内、七天内、三十天内、放假期间的、日子不明的、没有人负责的。**先看算法再信日子：** 台账里没有收到日期、没有算法的，先重算再排。
+- **recheck：** 接手别人的台账、交接以前用。逐条用收到日期重算；旧日期和新日期并排，不改原来的列；写错在哪里。案子里没有记、但是从经过看得出来的期限，补上。写"时效已过"的，查 playbook 第 5.3 节几样。没有给表格内容的，不编日子，给一张要填的表（哪份文书、哪天收到），今天就去翻案卷。
+- **update：** 改了什么、为什么、哪天改的，原来的留着。
+- **complete：** 要看到回执、日戳、受理通知，写进 `proof`。
+- **close：** 不再需要的，写理由，老师批准以后才关。
 
-The skill tracks and sanity-checks deadlines. It does not finally calculate legal time limits. The student computes from source documents and governing rules; the supervisor confirms.
+2027 年放假（国务院办公厅通知，2026-12-26 核对）：元旦 1 月 1 日到 3 日；春节 2 月 5 日到 13 日，2 月 14 日上班；清明 4 月 3 日到 5 日；劳动节 5 月 1 日到 5 日；端午 6 月 9 日；中秋 9 月 15 日；国庆 10 月 1 日到 7 日。别的年份查当年的通知。
 
-## Actions
+放假、调休：最后一天在放假里的，写出放假安排，再定一个放假以前办完的日子。
 
-### `add`
+## 给什么
 
-Required fields:
+最急的几件和今天做什么 → 一张表 → 算错的和漏的 → 要老师确认的。用户给的是表格，另存一份交表格，原来的列不动。算错又已经告诉过当事人的，写一段更正的话。
 
-- `case_id`
-- `case_name`
-- `matter_type`（`labor_arbitration | labor_inspection_complaint | wage_arrears_complaint | civil_litigation | administrative_reconsideration | administrative_litigation | consumer_complaint | legal_aid_application | other`）
-- `deadline_type`
-- `description`
-- `due_date` or `VERIFY`
-- `source`
-- `owner_student`
-- `supervisor`
+## 不做
 
-Before writing:
-
-1. Check for duplicate `case_id + deadline_type + due_date`.
-2. If `due_date` is concrete, compare against `references/plausibility-bands/CN.md` as a rough sanity check.
-3. If outside typical range, stop and require recalculation or supervisor confirmation.
-4. Set `review_required: true`.
-5. If due within warning cadence, add a warning entry and queue supervisor review.
-
-### `report`
-
-Produce:
-
-- overdue,
-- due today/3 days,
-- due 7 days,
-- due 14/30 days,
-- by student,
-- by matter type,
-- unverified `VERIFY` deadlines,
-- unassigned items.
-
-### `update`
-
-Modify fields and append a dated note. Do not overwrite source history silently.
-
-### `complete`
-
-Confirm the actual filing/submission/action happened. Set `status: completed` and `completed_date`.
-
-### `close`
-
-Allowed only when no longer applicable. Require reason and supervisor approval if it affects rights.
-
-## Ledger Entry
-
-```yaml
-- id:
-  case_id:
-  case_name:
-  matter_type:
-  deadline_type:
-  description:
-  due_date:
-  source:
-  source_verified: false
-  owner_student:
-  supervisor:
-  status: upcoming
-  warnings: []
-  review_required: true
-  notes:
-```
-
-## Integration
-
-- `client-intake`, `draft`, `memo` and `status` must hand off surfaced deadlines here.
-- `semester-handoff` reads this ledger.
-- `supervisor-review-queue` prioritizes close deadlines.
+不因为没有核对完就不说日子；不按"一个月""两个月"估；不替老师决定起不起诉。

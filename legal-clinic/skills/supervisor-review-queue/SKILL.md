@@ -1,87 +1,27 @@
 ---
 name: supervisor-review-queue
 description: >
-  管理中国法律诊所导师/律师复核队列。读写 review-queue.yaml，支持查看、
-  approve、return，严格使用 pending_review / approved / returned_with_comments 状态。
-argument-hint: "[list | submit | approve <id> | return <id>]"
+  法律诊所的老师审核：提交、查看、记录通过或者退回；老师口头同意怎样记、状态改错了怎样改回、老师不在或者有冲突时找谁。
+argument-hint: "[list | submit | approve <编号> | return <编号>] [内容、老师的原话]"
 ---
 
-# /legal-clinic:supervisor-review-queue
+# /supervisor-review-queue
 
-## Required Context
+**开始以前，** 先按 `references/preflight.md` 做（读本插件 `CLAUDE.md`、用户画像和状态文件；只读）。
 
-Read and write:
+规则在 `CLAUDE.md`"老师审核"；状态和字段看 `review-queue.yaml`。
 
-```text
-~/.claude/plugins/config/claude-for-legal/legal-clinic/review-queue.yaml
-~/.claude/plugins/config/claude-for-legal/legal-clinic/CLAUDE.md
-```
+- **submit：** 写请老师批准**哪一步**、哪天以前要回话、材料在哪里、你的建议。状态 `pending_review`。老师和案子有冲突的，写别的老师；没有的写"待指定"。
+- **list：** 按哪天以前要回话排。当天、三天内的先列；写老师不回怎么办。
+- **approve：** 只有老师本人用**文字**（微信、短信、书面）说了通过、写清是哪一件，才改 `approved`；把**原话、方式、日期、批准到哪一步**抄进 `decision_log`。学生说"老师同意了"的，先请他把老师的文字贴出来；口头的只记原话，状态不变，给一段发给老师请他确认的话。
+- **return：** 状态 `returned_with_comments`，写哪里要改、谁改、哪天以前。教学上写一句为什么：事实不够、日期没算、依据没有、说得太满、不该学生做的。
 
-If no formal review queue is configured, still enforce that external-facing and rights-dispositive outputs require a recorded supervisor decision.
+**不代写批准，不补日期，不替老师选"通过"。** 状态已经是 `approved` 的，先看凭据，不因为是学生动手改的就撤：
 
-## States
+- 老师本人写的，或者 `decision_log` 里有老师的文字原话、日期，写清是哪一件、到哪一步的：**保留，** 缺的栏目补上。
+- 没有老师的文字、只有口头或者"他说可以"、批准的人和案子有冲突的：改回 `pending_review`，在 `log` 记哪天发现、原来是谁改的、为什么改回；告诉他老师说的那句话能算到哪一步。
+- 有批准、但是用过了头的（批的是接案，拿去发信、起诉）：原来那一步照样有效，超出的那一步另外提交。
 
-- `pending_review`
-- `approved`
-- `returned_with_comments`
+没有队列文件的，把要记的那几条写在答复里，请他手工记。
 
-No other final states are permitted for v1.
-
-## Must Queue
-
-- client letters,
-- filings, complaints, arbitration applications, legal-aid applications,
-- settlement, withdrawal, admission, waiver, payment commitment,
-- deadline-expiring actions,
-- vulnerable-party matters,
-- case closure,
-- semester handoff release.
-
-## Actions
-
-### `list`
-
-Show queue by urgency:
-
-- due within 3 days,
-- due within 7 days,
-- external submission,
-- vulnerable party,
-- normal.
-
-### `submit`
-
-Create a `pending_review` item with:
-
-```yaml
-- id:
-  case_id:
-  item_type:
-  student:
-  supervisor:
-  submitted_at:
-  status: pending_review
-  urgency:
-  flags: []
-  content_path:
-  deadline_id:
-  decision_log: []
-```
-
-### `approve`
-
-Only the supervisor or authorized reviewer may approve. Append decision log and set `status: approved`.
-
-### `return`
-
-Set `status: returned_with_comments`; require comments and next revision owner.
-
-## Blocking Rule
-
-If an output is client-facing, court/agency-facing, or rights-dispositive and no `approved` record exists, say:
-
-> This cannot be finalized or sent yet. It is pending supervisor/lawyer review in `review-queue.yaml`.
-
-## Teaching Signal
-
-When returning items, capture the teaching reason: missing facts, unsupported legal basis, deadline uncertainty, tone, evidence gap, procedural issue or unauthorized-practice risk.
+没有通过的东西被要求发出去时，写："这份还没有老师通过，先不发。等得及的，请【老师】在【日子】以前回话；等不及的，当事人本人可以先【做什么】。"
