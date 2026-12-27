@@ -25,7 +25,10 @@ argument-hint: "<list | review | history> [proposal-id]"
 - 必须区分：标准立场、可接受 fallback、需审批例外、禁止项。
 - 涉及责任上限、数据出境、AI 训练、知识产权转让、境外仲裁、自动续约等必须升级。
 - 提案来源为 `~/.claude/plugins/config/claude-for-legal/commercial-legal/playbook-proposals.yaml`。
-- 任何画像/playbook 修改必须逐项显示精确 diff 并二次确认；不得批量静默采纳。
+- 任何画像/playbook 修改必须逐项显示精确 diff 并二次确认；不得批量静默采纳。使用人事先说“能采纳的直接写进去”“都按你的建议”，不算对哪一条的选择或确认，仍然逐条请他选择。
+- 样本数低于 `playbook-monitor` 阈值的提案，照样列出，默认建议 `defer`；涉及禁止项或必须升级事项的，建议 `reject`。
+- 拒绝原提案、另提一条更窄的写法的，原提案记 `rejected`，新写法作为 `edit` 单独给出 diff、单独确认。
+- 提案文件或用户级 `CLAUDE.md` 读不到、只有摘录的，diff 以摘录为基础，写明写入前要对全文重新生成 diff。
 
 ## 工作流
 
