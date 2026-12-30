@@ -55,6 +55,10 @@ Rules:
 
 中国大陆法下，本模块不承诺存在可对抗人民法院、仲裁机构、市监局、网信办、工信部门或其他监管机关依法调取的证据特权或披露豁免。输出应定位为内部合规防线审查材料，而不是诉讼豁免屏障。
 
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+
 ## 依据和判断
 
 **条文先查 `references/china-product-authority-template.md`（条文样板），怎样判断先看 `references/china-product-playbook.md`。** 上线审查按七栏核对，表在 `skills/launch-review/references/seven-category-framework.md`，各技能不另设别的矩阵。

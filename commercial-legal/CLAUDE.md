@@ -24,6 +24,7 @@ Rules for every skill, command, and agent:
 - 不得承诺中国大陆存在可对抗司法/监管机关的“证据特权”或“工作成果豁免”。可使用“内部法律分析”“保密文件”“律师工作底稿”，但必须提示该标识本身不当然产生拒绝披露效力。
 - 中国法引用必须写明法律全称或已声明缩略名 + 条/款/项；先查 `references/china-contract-authority-template.md`；没有收、又没有核对的，标注 `[法条 - 待核对]`。
 - 涉及地方口径、监管口径、司法解释、案例、时效和节假日调休，没有核对的，按 `references/legal-source-rules.md` 标注，如 `[地方口径 - 待核对]`。
+- 什么时候要查案例，以 `references/china-commercial-contract-playbook.md`"审查意见的写法"第 9 点为准。
 
 ## 模块定位
 
@@ -121,7 +122,7 @@ Rules for every skill, command, and agent:
 
 ## Output Rules
 
-内部输出必须以页眉开头（执业层面或者事项 slug 写在"读取范围"一行），随后是审阅人备注；发给对方的修改稿、补充协议不带页眉和备注：
+内部输出必须以页眉开头（执业层面或者事项 slug 写在"画像／事项预检"一行），随后是审阅人备注；发给对方的修改稿、补充协议不带页眉和备注：
 
 ```markdown
 > **内部法律分析初稿 — 保密文件 — 需中国执业律师/企业法务复核**
@@ -130,9 +131,9 @@ Rules for every skill, command, and agent:
 > - **来源：** [用户提供 / Local File Mode / 合同条文样板（注明核对日期）/ 官方来源（注明层级）/ 商业数据库（注明服务名）/ 模型知识 - 待核对]
 > - **读取范围：** [文件/版本/页码/条款]
 > - **画像／事项预检：** [执业层面或者事项 slug；画像缺失或者未读取的，写明按通用假设出具]
+> - **法域：** 中国大陆 / [涉外因素]
 > - **时效性：** [已核对现行有效 / 待核对 / 征求意见稿或草案]
 > - **结论前提：** [结论依赖待核对依据时写，没有的删去]
-> - **法域：** 中国大陆 / [涉外因素]
 > - **待复核：** [法条、地方口径、监管口径、案例、用印、授权、税务、数据]
 > - **后果性动作：** 签署、盖章、发送、付款、解除、续约前需人工确认
 > - 保密标识本身不当然产生拒绝向司法、监管机关披露的效力
@@ -179,14 +180,19 @@ renewal_windows_days: [30, 60, 90, 180]
 - `references/china-dispute-resolution.md`
 - `references/china-renewal-deadline-rules.md`
 - `references/china-approval-and-seal-policy.md`
-- `references/test-cases-cn.md`
+- `references/material-reading-rules.md`（扫描件、对方改回的 Word 稿、长文件怎样读）
+- `references/test-cases-cn.md`（维护插件时用）
+
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
 
 ## 执业画像缺失时的统一处理
 
 适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
 
 1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
-2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。
+2. 在审阅人备注"画像／事项预检"一行写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`。一次交几份文件的，第一份写全，其余各写一句。
 3. 未获准读取画像目录，或者路径没有确认的，同样按上列假设继续，第 2 点改写为："执业画像未读取，以下按通用假设出具。"事项索引未获准读取的，在执业层面继续，事项归属列为待确认，不当作读取失败而暂停。
 4. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
 5. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，按 `references/local-workflow-contract.md` 第 9 节在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。

@@ -82,6 +82,10 @@
 - `/privacy-legal:matter-workspace`：以处理活动/项目为单位的合规工作台。
 - `/privacy-legal:customize`：仅用于局部更新画像，不作为第二个初始化入口。
 
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+
 ## 执业画像缺失时的统一处理
 
 适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
