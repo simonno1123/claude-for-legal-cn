@@ -68,6 +68,10 @@ playbook 第 3 节：能咨询、写文书、陪同；没有司法行政部门�
 - 给 AI 的材料先去掉姓名、证件号、住址、电话；用户贴了的，不在答复里重复，提醒他。
 - 同一个学校、同一个学院的案子，不跟同学说。
 
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+
 ## 依据和判断
 
 **怎样判断先看 `references/china-clinic-playbook.md`，条文到 `references/china-clinic-authority-template.md`（条文样板）按条号检索，都不整份读。**

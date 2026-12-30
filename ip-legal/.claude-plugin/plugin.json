@@ -1,6 +1,6 @@
 {
   "name": "ip-legal",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "面向中国企业和律师的知识产权工作流：名字能不能用、专利能不能申请、会不会撞上别人的权利、软著和开源组件、员工带走资料、平台投诉和申诉、发函收函、合同条款、续展和年费台账。",
   "author": {
     "name": "Anthropic reference; China localization by Codex"

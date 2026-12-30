@@ -68,6 +68,10 @@
 
 用户要能直接用的文书，就给能直接用的，写明提交以前谁要确认；提问人是非法务的，另写一句"交以前请法务看一遍"；没有法务的（个体户、协会），写请律师、法律顾问看，个人可以打 12348 或者去司法所。不因此不给。
 
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+
 ## 依据和判断
 
 **条文先查 `references/china-regulatory-authority-template.md`（条文样板），怎样判断先看 `references/china-regulatory-playbook.md`。**

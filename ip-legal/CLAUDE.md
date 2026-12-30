@@ -64,6 +64,10 @@
 
 用户要能直接用的，就给能直接用的，空出来的地方写清要填什么；提问人是非法务的，另写一句"发以前请法务或者律师看一遍"。不因此不给。
 
+## 读材料
+
+读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+
 ## 依据和判断
 
 **怎样判断先看 `references/china-ip-playbook.md`，条文到 `references/china-ip-authority-template.md`（条文样板）按条号检索，不整份读。**
