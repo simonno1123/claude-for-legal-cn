@@ -24,7 +24,7 @@ Rules for every skill, command, and agent in this plugin:
 
 **当前公司法基准：** 2023 年修订的《中华人民共和国公司法》自 2024 年 7 月 1 日起施行。**事实发生在这一天以前还是以后，适用的规则可能不同**，先看日期。
 
-**依据。** 先查 `references/china-company-authority-template.md`（公司法条文样板：条文、新旧条号对照、不要引用的），在有效截止以前引用的，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。各地裁判和登记机关口径标 `[地方口径 — 待核对]`。不再把有样板依据的条文一律标成待核对。
+**依据。** 先查 `references/china-company-authority-template.md`（公司法条文样板：条文、新旧条号对照、不要引用的），在有效截止以前引用的，状态写"已核对"；没有收的按 `references/legal-source-rules.md` 核对。各地裁判和登记机关口径标 `[地方口径 - 待核对]`。不再把有样板依据的条文一律标成待核对。
 
 ### 1. 公司治理结构
 
