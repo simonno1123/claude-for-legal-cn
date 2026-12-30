@@ -185,7 +185,7 @@ renewal_windows_days: [30, 60, 90, 180]
 
 ## 读材料
 
-读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+读扫描件、照片、对方改回的 Word 稿、十页以上的长文件和 Excel 台账、名册，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完，隐藏的行和表也读。
 
 ## 执业画像缺失时的统一处理
 

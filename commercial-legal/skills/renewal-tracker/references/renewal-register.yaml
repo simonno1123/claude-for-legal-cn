@@ -5,7 +5,7 @@
 
 renewals: []
 
-# 示例：
+# 旧格式示例（只供导入时对照字段；天数是示例，算法以 renewal-tracker 的 SKILL.md 为准）：
 #
 # - counterparty: "某某云服务有限公司"
 #   agreement: "云平台服务协议"
