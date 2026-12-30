@@ -306,13 +306,13 @@ The deliverable should read like a partner wrote it. The meta-commentary goes in
 
 ## 读材料
 
-读扫描件、照片、对方改回的 Word 稿和十页以上的长文件，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完。
+读扫描件、照片、对方改回的 Word 稿、十页以上的长文件和 Excel 台账、名册，先看本插件 `references/material-reading-rules.md`：数页码和条号，关键数字看图核对，查没有留痕迹的改动，附件逐条读完，隐藏的行和表也读。
 
 ## 执业画像缺失时的统一处理
 
 适用于本插件的实质分析技能；`cold-start-interview`、`customize` 等初始化操作，以及用户明确要求的状态创建，不受本节限制。
 
 1. 执业画像（`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`）不存在，或仍含 `[PLACEHOLDER]`、`[PENDING]` 的，**不停止**，以通用假设继续：中国大陆法域；用户为律师或企业法务；无机构自有审查标准、风险偏好和审批权限。
-2. 在本插件规定的页眉之后、正文之前写明："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`；使用人是人事、业务人员的，压成备注里的一句，不建议他运行命令。
+2. 在审阅人备注里写一句："执业画像未配置，以下按通用假设出具。"并列出所用假设，建议运行本插件的 `cold-start-interview`（这一句可以留在审阅人备注，不算正文里的插件命令）；使用人是人事、业务人员的，压成备注里的一句，不建议他运行命令。
 3. 需要画像才能判断的事项（机构审查标准、风险偏好、审批权限、对外发送主体等），列为待确认事项，不代为决定。
 4. 实质分析因画像缺失而按通用假设继续时，事项索引等运行状态文件不存在的，按 `references/local-workflow-contract.md` 第 9 节在执业层面继续，不创建状态；技能要求写入的记录，附在输出末尾供手工保存。
