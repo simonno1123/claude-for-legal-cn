@@ -24,7 +24,7 @@ argument-hint: "[制度主题，例如：考勤管理制度 / 反舞弊制度 / 
 - 默认适用中华人民共和国大陆地区劳动法律体系。
 - **依据。** 先查 `references/china-employment-authority-template.md`（劳动用工条文样板），在有效截止以前直接引用，状态写“已核对”；没有收的按 `references/legal-source-rules.md` 核对。条款能不能这样写，见 `/employment-legal:handbook-audit` 的“条款逐条分类”表。
 - 不得生成美国式 state supplements、PTO、FMLA、final pay 等制度模板。
-- 引用中国法律法规时，必须写明法律全称或已声明缩略名 + 条/款/项；无法确认时标注 `[法条待核对]`。
+- 引用中国法律法规时，必须写明法律全称或已声明缩略名 + 条/款/项；无法确认时标注 `[法条 - 待核对]`。
 - 涉及劳动者切身利益的规章制度，必须提示履行民主程序和公示告知程序。
 - 输出为制度草案，不得直接宣称“已生效”。
 

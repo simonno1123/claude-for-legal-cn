@@ -414,6 +414,29 @@ def check_default_backslide(errors: list[str]) -> None:
                 fail(errors, f"{name} appears to reintroduce foreign-law defaults: {pattern.pattern}")
 
 
+# 写法全插件统一，规则见 references/legal-source-rules.md 第五节。
+OUTPUT_FORMAT_PATTERNS = (
+    (re.compile(r"\[[^\[\]\n]{1,30}\s*[—–]\s*待核对"), "限定标签用了长横线，应写作 [范围 - 待核对]"),
+    (re.compile(r"\[(法条|条号|地方规定|地方口径|模型知识)待核对\]"), "限定标签缺连字符，应写作 [范围 - 待核对]"),
+    (re.compile(r"\[(待确认现行有效性|已修订[^\]\n]*查证现行有效版本)\]"), "应写作 [现行有效性 - 待核对]"),
+    (re.compile(r"(?m)^> - \*\*人工确认门：\*\*"), "审阅人备注用后果性动作一行，不用人工确认门"),
+    (re.compile(r"(?m)^> 内部法律分析初稿 — 保密文件"), "内部页眉应加粗"),
+)
+
+
+def check_output_format(errors: list[str]) -> None:
+    for module in sorted(ROOT_MODULES) + ["references", "managed-agent-cookbooks"]:
+        for path in sorted((ROOT / module).rglob("*.md")):
+            # 规则文件本身要举反例；claim-basis 是外部只读副本。
+            if path.name == "legal-source-rules.md" or "claim-basis" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8")
+            for pattern, message in OUTPUT_FORMAT_PATTERNS:
+                for match in pattern.finditer(text):
+                    line = text.count("\n", 0, match.start()) + 1
+                    fail(errors, f"{rel(path)}:{line}: {message}")
+
+
 def main() -> int:
     errors: list[str] = []
     check_all_json(errors)
@@ -423,6 +446,7 @@ def main() -> int:
     check_docs(errors)
     check_phase_1_5_workflows(errors)
     check_default_backslide(errors)
+    check_output_format(errors)
 
     if errors:
         print("China localization regression FAILED:", file=sys.stderr)

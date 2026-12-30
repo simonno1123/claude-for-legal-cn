@@ -10,7 +10,7 @@ argument-hint: "[--init | --report | --audit | --update | --export]"
 ## 引用规则
 
 - **依据。** 先查 `references/china-company-authority-template.md`（公司法条文样板），在有效截止以前直接引用，状态写"已核对"（样板开头注明补收、另有写法的，按样板的写法）；没有收的按 `references/legal-source-rules.md` 核对。结论取决于裁判实践的，按 `CLAUDE.md`“案例核查”处理。
-- 登记机关的窗口要求、各地系统的填报口径，标 `[登记机关口径 — 待核对]`。
+- 登记机关的窗口要求、各地系统的填报口径，标 `[登记机关口径 - 待核对]`。
 - 年报、变更登记、备案、公示更正，提交以前由法务、律师或者登记代理复核。
 
 ## 定位
