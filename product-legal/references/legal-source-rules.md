@@ -122,7 +122,7 @@
 
 ## 七、与 claim-basis-cn 的对齐
 
-`litigation-legal/references/claim-basis/` 是 claim-basis-cn 的只读副本，其数据层检索在本仓库不执行（见该目录 `VENDORED.md`）。本文件与 claim-basis-cn v0.4.0 `06-data-interface.md` 的"数据层的可靠程度""来源的顺序""调用方已提供依据清单不再检索"方向一致。
+`litigation-legal/references/claim-basis/` 是 claim-basis-cn 的只读副本，其数据层检索在本仓库不执行（见该目录 `VENDORED.md`）。本文件与 claim-basis-cn v0.5.0 `06-data-interface.md` 的"数据层的可靠程度""来源的顺序""调用方已提供依据清单不再检索"方向一致。
 
 下表只统一措辞，不赋予引用资格。副本输出中的任何状态，包括"已核验"，都不能直接作为可引用依据；能否引用，只看本案有效依据时效包中对应条目的状态，未收入时效包的，列入依据补核请求（见 `VENDORED.md` 覆盖规则第 1 项和 `claim-chart` 第 6B 步）。措辞对应如下：
 
