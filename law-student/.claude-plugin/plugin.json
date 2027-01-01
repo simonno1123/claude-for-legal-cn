@@ -1,6 +1,6 @@
 {
   "name": "law-student",
-  "version": "2.1.2-cn-v1",
+  "version": "2.1.2-cn-v2",
   "description": "面向中国大陆法学院学生、法考考生和自学者：按现行法讲题、出题、批改主观题、看案例、做卡片和学习计划；先查旧书旧答案哪里不能用，不代写作业、不答正在考的题，遇到真的案子先说期限再指路。",
   "author": {
     "name": "Anthropic reference; China localization by Codex"

@@ -31,6 +31,10 @@ agents, hooks), plugin metadata, or cookbook config — not application code.
 
 引用法律依据、检索官方来源和商业数据库的规则只有一套：根目录 `references/legal-source-rules.md`。各插件 `references/legal-source-rules.md` 是逐字副本，不单独修改；改母本后运行 `python3 scripts/check-plugin-references.py --fix` 同步，校验时该脚本比对副本是否一致。插件内其他文件只写指引，不另写检索顺序、来源层级或状态用语；状态只用"已核对""律师已确认""待核对"。
 
+## 只维护这一个仓库
+
+所有者 2026-12-31 决定：不再分立子项目。请求权基础方法（`litigation-legal/references/claim-basis/`）和法答网检索（`litigation-legal/skills/fadawang-qa/`）都在本仓库直接维护，新的功能也放进现有插件，不另建仓库。法规、司法解释、法答网的定期更新检查按 `docs/UPDATE_CHECKS.md` 执行，检查规则改在那个文件里，不写进定时任务。
+
 ## 原版仓库技术贡献规范（保留英文）
 
 以下 `Layout`、`Validation`、`Conventions` 等章节属于原版仓库的技术贡献规范，用于维护目录结构、manifest、frontmatter 和校验命令。法律内容、Prompt 输出、默认连接器和用户可见文案仍必须遵守上方中国法本土化规则。
