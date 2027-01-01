@@ -52,6 +52,9 @@ jobs:
       - name: Fadawang index and script tests
         run: python3 -m unittest discover -s validation/fadawang_qa -t validation/fadawang_qa
 
+      - name: Law status script tests
+        run: python3 -m unittest discover -s validation/law_status -t validation/law_status
+
       - name: Privacy guard tests
         run: python3 -m unittest discover -s validation/privacy_guard -t validation/privacy_guard
 
