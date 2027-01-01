@@ -79,6 +79,12 @@
       }
       out.ok++;
       const [want, got] = [gaps(w), gaps(raw.slice(at[i], at[i + x.length - 1] + 1))];
+      // 样板以数字开头或结尾的，到正文范围外紧邻处取；可能和页码连在一起，所以只要求贴着正文的一段相同
+      const [head, tail] = [want.get(0), want.get(x.length)];
+      const before = raw.slice(0, at[i]).match(/[0-9]*$/)[0];
+      const after = raw.slice(at[i + x.length - 1] + 1).match(/^[0-9]*/)[0];
+      if (head) got.set(0, before.endsWith(head) ? head : before);
+      if (tail) got.set(x.length, after.startsWith(tail) ? tail : after);
       const diff = [...new Set([...want.keys(), ...got.keys()])]
         .filter((k) => want.get(k) !== got.get(k)).sort((p, q) => p - q)
         .map((k) => `${x.slice(Math.max(0, k - 8), k)}【样板 ${want.get(k) || '无'}，官网 ${got.get(k) || '无'}】${x.slice(k, k + 6)}`);
