@@ -22,6 +22,7 @@
 | 诉讼 | 收到法院、仲裁委的文书，算日子 | `/litigation-legal:court-order-triage` |
 | 诉讼 | 收到律师函、催款函 | `/litigation-legal:demand-received` |
 | 诉讼 | 发律师函 | `/litigation-legal:demand-draft` |
+| 诉讼 | 查最高人民法院法答网怎样答复（法条、案例查过以后） | `/litigation-legal:fadawang-qa` |
 | 诉讼 | 请求、抗辩、证据对照，看案子弱在哪里 | `/litigation-legal:claim-chart` |
 | 诉讼 | 写起诉状、答辩状、上诉状、代理意见 | `/litigation-legal:brief-section-drafter` |
 | 诉讼 | 开庭、证人 | `/litigation-legal:witness-trial-prep` |

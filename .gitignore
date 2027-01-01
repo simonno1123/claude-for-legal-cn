@@ -18,3 +18,6 @@ review-results/
 /eval/commercial-contract-native/exploratory/
 /eval/commercial-contract-native/isolated-matter-demo-01/
 /eval/commercial-contract-native/prompts/
+
+# 法答网答疑正文由使用者从官网自行采集，不随仓库发布
+/litigation-legal/skills/fadawang-qa/references/corpus/

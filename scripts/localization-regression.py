@@ -427,7 +427,7 @@ OUTPUT_FORMAT_PATTERNS = (
 def check_output_format(errors: list[str]) -> None:
     for module in sorted(ROOT_MODULES) + ["references", "managed-agent-cookbooks"]:
         for path in sorted((ROOT / module).rglob("*.md")):
-            # 规则文件本身要举反例；claim-basis 是外部只读副本。
+            # 规则文件本身要举反例；claim-basis 另有自己的状态用语，由覆盖规则换算。
             if path.name == "legal-source-rules.md" or "claim-basis" in path.parts:
                 continue
             text = path.read_text(encoding="utf-8")
