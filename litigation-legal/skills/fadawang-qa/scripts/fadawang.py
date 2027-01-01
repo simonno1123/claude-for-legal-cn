@@ -13,6 +13,7 @@
   pack 输出.skill    打包（含已采集的语料）
 """
 import argparse
+import difflib
 import hashlib
 import json
 import os
@@ -223,6 +224,13 @@ def intact(b, meta):
                 and hashlib.sha256(f.read_bytes()).hexdigest() == rec["file_sha256"])
 
 
+def same_questions(registered, found):
+    """登记的题目可能不是逐字的，允许少量出入；题数不同或题目明显不同的，不是同一批。"""
+    return len(registered) == len(found) and all(
+        difflib.SequenceMatcher(None, squeeze(a), squeeze(b), autojunk=False).ratio() >= 0.6
+        for a, b in zip(registered, found))
+
+
 def cmd_collect(args):
     m, meta, failed = load_manifest(), load_meta(), 0
     done, changed = 0, False
@@ -243,6 +251,8 @@ def cmd_collect(args):
             if not b["text_sha256"]:  # 只登记过题目的新批次：以首次采集的正文为基准
                 if page["date"] != b["date"]:
                     raise ValueError(f"发布日期不同（页面 {page['date']}），请核对官网编号")
+                if not same_questions(b["questions"], [q["title"] for q in page["questions"]]):
+                    raise ValueError("题数或题目与登记的不符，可能用错了页面，请人工核对")
                 b.update(text_sha256=page["sha256"], questions=[q["title"] for q in page["questions"]],
                          baseline=time.strftime("%Y-%m-%d") + " 脚本采集，待人工对照官网")
                 changed = True

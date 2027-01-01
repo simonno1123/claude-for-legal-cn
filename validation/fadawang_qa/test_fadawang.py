@@ -138,7 +138,7 @@ class Flow(Base):
 
     def test_add_then_collect_sets_baseline(self):
         self.use_fake_batch()
-        add = ("add", "3", "--id", "300", "--date", "2030-01-02", "--question", "问题1：甲能否追加乙", "--question", "丙怎么办？")
+        add = ("add", "3", "--id", "300", "--date", "2030-01-02", "--question", "问题1：甲能否追加乙", "--question", "丙怎样处理？")
         self.assertEqual(self.run_cmd(*add)[0], 0)
         m = self.fw.load_manifest()
         self.assertEqual((m["batches"][-1]["text_sha256"], m["missing"]), ("", [2]))
@@ -154,10 +154,21 @@ class Flow(Base):
 
     def test_add_wrong_date_not_collected(self):
         self.use_fake_batch()
-        self.run_cmd("add", "2", "--id", "300", "--date", "2030-01-09", "--question", "甲")
+        self.run_cmd("add", "2", "--id", "300", "--date", "2030-01-09", "--question", "甲能否追加乙", "--question", "丙如何处理")
         self.fw.fetch = lambda url: PAGE_BR
         self.assertEqual(self.run_cmd("collect")[0], 1)
         self.assertEqual(self.fw.load_manifest()["batches"][-1]["text_sha256"], "")
+
+    def test_add_wrong_page_not_collected(self):
+        for titles in (["甲能否追加乙？"], ["船舶优先权的期间怎样计算", "外币迟延利息怎样确定"]):  # 题数不同、题目不同
+            self.use_fake_batch()
+            self.run_cmd("add", "2", "--id", "300", "--date", "2030-01-02", *[x for q in titles for x in ("--question", q)])
+            self.fw.fetch = lambda url: PAGE_BR
+            code, out = self.run_cmd("collect")
+            self.assertEqual(code, 1)
+            self.assertIn("用错了页面", out)
+            b = self.fw.load_manifest()["batches"][-1]
+            self.assertEqual((b["text_sha256"], b["questions"]), ("", titles))
 
     def test_old_corpus_dropped_when_baseline_changes(self):
         self.use_fake_batch()
