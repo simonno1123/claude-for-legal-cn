@@ -80,15 +80,15 @@ class Extend(unittest.TestCase):
             ref.mkdir(parents=True)
             tpl = ref / "china-x-authority-template.md"
             tpl.write_text("# 样板\n\n> 核对：2029-12-27。\n> 有效截止：2030-01-26（核对日后第 30 日）。\n\n正文 2030-01-26\n", encoding="utf-8")
-            (root / "x-legal" / "README.md").write_text("样板有效截止 2030-01-26\n春节 2030-01-26 放假\n", encoding="utf-8")
+            (root / "x-legal" / "README.md").write_text("工作日按样板，例如 2030-01-26 是调休上班日\n", encoding="utf-8")
             (ref / "currency-watch.md").write_text("过了 2030-01-26 重新核对\n", encoding="utf-8")
             today = datetime.date(2030, 1, 10)
-            self.assertEqual(len(ls.extend("x-legal", today, root)), 2)
+            self.assertEqual(ls.extend("x-legal", today, root), [tpl])
             t = tpl.read_text(encoding="utf-8")
             self.assertIn("有效截止：2030-02-09（版本状态核对后第 30 日）", t)
             self.assertIn("核对：2029-12-27", t)
             self.assertIn("正文 2030-01-26", t)
-            self.assertEqual((root / "x-legal" / "README.md").read_text(encoding="utf-8"), "样板有效截止 2030-02-09\n春节 2030-01-26 放假\n")
+            self.assertEqual((root / "x-legal" / "README.md").read_text(encoding="utf-8"), "工作日按样板，例如 2030-01-26 是调休上班日\n")
             self.assertIn("2030-01-26", (ref / "currency-watch.md").read_text(encoding="utf-8"))
             self.assertEqual(ls.extend("x-legal", today, root), [])
             ls.extend("x-legal", datetime.date(2030, 2, 1), root)
@@ -167,6 +167,15 @@ class RealList(unittest.TestCase):
                 law = laws.get(alias.get(name, name))
                 if law:
                     self.assertIn(f.relative_to(REPO).parts[0], law["plugins"], f"{f.name}：{name}")
+
+    def test_expiry_only_in_template(self):
+        """有效截止只写在样板开头，其他文件照抄日期的，顺延以后就会对不上。"""
+        for plugin in {p.parts[len(REPO.parts)] for p in REPO.glob("*/.claude-plugin/plugin.json")}:
+            for tpl in (REPO / plugin).glob("references/*authority*template.md"):
+                for date in set(ls.EXPIRY.findall(tpl.read_text(encoding="utf-8"))):
+                    for p in (REPO / plugin).rglob("*.md"):
+                        if p != tpl and p.name not in ("currency-watch.md", "test-cases-cn.md") and "authority" not in p.name:
+                            self.assertNotRegex(p.read_text(encoding="utf-8"), rf"(有效截止|过了)[^\n]{{0,6}}{date}", str(p))
 
     def test_templates_have_one_expiry(self):
         for f in REPO.glob("*/references/*authority*template.md"):

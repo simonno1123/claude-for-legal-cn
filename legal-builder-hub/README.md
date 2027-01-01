@@ -30,7 +30,7 @@
 
 - `references/china-skill-governance-playbook.md`：怎样判断。
 - `references/skill-map.md`：要办的事对应哪个命令，现在没有的有哪些。
-- `references/china-governance-authority-template.md`：律师保密、个人信息、数据出境、网络安全事件报告的条文，官方原文，2026-12-26 核对，2027-01-25 以后要重新核对。
+- `references/china-governance-authority-template.md`：律师保密、个人信息、数据出境、网络安全事件报告的条文，官方原文，2026-12-26 核对，有效截止见样板开头，过了要重新核对。
 - `references/currency-watch.md`：Claude Code 官方文档的网页、每次核对看哪里。
 - `references/skills-ledger-template.yaml`：台账样板。
 - `references/preflight.md`、`references/legal-source-rules.md`、`references/test-cases-cn.md`：开始以前读什么、来源和核对状态、回归用例。

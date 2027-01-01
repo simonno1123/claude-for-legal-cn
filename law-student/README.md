@@ -34,7 +34,7 @@
 
 ## 依据
 
-- `references/china-study-authority-template.md`：条文样板的说明和目录；条文在 `references/authority/`，分民法、商法和民事诉讼、刑法和刑事诉讼、公法四个文件。官方原文，2026-12-26 核对，2027-01-25 以后要重新核对。
+- `references/china-study-authority-template.md`：条文样板的说明和目录；条文在 `references/authority/`，分民法、商法和民事诉讼、刑法和刑事诉讼、公法四个文件。官方原文，2026-12-26 核对，有效截止见样板开头，过了要重新核对。
 - `references/china-study-playbook.md`：怎样讲、怎样改、怎样排计划；法考的日期和分数；最常错的点。
 - `references/currency-watch.md`：近几年改过的法律，每次核对看哪里。
 - `references/preflight.md`：每个技能开始以前读什么。

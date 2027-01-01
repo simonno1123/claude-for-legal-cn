@@ -36,7 +36,7 @@
 
 ## 依据
 
-- `references/china-clinic-authority-template.md`：条文样板，官方原文，2026-12-26 核对，2027-01-25 以后要重新核对。收了法律援助、劳动、家暴和家庭、租房、消费和预付卡、借贷、学生处分、罚款和扣东西、行政复议和诉讼、民事诉讼里诊所常用的条文。
+- `references/china-clinic-authority-template.md`：条文样板，官方原文，2026-12-26 核对，有效截止见样板开头，过了要重新核对。收了法律援助、劳动、家暴和家庭、租房、消费和预付卡、借贷、学生处分、罚款和扣东西、行政复议和诉讼、民事诉讼里诊所常用的条文。
 - `references/china-clinic-playbook.md`：怎样判断，按案由写。
 - `references/currency-watch.md`：近两年的新规、每次核对看哪里。
 - `references/preflight.md`：每个技能开始以前读什么。

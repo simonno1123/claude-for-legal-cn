@@ -86,7 +86,7 @@ EXPIRY = re.compile(r"有效截止[：:]?\s*(\d{4}-\d{2}-\d{2})")
 
 
 def extend(plugin, today, root=ROOT):
-    """顺延一个插件的样板；同一插件里照抄这个日期的说明一并改。动态清单要逐项看，不顺延。"""
+    """顺延一个插件的样板。有效截止只写在样板开头一处，其他文件写"见样板"，所以只改样板。"""
     new = (today + datetime.timedelta(days=30)).isoformat()
     base = root / plugin
     templates = [p for p in base.glob("references/*authority*template.md") if EXPIRY.search(p.read_text(encoding="utf-8"))]
@@ -108,14 +108,6 @@ def extend(plugin, today, root=ROOT):
         text = text.replace(f"有效截止：{old}", f"有效截止：{new}")
         tpl.write_bytes(text.encode())
         changed.append(tpl)
-        for p in sorted(base.rglob("*.md")):
-            if p in templates or p.name in ("currency-watch.md", "test-cases-cn.md"):
-                continue
-            s = p.read_text(encoding="utf-8")
-            lines = [x.replace(old, new) if old in x and re.search("样板|有效截止|核对", x) else x for x in s.split("\n")]
-            if "\n".join(lines) != s:
-                p.write_bytes("\n".join(lines).encode())
-                changed.append(p)
     return changed
 
 
