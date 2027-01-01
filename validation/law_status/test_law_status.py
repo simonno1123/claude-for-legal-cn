@@ -3,6 +3,7 @@ import datetime
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -103,6 +104,32 @@ class Extend(unittest.TestCase):
             for f in ref.iterdir():
                 self.assertIn("> 版本状态：2030-01-10", f.read_text(encoding="utf-8"))
 
+    def test_two_dates_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ref = Path(tmp) / "x-legal" / "references"
+            ref.mkdir(parents=True)
+            f = ref / "china-a-authority-template.md"
+            f.write_text("> 补收的有效截止 2030-01-25\n> 有效截止：2030-01-26（核对日后第 30 日）。\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                ls.extend("x-legal", datetime.date(2030, 1, 10), Path(tmp))
+            self.assertIn("2030-01-26", f.read_text(encoding="utf-8"))
+
+    def test_shared_law_blocks_every_plugin(self):
+        laws = json.loads(ls.LAWS.read_text(encoding="utf-8"))["laws"]
+        rows = [[x["name"], x.get("issued", "2000-01-01"), x["date"], 3] for x in laws if x["source"] == "flk" and x["name"] != "刑法"]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "c.json"
+            f.write_text(json.dumps(rows), encoding="utf-8")
+            users = next(x for x in laws if x["name"] == "刑法")["plugins"]
+            old, ls.extend = ls.extend, lambda *a: self.fail("不应顺延")
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    ls.main(["--catalogue", str(f), "--extend", *users])
+            finally:
+                ls.extend = old
+            self.assertEqual(buf.getvalue().count("没有顺延"), len(users))
+
     def test_blocked_when_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "c.json"
@@ -125,6 +152,25 @@ class RealList(unittest.TestCase):
         for x in laws:
             for p in x["plugins"]:
                 self.assertTrue((REPO / p / ".claude-plugin" / "plugin.json").exists(), p)
+
+    def test_every_plugin_using_a_law_is_listed(self):
+        """样板里按名称引了清单中规范的插件，都要登记，否则规范变了拦不住它顺延。"""
+        laws = {x["name"]: x for x in json.loads(ls.LAWS.read_text(encoding="utf-8"))["laws"]}
+        alias = {"旧商标法": "商标法", "新商标法": "商标法"}
+        for f in REPO.glob("*/references/**/*.md"):
+            if "authority" not in str(f.relative_to(REPO)) or "case-authority" in f.name:
+                continue
+            text = f.read_text(encoding="utf-8")
+            used = set(re.findall(r"【([^】]+?)第[0-9]+条", text))
+            used |= {re.sub(r"（.*", "", re.sub(r"^[0-9—、 .]+", "", h)).strip() for h in re.findall(r"(?m)^#{2,4} (.*)$", text)}
+            for name in used:
+                law = laws.get(alias.get(name, name))
+                if law:
+                    self.assertIn(f.relative_to(REPO).parts[0], law["plugins"], f"{f.name}：{name}")
+
+    def test_templates_have_one_expiry(self):
+        for f in REPO.glob("*/references/*authority*template.md"):
+            self.assertLessEqual(len(set(ls.EXPIRY.findall(f.read_text(encoding="utf-8")))), 1, f.name)
 
 
 if __name__ == "__main__":

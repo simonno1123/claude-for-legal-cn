@@ -82,7 +82,7 @@ def recent(laws, rows, days, today):
         key=lambda r: r[1], reverse=True)
 
 
-EXPIRY = re.compile(r"有效截止：(\d{4}-\d{2}-\d{2})")
+EXPIRY = re.compile(r"有效截止[：:]?\s*(\d{4}-\d{2}-\d{2})")
 
 
 def extend(plugin, today, root=ROOT):
@@ -92,6 +92,10 @@ def extend(plugin, today, root=ROOT):
     templates = [p for p in base.glob("references/*authority*template.md") if EXPIRY.search(p.read_text(encoding="utf-8"))]
     changed = []
     for tpl in templates:
+        dates = set(EXPIRY.findall(tpl.read_text(encoding="utf-8")))
+        if len(dates) > 1:
+            raise ValueError(f"{tpl.name} 写了几个有效截止日期（{'、'.join(sorted(dates))}），先统一成最早的一个")
+    for tpl in templates:
         text = tpl.read_text(encoding="utf-8")
         old = EXPIRY.search(text).group(1)
         if old >= new:
@@ -100,6 +104,7 @@ def extend(plugin, today, root=ROOT):
         text = re.sub(r"(?m)^> 版本状态：.*\n", "", text)
         i = text.index("> 有效截止：") if "> 有效截止：" in text else text.index("有效截止：")
         text = (text[:i] + line + text[i:]).replace(f"有效截止：{old}（核对日后第 30 日", f"有效截止：{new}（版本状态核对后第 30 日")
+        text = re.sub(re.escape(f"有效截止：{old}（按最早的核对日") + r"[^）]*）", f"有效截止：{new}（版本状态核对后第 30 日）", text)
         text = text.replace(f"有效截止：{old}", f"有效截止：{new}")
         tpl.write_bytes(text.encode())
         changed.append(tpl)
@@ -140,10 +145,14 @@ def main(argv=None):
     if args.extend:
         for plugin in args.extend:
             others = [x["name"] for x in laws if x["source"] == "other" and plugin in x["plugins"]]
-            if any(f"{plugin}" in p.rsplit("〔", 1)[1] for p in problems):
+            if any(plugin in p.rsplit("〔", 1)[1].rstrip("〕").split("、") for p in problems):
                 print(f"{plugin}：有规范要先处理，没有顺延。")
                 continue
-            files = extend(plugin, today)
+            try:
+                files = extend(plugin, today)
+            except ValueError as e:
+                print(f"{plugin}：{e}，没有顺延。")
+                continue
             print(f"{plugin}：改了 {len(files)} 个文件。" + (f"以下不在该库，要另外核对过才能提交：{'、'.join(others)}" if others else ""))
     return 1 if problems else 0
 
