@@ -6,7 +6,7 @@
  *   cna.reader('节名'); await cna.wait()      国家法律法规数据库的阅读器页
  *
  * 节名取样板"三、条文原文"下的三级标题：有"｜"的取后半，去掉括号里的说明。
- * 正文全文查找；阿拉伯数字另行比对（阅读器会把页码夹进正文，只多出页码的不算不符）。
+ * 正文全文查找；阿拉伯数字按所在位置逐处比对（阅读器会把页码夹进正文，报告里"样板 无，官网 某数"的先看是不是页码）。
  * 只统一空白和标点的全半角，不改文字。
  */
 (() => {
@@ -45,6 +45,18 @@
   const WIDE = { '(': '（', ')': '）', '%': '％', ',': '，', ':': '：', ';': '；' };
   const norm = (s) => s.replace(/[\u200b\ufeff\s]/g, '').replace(/[()%,:;]/g, (c) => WIDE[c]);
 
+  // 每一处数字记在它前面有几个正文字的位置上，避免"1万…234万"与"12万…34万"拼起来相同而漏报。
+  // 一条的开头、结尾夹着的页码落不进正文范围，不会报告。
+  const gaps = (s) => {
+    const m = new Map();
+    let n = 0;
+    for (const c of s) {
+      if (/[0-9]/.test(c)) m.set(n, (m.get(n) || '') + c);
+      else if (!/[—－-]/.test(c)) n++;
+    }
+    return m;
+  };
+
   cna.compare = (arts, source) => {
     const raw = norm(source);
     let t = '';
@@ -56,7 +68,6 @@
     for (const [name, text] of arts) {
       const w = norm(text);
       const x = w.replace(/[0-9—－-]/g, '');
-      const want = w.replace(/[^0-9]/g, '');
       const i = t.indexOf(x);
       if (i < 0) {
         let p = x.length;
@@ -67,8 +78,11 @@
         continue;
       }
       out.ok++;
-      const got = raw.slice(at[i], at[i + x.length - 1] + 1).replace(/[^0-9]/g, '');
-      if (got !== want) out.digits.push([name, want, got]);
+      const [want, got] = [gaps(w), gaps(raw.slice(at[i], at[i + x.length - 1] + 1))];
+      const diff = [...new Set([...want.keys(), ...got.keys()])]
+        .filter((k) => want.get(k) !== got.get(k)).sort((p, q) => p - q)
+        .map((k) => `${x.slice(Math.max(0, k - 8), k)}【样板 ${want.get(k) || '无'}，官网 ${got.get(k) || '无'}】${x.slice(k, k + 6)}`);
+      if (diff.length) out.digits.push([name, ...diff]);
     }
     return out;
   };
