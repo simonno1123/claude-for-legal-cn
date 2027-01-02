@@ -154,19 +154,25 @@ class RealList(unittest.TestCase):
                 self.assertTrue((REPO / p / ".claude-plugin" / "plugin.json").exists(), p)
 
     def test_every_plugin_using_a_law_is_listed(self):
-        """样板里按名称引了清单中规范的插件，都要登记，否则规范变了拦不住它顺延。"""
-        laws = {x["name"]: x for x in json.loads(ls.LAWS.read_text(encoding="utf-8"))["laws"]}
-        alias = {"旧商标法": "商标法", "新商标法": "商标法"}
+        """样板里每一个规范名称或简称，都要能对上清单，并登记了这个插件；否则规范变了拦不住它顺延。"""
+        index = {}
+        for law in json.loads(ls.LAWS.read_text(encoding="utf-8"))["laws"]:
+            for name in [law["name"]] + law.get("alias", []):
+                index.setdefault(name, set()).update(law["plugins"])
+        seen = 0
         for f in REPO.glob("*/references/**/*.md"):
             if "authority" not in str(f.relative_to(REPO)) or "case-authority" in f.name:
                 continue
             text = f.read_text(encoding="utf-8")
             used = set(re.findall(r"【([^】]+?)第[0-9]+条", text))
-            used |= {re.sub(r"（.*", "", re.sub(r"^[0-9—、 .]+", "", h)).strip() for h in re.findall(r"(?m)^#{2,4} (.*)$", text)}
+            if not used:  # 诉讼、合同样板没有【】标记，看带版本的小节标题
+                for h in re.findall(r"(?m)^### (.*(?:施行|修正|修订|法释|法〔|刑法|交纳办法).*)$", text):
+                    h = re.sub(r"^[0-9—、 .]+", "", h).split("｜")[0]
+                    used.add(re.sub(r"（(?![一二三四五]）).*", "", h).strip())
+            seen += len(used)
             for name in used:
-                law = laws.get(alias.get(name, name))
-                if law:
-                    self.assertIn(f.relative_to(REPO).parts[0], law["plugins"], f"{f.name}：{name}")
+                self.assertIn(f.relative_to(REPO).parts[0], index.get(name, ()), f"{f.name}：{name}")
+        self.assertGreater(seen, 300)
 
     def test_expiry_only_in_template(self):
         """有效截止只写在样板开头，其他文件照抄日期的，顺延以后就会对不上。"""
