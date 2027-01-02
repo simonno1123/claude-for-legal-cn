@@ -174,7 +174,9 @@
   };
   const flkText = async (id) => {
     const j = await (await fetch(`/law-search/download/pc?format=docx&bbbs=${id}&fileId=`)).json();
-    return docxText(await (await fetch(j.data.url)).arrayBuffer());
+    const buf = await (await fetch(j.data.url)).arrayBuffer();
+    // 少数仍是旧式 .doc，正文是 UTF-16
+    return new Uint8Array(buf, 0, 2).join() === '208,207' ? new TextDecoder('utf-16le').decode(buf) : docxText(buf);
   };
 
   // list 为空时核对所选样板的全部节；也可以写 [['节名', '全称', '公布日期']]，核对指定的一版
