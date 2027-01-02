@@ -3,7 +3,9 @@
  * 用法见 docs/UPDATE_CHECKS.md"条文样板到期核对"。
  *
  *   await cna.page([['节名', '同站网址']])   普通网页；网址留空则比对当前页
- *   cna.reader('节名'); await cna.wait()      国家法律法规数据库的阅读器页
+ *   cna.flk(); await cna.wait()               国家法律法规数据库检索页：逐节找同名的有效文本，读官方 Word 全文比对
+ *   cna.reader('节名'); await cna.wait()      国家法律法规数据库的阅读器页（flk 读不到 Word 时用）
+ *   先设 cna.use = ['ip'] 可以只核一部分样板；cna.ref 是样板所在的分支或者提交
  *
  * 节名取样板"三、条文原文"下的三级标题：有"｜"的取后半，去掉括号里的说明。
  * 正文全文查找；阿拉伯数字按所在位置逐处比对（阅读器会把页码夹进正文，报告里"样板 无，官网 某数"的先看是不是页码）。
@@ -11,30 +13,48 @@
  */
 (() => {
   const REPO = 'https://raw.githubusercontent.com/simonno1123/claude-for-legal-cn/';
-  const NAMES = ['employment', 'privacy', 'product', 'regulatory'];
+  const std = (dir, name) => `${dir}/references/china-${name}-authority-template.md`;
+  const study = (name) => `law-student/references/authority/${name}.md`;
+  const FILES = {
+    employment: std('employment-legal', 'employment'),
+    privacy: std('privacy-legal', 'privacy'),
+    product: std('product-legal', 'product'),
+    regulatory: std('regulatory-legal', 'regulatory'),
+    company: std('corporate-legal', 'company'),
+    ai: std('ai-governance-legal', 'ai'),
+    ip: std('ip-legal', 'ip'),
+    clinic: std('legal-clinic', 'clinic'),
+    hub: std('legal-builder-hub', 'governance'),
+    civil: study('civil'),
+    criminal: study('criminal'),
+    procedure: study('procedure'),
+    public: study('public'),
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const cna = { ref: 'main', result: null, step: '' };
+  const cna = { ref: 'main', use: Object.keys(FILES), result: null, step: '' };
 
-  const sectionName = (h) => h.includes('｜')
-    ? h.split('｜')[1].split(/（(?![一二三四五六七八九十]+）)/)[0]
-    : h.split('（')[0];
+  // 同名的新旧两版（"旧商标法｜商标法"）用简称区分
+  const sectionName = (h) => {
+    if (!h.includes('｜')) return h.split('（')[0];
+    const [short, full] = h.split('｜');
+    return /^[新旧]/.test(short) ? short : full.split(/（(?![一二三四五六七八九十]+）)/)[0];
+  };
 
   // 读取样板，按节归集：{节名: [[样板/条文标签, 正文]]}
   cna.load = async () => {
     const all = {};
-    for (const f of NAMES) {
-      const url = `${REPO}${cna.ref}/${f}-legal/references/china-${f}-authority-template.md`;
+    for (const f of cna.use) {
+      const url = `${REPO}${cna.ref}/${FILES[f]}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`样板读取失败 ${res.status} ${url}`);
       let s = await res.text();
-      s = s.slice(s.indexOf('## 三、条文原文')).split(/\n## 四、/)[0];
-      for (const sec of s.split(/\n### /).slice(1)) {
+      s = s.slice(Math.max(0, s.indexOf('## 三、条文原文'))).split(/\n## 四、/)[0];
+      for (const sec of s.split(/\n###? /).slice(1)) {
         const i = sec.indexOf('\n');
         const k = sectionName(sec.slice(0, i));
         for (const a of sec.slice(i).split(/\n(?=【)/).slice(1)) {
           const m = a.match(/^【(.*?)】([\s\S]*)/);
-          const text = m[2].replace(/^>.*$/gm, '').split(/\n#/)[0]
-            .replace(/^\s*第[一二三四五六七八九十百千零]+条(之[一二三四五六七八九十]+)?\s*/, '');
+          const text = m[2].replace(/^>.*$/gm, '').replace(/\*\*/g, '').split(/\n#/)[0];
           (all[k] = all[k] || []).push([`${f}/${m[1]}`, text]);
         }
       }
@@ -115,6 +135,72 @@
       out.push(all[k] ? line(k, cna.compare(all[k], src), title.slice(0, 40)) : `${k} 样板没有这一节`);
     }
     return out.join('\n');
+  };
+
+  // 官方 Word（zip）里的 word/document.xml 转成文字
+  const docxText = async (buf) => {
+    const v = new DataView(buf);
+    let e = buf.byteLength - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    let p = v.getUint32(e + 16, true);
+    for (let n = v.getUint16(e + 10, true); n > 0; n--) {
+      const [size, len, extra, note, at] = [v.getUint32(p + 20, true), v.getUint16(p + 28, true),
+        v.getUint16(p + 30, true), v.getUint16(p + 32, true), v.getUint32(p + 42, true)];
+      if (new TextDecoder().decode(new Uint8Array(buf, p + 46, len)) === 'word/document.xml') {
+        const from = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+        const part = new Blob([new Uint8Array(buf, from, size)]);
+        const xml = v.getUint16(p + 10, true) === 0 ? await part.text()
+          : await new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+        const d = new DOMParser().parseFromString(xml, 'application/xml');
+        return [...d.getElementsByTagName('w:p')]
+          .map((q) => [...q.getElementsByTagName('w:t')].map((t) => t.textContent).join('')).join('\n');
+      }
+      p += 46 + len + extra + note;
+    }
+    throw new Error('Word 里没有正文');
+  };
+
+  const SXX = { 1: '已废止', 2: '已修改', 3: '有效', 4: '尚未生效' };
+  const plain = (t) => norm(t.replace(/<[^>]*>/g, '')).replace(/[《》〈〉<>]/g, '');
+  const flkSearch = async (title) => {
+    const res = await fetch('/law-search/search/list', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ searchRange: 1, sxrq: [], gbrq: [], searchType: 2, sxx: [], gbrqYear: [],
+        flfgCodeId: [], zdjgCodeId: [], searchContent: title, orderByParam: { order: '-1', sort: '' },
+        pageNum: 1, pageSize: 20 }),
+    });
+    return (await res.json()).rows || [];
+  };
+  const flkText = async (id) => {
+    const j = await (await fetch(`/law-search/download/pc?format=docx&bbbs=${id}&fileId=`)).json();
+    return docxText(await (await fetch(j.data.url)).arrayBuffer());
+  };
+
+  // list 为空时核对所选样板的全部节；也可以写 [['节名', '全称', '公布日期']]，核对指定的一版
+  cna.flk = (list) => {
+    cna.result = null;
+    cna.out = [];
+    (async () => {
+      const all = await cna.load();
+      const jobs = list || Object.keys(all).map((k) => [k]);
+      for (const [n, [k, full, date]] of jobs.entries()) {
+        cna.step = `${n + 1}/${jobs.length} ${k}`;
+        try {
+          const names = (full ? [full] : [k, `中华人民共和国${k}`]).map(plain);
+          const hits = (await flkSearch(names[names.length - 1])).filter((r) => names.includes(plain(r.title)));
+          const hit = hits.find((r) => (date ? r.gbrq === date : r.sxx === 3));
+          if (!hit) {
+            cna.out.push(`${k} 未找到有效文本 ${hits.map((r) => `${r.gbrq}${SXX[r.sxx]}`).join('、')}`);
+          } else {
+            const o = cna.compare(all[k], await flkText(hit.bbbs));
+            cna.out.push(line(k, o, `${SXX[hit.sxx]} 公布${hit.gbrq} 施行${hit.sxrq}`));
+          }
+        } catch (e) { cna.out.push(`${k} 出错：${e}`); }
+        await sleep(600);
+      }
+      cna.result = cna.out.join('\n');
+    })().catch((e) => { cna.result = `出错：${e}`; });
   };
 
   // 阅读器按页加载文字层：先等就绪再滚动，缺条时最多滚四遍
