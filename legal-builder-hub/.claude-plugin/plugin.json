@@ -1,6 +1,6 @@
 {
   "name": "legal-builder-hub",
-  "version": "2.1.2-cn-phase2",
+  "version": "2.1.3-cn-phase2",
   "description": "法律技能的审查和管理：这个技能能不能装、会不会自动往外传、里面的法律对不对，新旧版本怎样比、怎样退回，出事以后怎样停和留证据，全所台账和推荐用哪个技能。只给步骤和命令，不替用户安装、停用、更新、卸载。",
   "author": {
     "name": "Anthropic reference; China localization by Codex"

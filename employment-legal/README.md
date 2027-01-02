@@ -77,7 +77,7 @@
 
 ## 法律依据
 
-常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2027-01-01 全部重新核对，有效截止 2027-01-31）。地方口径没有收入，用到时另行核对。
+常用条文和指导性案例裁判要点见 `references/china-employment-authority-template.md`（2027-01-01 全部重新核对，有效截止见样板开头）。地方口径没有收入，用到时另行核对。
 
 ## 不做什么
 
