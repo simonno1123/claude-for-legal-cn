@@ -179,6 +179,12 @@
     return new Uint8Array(buf, 0, 2).join() === '208,207' ? new TextDecoder('utf-16le').decode(buf) : docxText(buf);
   };
 
+  // 取某一件的官方全文，补收条文时用：await cna.text('全称', '公布日期，可省')
+  cna.text = async (full, date) => {
+    const hit = (await flkSearch(full)).find((r) => plain(r.title) === plain(full) && (date ? r.gbrq === date : r.sxx === 3));
+    return hit ? flkText(hit.bbbs) : null;
+  };
+
   // list 为空时核对所选样板的全部节；也可以写 [['节名', '全称', '公布日期']]，核对指定的一版
   cna.flk = (list) => {
     cna.result = null;
