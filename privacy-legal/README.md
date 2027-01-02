@@ -37,7 +37,7 @@ Phase 1.5 的 `matter-workspace` 默认关闭，可人工启用 `status/new/list
 
 ## 参考资料
 
-- `references/china-privacy-authority-template.md`：个人信息保护常用条文样板（2026-12-25 核对，有效截止见样板开头）。
+- `references/china-privacy-authority-template.md`：个人信息保护常用条文样板（2027-01-01 核对，有效截止见样板开头）。
 - `references/china-privacy-data-playbook.md`：怎样判断：人数门槛、委托还是提供、单独同意、出境顺序、一看就要停的。
 - `references/test-cases-cn.md`：中国隐私合规高压回归测试用例。
 - `references/currency-watch.md`：近两年施行的新规和还没有施行的征求意见稿。
